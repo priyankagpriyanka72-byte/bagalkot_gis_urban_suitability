@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bagalkot GIS Portal | Urban Suitability & Land Availability</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-icon">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="header-title">
+                <h1>Bagalkot GIS Urban Suitability & Land Availability Portal</h1>
+                <p>Basaveshwar Engineering College Civil Engineering GIS Framework &bull; Bagalkote District, Karnataka</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="openModal('inventory-modal')">
+                <i class="fa-solid fa-database"></i> GIS Inventory (<span id="layer-count-badge">{{ catalog.compatible_layers|length }}</span>)
+            </button>
+            <button class="nav-btn highlight-btn" onclick="openModal('suitability-modal')">
+                <i class="fa-solid fa-chart-pie"></i> Urban Suitability (AHP)
+            </button>
+            <button class="nav-btn" onclick="openModal('availability-modal')">
+                <i class="fa-solid fa-landmark"></i> Land Availability
+            </button>
+            <button class="nav-btn" onclick="openModal('agri-modal')">
+                <i class="fa-solid fa-seedling"></i> Land Cover & Agri
+            </button>
+            <button class="nav-btn" onclick="openModal('cost-modal')">
+                <i class="fa-solid fa-indian-rupee-sign"></i> Cost Audit
+            </button>
+            <button class="nav-btn" onclick="openModal('crs-modal')">
+                <i class="fa-solid fa-circle-check" style="color: #34d399;"></i> CRS & Geometry Health
+            </button>
+            <button class="nav-btn warning-btn" onclick="openModal('warnings-modal')">
+                <i class="fa-solid fa-triangle-exclamation"></i> Data Health & Warnings
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="main-container">
+        <!-- Left Sidebar: Layer Manager & Location Search -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-layer-group"></i> Layer Manager</h2>
+                <button class="icon-btn" id="sidebar-toggle" title="Toggle Sidebar" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <!-- Location Search with Real-time GIS Feature Autocomplete -->
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="location-search-input" placeholder="Search 77 villages, taluks, zones, coords..." oninput="handleSearchInput(event)">
+                    <button class="search-clear-btn" id="clear-search-btn" onclick="clearSearch()">&times;</button>
+                </div>
+                <div class="search-results-dropdown" id="search-results"></div>
+            </div>
+
+            <!-- Quick Map Presets -->
+            <div class="preset-pills">
+                <button class="preset-pill active" onclick="flyToLocation(16.18, 75.70, 11, 'Bagalkot Town')">Bagalkot</button>
+                <button class="preset-pill" onclick="flyToLocation(16.34, 75.29, 12, 'Mudhol')">Mudhol</button>
+                <button class="preset-pill" onclick="flyToLocation(15.92, 75.68, 12, 'Badami')">Badami</button>
+                <button class="preset-pill" onclick="flyToLocation(16.20, 75.50, 10, 'Full Study Area')">Full Extent</button>
+            </div>
+
+            <!-- Layer List Categorized -->
+            <div class="layer-accordion-container" id="layer-accordion">
+                <!-- Layers dynamically rendered by JavaScript from /api/layers -->
+                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Loading GIS catalog...</div>
+            </div>
+
+            <!-- Data Quality Notice footer -->
+            <div class="sidebar-footer-notice">
+                <i class="fa-solid fa-circle-info"></i> All source datasets preserved read-only on Drive F:. Transformed in-memory to EPSG:4326.
+            </div>
+        </aside>
+
+        <!-- Center Map Viewport -->
+        <main class="map-viewport">
+            <div id="map"></div>
+
+            <!-- Map HUD Overlays -->
+            <div class="map-coords-hud" id="coords-hud">
+                <span id="cursor-coords">Lat: 16.180000 | Lon: 75.700000</span> &bull; 
+                <span id="zoom-level">Zoom: 10</span>
+            </div>
+
+            <div class="map-quick-tools">
+                <button class="tool-btn active-toggle" id="eval-tool-btn" onclick="toggleEvaluationMode()" title="Toggle Point Inspection (Click Map to Evaluate Site)">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </button>
+                <button class="tool-btn" onclick="resetMapView()" title="Reset to Bagalkot Center">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="tool-btn" onclick="toggleBasemapSelector()" title="Switch Basemap">
+                    <i class="fa-solid fa-images"></i>
+                </button>
+                <button class="tool-btn" onclick="openModal('legend-modal')" title="View Active Legends">
+                    <i class="fa-solid fa-list-check"></i>
+                </button>
+            </div>
+
+            <!-- Basemap Selector Popup -->
+            <div class="basemap-selector" id="basemap-selector">
+                <h4>Select Basemap</h4>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="osm" checked onchange="changeBasemap('osm')">
+                    <span>OpenStreetMap Standard</span>
+                </label>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="satellite" onchange="changeBasemap('satellite')">
+                    <span>Esri World Imagery (Satellite)</span>
+                </label>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="carto" onchange="changeBasemap('carto')">
+                    <span>CartoDB Positron (Light GIS)</span>
+                </label>
+            </div>
+
+            <!-- Loading Spinner Indicator -->
+            <div class="map-loading-overlay" id="map-loading-spinner">
+                <div class="spinner-content">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span id="loading-layer-name">Rendering GIS Layer...</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Inspector Panel (Collapsible) -->
+        <aside class="inspector-panel" id="inspector-panel">
+            <div class="inspector-header">
+                <h3><i class="fa-solid fa-circle-info"></i> Feature & Site Inspector</h3>
+                <button class="close-inspector-btn" onclick="closeInspector()">&times;</button>
+            </div>
+            <div class="inspector-content" id="inspector-content">
+                <div class="inspector-empty-state">
+                    <i class="fa-regular fa-hand-pointer"></i>
+                    <p>Click any map feature or click any location on the map to evaluate site suitability, land availability, and cost provenance.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal 1: GIS Dataset Inventory -->
+    <div class="modal-overlay" id="inventory-modal">
+        <div class="modal-dialog modal-large">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-database"></i> Complete GIS Dataset Inventory</h2>
+                <button class="modal-close-btn" onclick="closeModal('inventory-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-intro">
+                    Inventory of every verified GIS dataset in the project repository on Drive <code>F:</code>. 
+                    All source files are accessed in read-only mode and converted in-memory to EPSG:4326.
+                </p>
+                <div class="inventory-table-container">
+                    <table class="data-table" id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Dataset Name & Filename</th>
+                                <th>Category</th>
+                                <th>Format & Geom</th>
+                                <th>Source CRS</th>
+                                <th>Features</th>
+                                <th>Capabilities Supported</th>
+                                <th>Source & Date</th>
+                                <th>Quality Warning</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Urban Development Suitability (AHP Methodology & Results) -->
+    <div class="modal-overlay" id="suitability-modal">
+        <div class="modal-dialog modal-large">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-chart-pie"></i> Urban Development Suitability (AHP Weighted Overlay)</h2>
+                <button class="modal-close-btn" onclick="closeModal('suitability-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="suitability-modal-body">
+                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Loading documented suitability analysis...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Land Availability & Statutory Rules -->
+    <div class="modal-overlay" id="availability-modal">
+        <div class="modal-dialog modal-large">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-landmark"></i> Land Availability & Statutory Classification</h2>
+                <button class="modal-close-btn" onclick="closeModal('availability-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="availability-modal-body">
+                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Loading land availability framework...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Agricultural & Land Cover Classification -->
+    <div class="modal-overlay" id="agri-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-seedling"></i> Land Use & Agricultural Land Classification</h2>
+                <button class="modal-close-btn" onclick="closeModal('agri-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-banner warning">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Strict Classification Notice:</strong> Land is categorized strictly by documented LULC attributes (Karnataka Remote Sensing Centre / KGIS). 
+                        <strong>Under no circumstances is land classified as "available for sale" merely because it is agricultural or vacant.</strong>
+                    </div>
+                </div>
+
+                <div class="agri-stats-grid" id="agri-stats-grid">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="analysis-explanation">
+                    <h4>Land Category Definitions:</h4>
+                    <ul>
+                        <li><strong>Agricultural Land:</strong> Active crop land, plantations, fallow fields, and horticulture areas. Regulated under Karnataka Land Revenue Act; not available for open commercial acquisition without statutory DC conversion.</li>
+                        <li><strong>Built-up Land:</strong> Existing urban settlements, rural villages, educational, religious, and industrial structures.</li>
+                        <li><strong>Vacant / Wasteland:</strong> Scrub land, stony terrain, and ravines. Requires environmental and slope suitability screening before considering for urban development.</li>
+                        <li><strong>Water Bodies & Wetlands:</strong> Rivers (Ghataprabha, Malaprabha), irrigation canals, tanks, and ponds. Strict exclusion zones.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Cost & Valuation Audit -->
+    <div class="modal-overlay" id="cost-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-indian-rupee-sign"></i> Cost Estimation & Valuation Audit</h2>
+                <button class="modal-close-btn" onclick="closeModal('cost-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-banner info">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div>
+                        <strong>Existing Source Data vs. Missing Attributes:</strong> The GIS dataset contains pre-calculated zonal cost benchmarks from the Basaveshwar Engineering College study. <strong>We do not invent missing prices or rates.</strong>
+                    </div>
+                </div>
+
+                <div class="cost-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Urban Zone</th>
+                                <th>Polygons</th>
+                                <th>COST1 (Land / Base)</th>
+                                <th>COST2 (Infra / Dev)</th>
+                                <th>TC (Total Cost)</th>
+                                <th>Calculation Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Zone 1 (Central / High)</strong></td>
+                                <td>904</td>
+                                <td>₹ 4,000,000</td>
+                                <td>₹ 3,400,000</td>
+                                <td>₹ 7,400,000</td>
+                                <td><span class="badge source">Source Value (TC = COST1 + COST2)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zone 2 (Moderate-High)</strong></td>
+                                <td>83</td>
+                                <td>₹ 3,000,000</td>
+                                <td>₹ 4,200,000</td>
+                                <td>₹ 7,200,000</td>
+                                <td><span class="badge source">Source Value (TC = COST1 + COST2)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zone 3 (Favorable)</strong></td>
+                                <td>1,449</td>
+                                <td>₹ 2,500,000</td>
+                                <td>₹ 5,500,000</td>
+                                <td>₹ 8,000,000</td>
+                                <td><span class="badge source">Source Value (TC = COST1 + COST2)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Zone 4 (Peripheral)</strong></td>
+                                <td>1,860</td>
+                                <td>₹ 2,200,000</td>
+                                <td>₹ 5,400,000</td>
+                                <td>₹ 7,600,000</td>
+                                <td><span class="badge source">Source Value (TC = COST1 + COST2)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="missing-prerequisites-card">
+                    <h4><i class="fa-solid fa-clipboard-list"></i> Audit of Missing Data for Reliable Site-Specific Estimates:</h4>
+                    <ul>
+                        <li><strong>Unit Rates Missing:</strong> The GIS DBF does not contain unit rates per square meter (INR/m²) or per square foot.</li>
+                        <li><strong>Sub-Registrar Guidance Values Missing:</strong> Official Government of Karnataka Department of Stamps & Registration guidance rates per village/survey number are not included.</li>
+                        <li><strong>Schedule of Rates (KPWD SR) Missing:</strong> Standard engineering rates for earthwork excavation, grading, utility network trenching, and asphalt paving are needed to compute genuine civil development costs.</li>
+                        <li><strong>Currency Units Unstated:</strong> Values are numerical integers (e.g. 7400000); currency is assumed to be Indian Rupees (INR) based on BEC Bagalkot project literature.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: CRS & Geometry Health Audit -->
+    <div class="modal-overlay" id="crs-modal">
+        <div class="modal-dialog modal-large">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Coordinate Reference System & Geometry Health Audit</h2>
+                <button class="modal-close-btn" onclick="closeModal('crs-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="crs-modal-body">
+                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Auditing CRS transformations & geometry integrity...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Data Quality & Warnings -->
+    <div class="modal-overlay" id="warnings-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-triangle-exclamation"></i> Data Health & Quality Warnings</h2>
+                <button class="modal-close-btn" onclick="closeModal('warnings-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="warnings-modal-body">
+                <!-- Dynamically populated from missing_data_report -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
