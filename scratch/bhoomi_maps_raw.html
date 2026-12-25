@@ -1,0 +1,816 @@
+
+
+<html lang="en"
+      class="light-style layout-menu-fixed"
+      dir="ltr"
+      data-theme="theme-default"
+      data-assets-path="~/assets/"
+      data-template="vertical-menu-template-free"> 
+<head>
+   
+    <meta charset="utf-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>RD | BhoomiMaps </title>
+
+    <meta name="description" content="" />
+    <title>BhoomiMaps</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/BhoomiMaps/Assets/images/icons/bhoomi.ico" />
+
+    <script src="/BhoomiMaps/Assets/scripts/jquery.min.js"></script>
+    <script type="text/javascript" src="/BhoomiMaps/Assets/scripts/main.js"></script>
+    <script src="/BhoomiMaps/Assets/scripts/aes.js"></script>
+    <script src="/BhoomiMaps/Assets/scripts/md5.js"></script>
+    <script src="/BhoomiMaps/Assets/scripts/sha256.js"></script>
+    <script src="/BhoomiMaps/Assets/scripts/utf8.js"></script>
+    <link href="/BhoomiMaps/Assets/css/model_progress.css" rel="stylesheet" />
+    <link href="/BhoomiMaps/Assets/datatable/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <script src="/BhoomiMaps/Assets/datatable/jquery.dataTables.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/dataTables.bootstrap4.min.js"></script>
+    <link href="/BhoomiMaps/Assets/datatable/select.dataTables.min.css" rel="stylesheet" />
+    <script src="/BhoomiMaps/Assets/datatable/dataTables.select.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/dataTables.buttons.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/buttons.flash.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/jszip.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/vfs_fonts.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/buttons.html5.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/buttons.print.min.js"></script>
+    <script src="/BhoomiMaps/Assets/datatable/pdfmake.min.js"></script>
+    <link href="/BhoomiMaps/Assets/Sweetalerts/sweetalert2.min.css" rel="stylesheet" />
+    <script src="/BhoomiMaps/Assets/Sweetalerts/sweetalert2.min.js"></script>
+    <link href="/BhoomiMaps/Scripts/select2.min.css" rel="stylesheet" />
+    <script src="/BhoomiMaps/Scripts/select2.min.js"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="/BhoomiMaps/assets/vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="/BhoomiMaps/assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="/BhoomiMaps/assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="/BhoomiMaps/assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="/BhoomiMaps/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <link rel="stylesheet" href="/BhoomiMaps/assets/vendor/libs/apex-charts/apex-charts.css" />
+
+    <!-- Page CSS -->
+    <!-- Helpers -->
+    <script src="/BhoomiMaps/assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="/BhoomiMaps/assets/js/config.js"></script>
+    <style>
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        #visitorCounter {
+            font-weight: bolder;
+            color:white;
+            background-color: black;
+            padding: 5px 5px;
+            border-radius: 5px;
+            opacity: 50%
+        }
+
+      /*  .visitor-counter {
+            display: inline-block;
+            font-family: 'Orbitron', 'Courier New', monospace;
+            font-size: 2rem;
+            background: linear-gradient(to bottom, #333, #111);
+            color: #0ff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: inset 0 -2px 5px rgba(0, 255, 255, 0.2), 0 0 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-align: center;
+            min-width: 100px;
+        }*/
+    </style>
+</head>
+
+<body>
+    <div class="modal top fade show" id="progress" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="true" data-mdb-keyboard="true" style="display:block;">
+        <div class="modal-dialog modal-fullscreen">
+            <div style="background-color:transparent;">
+                <div class="row">
+                    <div class="text-primary col-md-2" role="status">
+                        <div class="spinner-border spinner-border-lg text-primary " role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="text-primary col-md-10" role="status">
+                        <h1 class="blink text-primary">Bhoomi Maps Loding ... </h1>
+                    </div>
+
+                </div>
+
+
+                
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="row">
+            
+<style>
+    .sysfont {
+        font-size: small
+    }
+
+   
+</style>
+
+
+<!--<div class="row">
+
+    <div class="col-lg-4 ">
+        <div class="row">
+            <div class="col-md-2" style="max-width:65px">
+                <img src="~/assets/images/bhoomi.png" width="60px" />
+            </div>
+            <div class="col-md-10">
+                <span>Depatment of Survey Settalment &amp; Land Records</span>
+                <p >ಭೂಮಾಪನ ಕಂದಾಯ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಭೂದಾಖಲೆಗಳ ಇಲಾಖೆ</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div>
+            <span id="hdBhoomiMaps"
+                  style="font-weight:bolder;font-size:20px; margin-left:3.5em">
+                Bhoomi Maps/ಭೂಮಿ ನಕ್ಷೆಗಳು
+            </span>
+            <br />
+            <p class="badge bg-label-info">GIS Enabled Land Information/ಭೌಗೋಳಿಕ ಮಾಹಿತಿಯೊಂದಿಗೆ ಭೂಮಿ ವಿವರ</p>
+        </div>-->
+
+<!--</div>
+    <div class="col-lg-3">
+        <div>
+            <table>
+                <tr>
+                    <td class="sysfont">
+                        IP/ಐಪಿ :
+                    </td>
+                    <td class="sysfont">
+                        <span id="spnsysip">
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="sysfont">
+                        Latitude/ಅಕ್ಷಾಂಶ :
+                    </td>
+                    <td class="sysfont">
+                        <span id="spnsyslat">
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="sysfont">
+                        Longitude/ರೇಖಾಂಶ :
+                    </td>
+                    <td class="sysfont">
+                        <span id="spnsyslong">
+                        </span>
+                    </td>
+                </tr>
+            </table>
+            <span id="spnsysip"
+                  style="font-weight:bolder;">
+            </span>
+        </div>
+    </div>
+</div>-->
+
+<div class="container">
+    <div class="card mb-6">
+
+        
+        <!-- Content wrapper -->
+    </div>
+</div>
+<div class="container" id="DivMapView">
+</div>
+
+
+<script>
+    const Villagelist = [];
+    var currentVlgValue;
+    var hideMessagePreference = false;
+
+    $(document).ready(function () {
+        //$('#progress').hide();
+        FnGetWindowMapView();
+        fnBindListOfVillages();
+
+    });
+
+
+
+    function FnGetWindowMapView() {
+        $('#progress').show();
+        setTimeout(function () {
+       
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetMapViewer',
+
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+
+                               $('#DivMapView').html(data);
+
+                               
+
+                             },
+
+                             failure: function (msg) {
+                               
+                                 alert(msg);
+
+                             }
+                         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnGetMapViewHeading() {
+        $('#progress').show();
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetMapHeading',
+
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+
+                               $('#DivMapHead').html(data);
+
+                                
+
+                             },
+
+                             failure: function (msg) {
+                               
+                                 alert(msg);
+
+                             }
+                         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnGetVillageSearch() {
+        $('#progress').show();
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetVlgSearchlist',
+
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+
+                               $('#DivVlgsearch').html(data);
+
+                               
+
+                             },
+
+                             failure: function (msg) {
+                              
+                                 alert(msg);
+
+                             }
+                         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnGetLogeduserdetails() {
+        $('#progress').show();
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetLogedUser',
+
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+                               $('#Divlogeduser').html(data);
+                                                             
+
+                             },
+
+                             failure: function (msg) {
+                               
+                                 alert(msg);
+
+                             }
+                         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnGetPropViewMap() {
+        $('#progress').show();
+
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetPropertyViewer',
+
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+                               $('#DivMapView').html(data);
+                                                               
+                             },
+
+                             failure: function (msg) {
+                                
+                                 alert(msg);
+
+                             }
+                         });
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function fnBindListOfVillages()
+    {
+       /*  map.spin(true, { radius: 40, color: '#ff0000' });*/
+        $('#progress').show();
+        setTimeout(function () {
+         $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetListofVillages',
+             data: "",
+            contentType: "application/json;charset:utf-8",
+            cache: true,
+             success: function (result) {
+
+                var data = JSON.parse(result);
+
+                 $('#slctvlg2').empty();
+               /*  $('#slctvlg2').append('<option value="0">Search Village/ಗ್ರಾಮ ಹುಡುಕಿ</option>');*/
+                 for (var i = 0; i < data.Vlglist.length; i++) {
+      /*               var txt = toLowerCase(data.Vlglist[i].vlgname)*/
+                     $('#slctvlg2').append('<option value=' + data.Vlglist[i].vlgcode + '>' + data.Vlglist[i].vlgname + '</option>');
+                 }
+                 $("#slctvlg2 option[value=-1]").remove();
+               /*  map.spin(false);*/
+            },
+             failure: function (msg) {
+
+                 alert(msg);
+                 map.spin(false);
+
+            }
+         });
+
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnGetInfoViewer() {
+        $('#progress').show();
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetinfoViewer',
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+
+                               $('#DivSideBarwindow').html(data);
+
+                                 
+
+                             },
+
+                             failure: function (msg) {
+                               
+                                 alert(msg);
+
+                             }
+                         });
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function FnGetSrvyNoInfoViewer() {
+        $('#divDetailInfoOnSurveyNo').empty();
+        $('#progress').show();
+        setTimeout(function () {
+         var fd = new FormData();
+
+          $.ajax({
+                           async: false,
+                           url: '/BhoomiMaps/Default/FnGetSurveyNoinfoViewer',
+                           type: 'POST',
+                           data: fd,
+                           processData: false,
+                           contentType: false,
+                           success: function (data)
+                           {
+
+                               $('#divDetailInfoOnSurveyNo').html(data);
+
+                                 
+
+                             },
+
+                             failure: function (msg) {
+                              
+                                 alert(msg);
+
+                             }
+                         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function FnCloseInfoViewer() {
+
+         $('#divDetailInfoOnSurveyNo').empty();
+         SelectedPolygroup.clearLayers();
+         PropertyLayer.clearLayers();
+        
+    }
+
+</script>
+            <!-- / Content -->
+            <!-- Footer -->
+            <!-- / Footer -->
+
+        </div>
+    </div>
+
+    <footer class="content-footer footer ">
+        <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+            <div class="mb-2 mb-md-0">
+                © 2026 Copyright <a href="https://landrecords.karnataka.gov.in/" target="_blank">
+                    Bhoomi Monitoring Cell
+            </div>
+        </div>
+     
+       
+    </footer>
+
+
+
+    <!-- / Navbar -->
+    <!-- Content wrapper -->
+    <!-- Content -->
+    <!-- / Layout wrapper -->
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    
+    <script src="/BhoomiMaps/assets/vendor/libs/popper/popper.js"></script>
+    <script src="/BhoomiMaps/assets/vendor/js/bootstrap.js"></script>
+    <script src="/BhoomiMaps/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="/BhoomiMaps/assets/vendor/js/menu.js"></script>
+    <!-- endbuild -->
+    <!-- Vendors JS -->
+    <script src="/BhoomiMaps/assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+    <!-- Main JS -->
+    <script src="/BhoomiMaps/assets/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script src="/BhoomiMaps/assets/js/dashboards-analytics.js"></script>
+
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="/BhoomiMaps/assets/js/buttons.js"></script>
+    <link href="/BhoomiMaps/Scripts/toastify.min.css" rel="stylesheet" />
+    <script src="/BhoomiMaps/Scripts/toastify-js.js"></script>
+
+    
+
+    <script>
+
+
+
+        //codeblock for disabling right click
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.addEventListener("contextmenu", disableRightClick);
+        });
+        //disable right click
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        function disableRightClick(event) {
+            if (event.button == 2) {
+                event.preventDefault(); // Prevent the default right-click behavior
+                //showCustomWarning("⚠ Right click disabled!");
+                return false;
+            }
+        }
+
+        // Trick: detect console open by measuring execution time of debugger/console.log
+        // Show warning when console is opened
+        (function () {
+            let isWarningShown = false;
+            let openCount = 0; // track how many times devtools opened
+
+            function showConsoleWarning() {
+                if (window.console && console.clear) {
+                    console.clear();
+                }
+                if (window.console && console.log) {
+                    console.log("%cSTOP!", "color: red; font-size: 48px; font-weight: bold;");
+                    console.log(
+                        "%cThis is a browser feature intended for developers.\n" +
+                        "If someone told you to copy and paste something here to enable an Nadakacheri feature or \"hack\" someone's certificate,\n" +
+                        "it is a scam and will give them access to your Nadakacheri account.",
+                        "font-size: 16px; color: black;"
+                    );
+                }
+                isWarningShown = true;
+            }
+
+            // Trick: detect console open by measuring execution time of debugger/console.log
+            function detectDevTools() {
+                const start = performance.now();
+                //debugger; // slows execution when DevTools is open
+                const timeTaken = performance.now() - start;
+                if (timeTaken > 100) { // threshold in ms
+                    openCount++;
+                    if (openCount > 2) {
+                        //// Show alert message
+                        //alert("Unusual Browser Activity Detected.\n Developer Tools are open.\n As a security measure, you are being logged out.");
+                        //// Trigger logout after alert
+                        //var logoutBtn = document.getElementById("ALogout");
+                        //if (logoutBtn) {
+                        //    logoutBtn.click();
+                        //}
+                       
+                        location.href = "https://rdservices.karnataka.gov.in/";
+                        return;
+                    }
+                    showConsoleWarning();
+                } else {
+                    isWarningShown = false;
+                }
+            }
+
+            // Extra layer: override console methods
+            const blockMsg = "⚠ Commands are disabled for security reasons.";
+            ["log", "warn", "info", "error", "table", "dir", "debug"].forEach(fn => {
+                const old = console[fn];
+                console[fn] = function (...args) {
+                    if (isWarningShown) {
+                        old.call(console, blockMsg);
+                    } else {
+                        old.apply(console, args);
+                    }
+                };
+            });
+
+            // Run frequent check
+            setInterval(detectDevTools, 500);
+
+        })();
+
+
+
+        //aggressive key blocker to prevent opening devtools at client side using keyboard shortcuts in major browsers including mac
+        (function () {
+            // Build a normalized combo string from a key event, e.g. "ctrl+shift+i" or "meta+alt+i"
+            function comboFromEvent(e) {
+                var parts = [];
+                if (e.ctrlKey) parts.push("ctrl");
+                if (e.metaKey) parts.push("meta");      // Command on macOS
+                if (e.altKey) parts.push("alt");       // Option on macOS
+                if (e.shiftKey) parts.push("shift");
+
+                var key = (e.key || "").toLowerCase();
+
+                // Fallbacks / normalization
+                if (e.keyCode === 123 || key === "f12") key = "f12"; // F12
+                // Normalize single letters to lower-case
+                if (key && key.length === 1) key = key.toLowerCase();
+
+                if (key) parts.push(key);
+                return parts.join("+");
+            }
+
+            // Blocklist of DevTools / View-Source shortcuts across major browsers
+            var BLOCKED = new Set([
+                // Universal
+                "f12",
+
+                // Windows / Linux (Chrome, Edge, Firefox)
+                "ctrl+shift+i", // DevTools
+                "ctrl+shift+j", // Console (Chrome/Edge)
+                "ctrl+shift+c", // Inspect element
+                "ctrl+shift+m", // Device toolbar / RDM
+                "ctrl+shift+p", // Command palette
+                "ctrl+shift+k", // Web console (Firefox)
+                "ctrl+shift+e", // Network monitor (Firefox)
+                "ctrl+u",       // View source
+
+                // macOS (Chrome, Edge, Firefox, Safari where applicable)
+                "meta+shift+c", // Inspect element
+                "meta+shift+m", // Device toolbar / RDM
+                "meta+shift+p", // Command palette
+                "meta+alt+i",   // DevTools
+                "meta+alt+j",   // Console
+                "meta+alt+u",   // View source
+                "meta+alt+k",   // Web console (Firefox)
+                "meta+alt+e"    // Network monitor (Firefox)
+            ]);
+
+            function shouldBlock(e) {
+                // Quick path for F12
+                if (e.keyCode === 123 || e.key === "F12") return true;
+                var combo = comboFromEvent(e);
+                return BLOCKED.has(combo);
+            }
+
+            function handler(e) {
+                if (shouldBlock(e)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (typeof e.stopImmediatePropagation === "function") {
+                        e.stopImmediatePropagation();
+                    }
+                    return false;
+                }
+            }
+
+            // Capture early to beat page-level handlers
+            window.addEventListener("keydown", handler, true);
+            document.addEventListener("keydown", handler, true);
+
+            // OPTIONAL: uncomment to also block right-click Inspect menu
+            // window.addEventListener("contextmenu", function (e) { e.preventDefault(); }, true);
+        })();
+
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+
+            document.firstElementChild.style.zoom = "reset";
+            var scale = 'scale(1)';
+            document.body.style.webkitTransform = scale;    // Chrome, Opera, Safari
+            document.body.style.msTransform = scale;       // IE 9
+            document.body.style.transform = scale;     // General
+
+
+
+
+        });
+
+        function Sweetalert(type, message) {
+            Swal.fire({
+                icon: type,
+                title: type,
+                text: message,
+                showConfirmButton: true,
+                timer: 3000,
+                timerProgressBar: true,
+            })
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.keyCode == 123) {
+                return false;
+            }
+            else if ((event.ctrlKey && event.shiftKey && event.keyCode == 73) || (event.ctrlKey && event.shiftKey && event.keyCode == 74)) {
+                return false;
+            }
+        })
+
+
+
+        function setactive(main, id) {
+            setTimeout(FNsetactive(main, id), 1500)
+        }
+        function FNsetactive(main, id) {
+
+            $(".active").removeClass("active");
+
+            if (id != "ML1" && id != "Li2") {
+                $("#" + '' + main + '').addClass("active");
+                // $("#" + '' + main + '').addClass("open");
+            }
+
+            else {
+                $("#" + '' + main + '').addClass("active");
+            }
+
+            if (id == "ML1") {
+
+                $("#TxtSelectedWindow").val("DashBoard");
+            }
+        }
+
+
+
+
+    </script>
+
+    <script>
+        function showToast(type, message) {
+            let bgColor = "";
+
+            switch (type.toLowerCase()) {
+                case "success":
+                    bgColor = "linear-gradient(to right, #00b09b, #96c93d)"; // green
+                    break;
+                case "error":
+                    bgColor = "linear-gradient(to right, #ff416c, #ff4b2b)"; // red
+                    break;
+                case "warning":
+                    bgColor = "linear-gradient(to right, #f7971e, #ffd200)"; // yellow/orange
+                    break;
+                case "info":
+                    bgColor = "linear-gradient(to right, #2193b0, #6dd5ed)"; // blue
+                    break;
+                default:
+                    bgColor = "#333"; // fallback
+                    break;
+            }
+
+            Toastify({
+                text: message,
+                duration: 5000,
+                gravity: "top", // top or bottom
+                position: "right", // left, center, right
+                backgroundColor: bgColor,
+                close: true,
+                stopOnFocus: true,
+                style: {
+                    borderRadius: "8px",
+                    fontSize: "15px",
+                    padding: "10px 18px"
+                }
+            }).showToast();
+        }
+    </script>
+</body>
+</html>

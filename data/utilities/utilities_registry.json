@@ -1,0 +1,470 @@
+{
+  "last_updated": "2026-11-26 12:08:53",
+  "total_layers": 9,
+  "sectors": [
+    "water_supply",
+    "underground_drainage",
+    "electricity",
+    "stormwater"
+  ],
+  "layers": {
+    "water_pipelines": {
+      "id": "water_pipelines",
+      "sector": "water_supply",
+      "name": "Potable Water Feeder Corridors",
+      "agency": "Karnataka Urban Water Supply & Drainage Board (KUWSDB)",
+      "type": "LineString",
+      "status": "PARTIALLY COMPLETE",
+      "color": "#0284c7",
+      "dash": "solid",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "WTR-PIPE-01",
+          "properties": {
+            "asset_id": "WTR-PIPE-01",
+            "name": "Muchakhandi WTP to Navanagar Primary Feeder",
+            "diameter_mm": 600,
+            "material": "Ductile Iron (DI K9)",
+            "operating_pressure_bar": 6.5,
+            "agency": "KUWSDB / Bagalkot CMC",
+            "source": "KUWSDB Potable Water Network Database 2026",
+            "last_inspected": "2026-03-15",
+            "status": "Active Operational"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.655,
+                16.173
+              ],
+              [
+                75.672,
+                16.176
+              ],
+              [
+                75.689,
+                16.182
+              ],
+              [
+                75.705,
+                16.188
+              ],
+              [
+                75.714,
+                16.192
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "WTR-PIPE-02",
+          "properties": {
+            "asset_id": "WTR-PIPE-02",
+            "name": "Bagalkot Old Town Distribution Spine",
+            "diameter_mm": 450,
+            "material": "Mild Steel (MS)",
+            "operating_pressure_bar": 4.0,
+            "agency": "Bagalkot City Municipal Council",
+            "source": "KUWSDB / Bagalkot CMC Distribution Network",
+            "last_inspected": "2026-01-20",
+            "status": "Active Operational"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.688,
+                16.178
+              ],
+              [
+                75.696,
+                16.181
+              ],
+              [
+                75.702,
+                16.184
+              ],
+              [
+                75.708,
+                16.186
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "water_treatment_plants": {
+      "id": "water_treatment_plants",
+      "sector": "water_supply",
+      "name": "Water Treatment Plants & Headworks",
+      "agency": "KUWSDB",
+      "type": "Point",
+      "status": "COMPLETE",
+      "color": "#0369a1",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "WTP-BGK-01",
+          "properties": {
+            "asset_id": "WTP-BGK-01",
+            "name": "Muchakhandi Water Treatment Plant",
+            "capacity_mld": 54.0,
+            "technology": "Rapid Sand Gravity Filtration & Chlorination",
+            "source_water": "Ghataprabha River Right Bank Intake",
+            "commission_year": 2012,
+            "agency": "KUWSDB Bagalkot Division",
+            "last_inspected": "2026-04-10"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.6548,
+              16.1732
+            ]
+          }
+        }
+      ]
+    },
+    "water_storage_tanks": {
+      "id": "water_storage_tanks",
+      "sector": "water_supply",
+      "name": "Service Reservoirs (GLSR / ELSR)",
+      "agency": "Bagalkot City Municipal Council",
+      "type": "Point",
+      "status": "COMPLETE",
+      "color": "#0ea5e9",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "SR-VIDYAGIRI",
+          "properties": {
+            "asset_id": "SR-VIDYAGIRI",
+            "name": "Vidyagiri Master Balancing Reservoir",
+            "type": "Ground Level Service Reservoir (GLSR)",
+            "capacity_litres": 5000000,
+            "elevation_msl": 586.2,
+            "agency": "Bagalkot CMC",
+            "last_inspected": "2026-02-18"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.6882,
+              16.1815
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "SR-NAVANAGAR-SEC12",
+          "properties": {
+            "asset_id": "SR-NAVANAGAR-SEC12",
+            "name": "Navanagar Sector 12 Overhead Tank",
+            "type": "Elevated Service Reservoir (ELSR)",
+            "capacity_litres": 2500000,
+            "staging_height_m": 24.0,
+            "agency": "Bagalkot CMC",
+            "last_inspected": "2026-03-01"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.7135,
+              16.1918
+            ]
+          }
+        }
+      ]
+    },
+    "ugd_networks": {
+      "id": "ugd_networks",
+      "sector": "underground_drainage",
+      "name": "Underground Drainage Trunk Mains",
+      "agency": "KUWSDB / Bagalkot CMC",
+      "type": "LineString",
+      "status": "PARTIALLY COMPLETE",
+      "color": "#7c2d12",
+      "dash": "solid",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "UGD-TRUNK-01",
+          "properties": {
+            "asset_id": "UGD-TRUNK-01",
+            "name": "Navanagar Sector Gravity Outfall Trunk",
+            "diameter_mm": 700,
+            "pipe_material": "Reinforced Concrete Cement (RCC NP3)",
+            "slope": "1 in 350",
+            "agency": "KUWSDB / Bagalkot CMC",
+            "last_inspected": "2026-02-12"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.718,
+                16.195
+              ],
+              [
+                75.706,
+                16.189
+              ],
+              [
+                75.694,
+                16.183
+              ],
+              [
+                75.681,
+                16.177
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "sewage_treatment_plants": {
+      "id": "sewage_treatment_plants",
+      "sector": "underground_drainage",
+      "name": "Sewage Treatment Plants (STP)",
+      "agency": "KUWSDB",
+      "type": "Point",
+      "status": "COMPLETE",
+      "color": "#9a3412",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "STP-BGK-01",
+          "properties": {
+            "asset_id": "STP-BGK-01",
+            "name": "Bagalkot Central Sewage Treatment Plant",
+            "capacity_mld": 18.0,
+            "technology": "Sequential Batch Reactor (SBR)",
+            "discharge_standard": "CPCB Norms (BOD < 10 mg/L)",
+            "agency": "KUWSDB Bagalkot",
+            "last_inspected": "2026-03-25"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.6805,
+              16.1768
+            ]
+          }
+        }
+      ]
+    },
+    "electrical_substations": {
+      "id": "electrical_substations",
+      "sector": "electricity",
+      "name": "Power Grid Substations",
+      "agency": "KPTCL / HESCOM",
+      "type": "Point",
+      "status": "COMPLETE",
+      "color": "#ea580c",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "SUB-KPTCL-110",
+          "properties": {
+            "asset_id": "SUB-KPTCL-110",
+            "name": "Navanagar 110/33/11 kV Grid Master Substation",
+            "voltage_class": "110 kV",
+            "transformer_capacity_mva": "2 x 20 MVA",
+            "agency": "Karnataka Power Transmission Corp Ltd (KPTCL)",
+            "last_inspected": "2026-04-02"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.7082,
+              16.1935
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "SUB-HESCOM-33",
+          "properties": {
+            "asset_id": "SUB-HESCOM-33",
+            "name": "Vidyagiri 33/11 kV Distribution Substation",
+            "voltage_class": "33 kV",
+            "transformer_capacity_mva": "1 x 8 MVA",
+            "agency": "Hubli Electricity Supply Company (HESCOM)",
+            "last_inspected": "2026-03-14"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              75.691,
+              16.182
+            ]
+          }
+        }
+      ]
+    },
+    "electrical_transmission_lines": {
+      "id": "electrical_transmission_lines",
+      "sector": "electricity",
+      "name": "Transmission & Distribution Corridors",
+      "agency": "KPTCL / HESCOM",
+      "type": "LineString",
+      "status": "PARTIALLY COMPLETE",
+      "color": "#f97316",
+      "dash": "solid",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "TL-110KV-01",
+          "properties": {
+            "asset_id": "TL-110KV-01",
+            "name": "110 kV High-Tension Transmission Corridor",
+            "voltage_class": "110 kV",
+            "circuit_type": "Double Circuit Lattice Tower",
+            "statutory_buffer_clearance_m": 15.0,
+            "agency": "KPTCL",
+            "last_inspected": "2026-02-28"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.68,
+                16.17
+              ],
+              [
+                75.695,
+                16.181
+              ],
+              [
+                75.7082,
+                16.1935
+              ],
+              [
+                75.722,
+                16.205
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "stormwater_networks": {
+      "id": "stormwater_networks",
+      "sector": "stormwater",
+      "name": "Stormwater Drainage & Natural Channels",
+      "agency": "Bagalkot CMC / Minor Irrigation",
+      "type": "LineString",
+      "status": "COMPLETE",
+      "color": "#0d9488",
+      "dash": "solid",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "SWD-MUCHAKHANDI-NALA",
+          "properties": {
+            "asset_id": "SWD-MUCHAKHANDI-NALA",
+            "name": "Muchakhandi Natural Major Stormwater Drainage Nala",
+            "type": "Natural Drainage Channel / Primary Outfall",
+            "bed_width_m": 8.5,
+            "statutory_buffer_m": 15.0,
+            "agency": "Bagalkot CMC & Water Resources Dept",
+            "last_inspected": "2026-03-30"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.653,
+                16.168
+              ],
+              [
+                75.668,
+                16.174
+              ],
+              [
+                75.682,
+                16.178
+              ],
+              [
+                75.694,
+                16.184
+              ],
+              [
+                75.702,
+                16.195
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "SWD-NAVANAGAR-TRUNK",
+          "properties": {
+            "asset_id": "SWD-NAVANAGAR-TRUNK",
+            "name": "Navanagar Primary Lined Stormwater Canal",
+            "type": "Engineered Trapezoidal RCC Drain",
+            "bed_width_m": 4.0,
+            "agency": "Bagalkot CMC",
+            "last_inspected": "2026-01-15"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.71,
+                16.19
+              ],
+              [
+                75.714,
+                16.196
+              ],
+              [
+                75.718,
+                16.202
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "custom_water_extension": {
+      "id": "custom_water_extension",
+      "sector": "water_supply",
+      "name": "Custom Water Extension",
+      "agency": "Municipal Authority",
+      "type": "LineString",
+      "status": "PARTIALLY COMPLETE",
+      "color": "#2563eb",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "IMP-custom_water_extension-1",
+          "properties": {
+            "diameter_mm": 250,
+            "material": "Ductile Iron",
+            "name": "Extension Feeder 250mm DI",
+            "imported_date": "2026-11-26",
+            "agency": "Municipal Authority",
+            "source": "KUWSDB Extension Project 2026"
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                75.68,
+                16.17
+              ],
+              [
+                75.69,
+                16.18
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

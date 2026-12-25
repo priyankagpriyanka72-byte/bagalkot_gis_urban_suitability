@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bagalkot GIS Portal | Urban Suitability & Land Availability</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -11,11 +11,11 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261211_1340">
 </head>
 <body>
-    <!-- Top Header -->
-    <header class="app-header">
+    <!-- Top Header (Collapsible / Full-Screen Overlay) -->
+    <header class="app-header collapsed" id="app-header">
         <div class="header-left">
             <div class="logo-icon">
                 <i class="fa-solid fa-map-location-dot"></i>
@@ -28,6 +28,12 @@
         <div class="header-right">
             <button class="nav-btn" onclick="openModal('inventory-modal')">
                 <i class="fa-solid fa-database"></i> GIS Inventory (<span id="layer-count-badge">{{ catalog.compatible_layers|length }}</span>)
+            </button>
+            <button class="nav-btn highlight-btn" id="btn-village-nav" onclick="openVillageAnalysisModal()" title="Village-Wise GIS Search & Land Suitability Analysis">
+                <i class="fa-solid fa-tree-city"></i> Village GIS Analysis
+            </button>
+            <button class="nav-btn bhoomi-nav-btn" id="btn-bhoomi-nav" onclick="openBhoomiModal()" title="Official Karnataka Bhoomi Maps & Land Records Services" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #fff; border-color: #10b981; font-weight: 600;">
+                <i class="fa-solid fa-landmark-flag" style="color: #6ee7b7;"></i> Bhoomi Maps & RTC
             </button>
             <button class="nav-btn highlight-btn" onclick="openModal('suitability-modal')">
                 <i class="fa-solid fa-chart-pie"></i> Urban Suitability (AHP)
@@ -47,17 +53,29 @@
             <button class="nav-btn warning-btn" onclick="openModal('warnings-modal')">
                 <i class="fa-solid fa-triangle-exclamation"></i> Data Health & Warnings
             </button>
+            <button class="nav-btn admin-nav-btn" onclick="openAdminImportModal()" title="GIS Data Import & Quality Console" style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: #fff; border-color: #475569; font-weight: 600;">
+                <i class="fa-solid fa-file-import" style="color: #60a5fa;"></i> Data Import Console
+            </button>
+            <button class="nav-btn" id="btn-about-qr-nav" onclick="openModal('about-qr-modal')" title="About Project, Website Information &amp; Exhibition QR Code" style="background: linear-gradient(135deg, #0f2454 0%, #1e3a8a 100%); color: #fff; border-color: #60a5fa; font-weight: 600;">
+                <i class="fa-solid fa-qrcode" style="color: #93c5fd;"></i> About &amp; QR
+            </button>
+            <a href="/logout" class="nav-btn lock-btn" title="Lock Portal & End Session" style="color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); text-decoration: none;">
+                <i class="fa-solid fa-lock"></i> Lock
+            </a>
+            <button class="nav-btn close-header-btn" onclick="toggleAppHeader()" title="Close Portal Header">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
         </div>
     </header>
 
     <!-- Main Workspace Container -->
     <div class="main-container">
-        <!-- Left Sidebar: Layer Manager & Location Search -->
-        <aside class="sidebar" id="sidebar">
+        <!-- Left Sidebar: Layer Manager & Location Search (Hidden from initial view, accessible via Map Layers button) -->
+        <aside class="sidebar collapsed" id="sidebar">
             <div class="sidebar-header">
                 <h2><i class="fa-solid fa-layer-group"></i> Layer Manager</h2>
-                <button class="icon-btn" id="sidebar-toggle" title="Toggle Sidebar" onclick="toggleSidebar()">
-                    <i class="fa-solid fa-chevron-left"></i>
+                <button class="icon-btn" id="sidebar-toggle" title="Close Layer Manager" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
@@ -65,7 +83,7 @@
             <div class="search-box">
                 <div class="search-input-wrapper">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" id="location-search-input" placeholder="Search 77 villages, taluks, zones, coords..." oninput="handleSearchInput(event)">
+                    <input type="text" id="location-search-input" placeholder="Search 217 villages, taluks, zones, coords..." oninput="handleSearchInput(event)">
                     <button class="search-clear-btn" id="clear-search-btn" onclick="clearSearch()">&times;</button>
                 </div>
                 <div class="search-results-dropdown" id="search-results"></div>
@@ -79,6 +97,14 @@
                 <button class="preset-pill" onclick="flyToLocation(16.20, 75.50, 10, 'Full Study Area')">Full Extent</button>
             </div>
 
+            <!-- Village Direct Selector -->
+            <div class="village-select-wrapper">
+                <label for="quick-village-select" class="village-select-label"><i class="fa-solid fa-tree-city"></i> Select Village for Analysis:</label>
+                <select id="quick-village-select" class="village-dropdown-select" onchange="onQuickVillageSelected(event)">
+                    <option value="">-- Jump to Village (217 GIS Villages) --</option>
+                </select>
+            </div>
+
             <!-- Layer List Categorized -->
             <div class="layer-accordion-container" id="layer-accordion">
                 <!-- Layers dynamically rendered by JavaScript from /api/layers -->
@@ -86,14 +112,755 @@
             </div>
 
             <!-- Data Quality Notice footer -->
-            <div class="sidebar-footer-notice">
-                <i class="fa-solid fa-circle-info"></i> All source datasets preserved read-only on Drive F:. Transformed in-memory to EPSG:4326.
+            <div class="sidebar-footer-notice" style="display:flex; flex-direction:column; gap:6px;">
+                <div><i class="fa-solid fa-circle-info"></i> All source datasets preserved read-only on Drive F:. Transformed in-memory to EPSG:4326.</div>
+                <button type="button" id="btn-sidebar-about-qr" onclick="openModal('about-qr-modal')" style="width:100%; padding:7px 10px; border-radius:6px; border:1px solid #bfdbfe; background:#eff6ff; color:#0f2454; font-size:11.5px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                    <i class="fa-solid fa-qrcode"></i> About Project &amp; Exhibition QR Code
+                </button>
             </div>
         </aside>
+        <!-- Mobile Sidebar Off-Canvas Backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
 
         <!-- Center Map Viewport -->
         <main class="map-viewport">
             <div id="map"></div>
+
+            <!-- Top-Left Floating Controls: Map Layers -> My Location -->
+            <div class="map-top-left-toolbar" id="map-top-left-toolbar">
+                <button class="map-floating-layers-btn" id="btn-floating-layers" onclick="toggleSidebar()" title="Toggle GIS Layer Manager">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Map Layers</span>
+                </button>
+                <div class="map-floating-location-container" id="my-location-container">
+                    <button type="button" class="my-location-btn" id="btn-my-location" onclick="handleMyLocationClick()" title="Find My Location (Browser GPS)">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>My Location</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Top Map GIS Search Bar (Replaces Urban Zones Toolbar) -->
+            <div class="map-search-container" id="map-search-container">
+                <div class="map-search-bar" id="map-search-bar">
+                    <i class="fa-solid fa-magnifying-glass map-search-icon"></i>
+                    <input type="text" id="map-search-input" class="map-search-input" 
+                           placeholder="Search village, plot, survey number or location..." 
+                           autocomplete="off"
+                           oninput="handleMapSearchInput(event)"
+                           onkeydown="handleMapSearchKeydown(event)">
+                    <button class="map-search-clear-btn" id="map-search-clear-btn" onclick="clearMapSearch()" title="Clear search" style="display:none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button class="map-search-submit-btn" id="map-search-submit-btn" onclick="submitMapSearch()" title="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button>
+                </div>
+                <!-- Simple autocomplete suggestions dropdown -->
+                <div class="map-search-autocomplete" id="map-search-autocomplete" style="display: none;"></div>
+            </div>
+
+            <!-- Active Village Focus & GIS Layer Toolbar -->
+            <div class="village-active-toolbar" id="village-active-toolbar" style="display: none;">
+                <div class="vbar-left">
+                    <span class="vbar-badge"><i class="fa-solid fa-tree-city"></i> Active Village:</span>
+                    <strong class="vbar-title" id="vbar-village-title">Bagalkota</strong>
+                    <span class="vbar-stat" id="vbar-village-stat">6,087.3 Acres</span>
+                </div>
+                <div class="vbar-center">
+                    <!-- 4 Independent Zone Quick Toggles -->
+                    <div class="vbar-zones-toggles" id="vbar-zones-toggles" title="Independent Urban Development Zone Controls">
+                        <label class="vbar-zone-pill z1" title="Toggle Zone 1 (Crimson Red: Central / High Valuation)">
+                            <input type="checkbox" id="vquick-urban_zone1" onchange="toggleVillageMapLayer('urban_zone1', this.checked)">
+                            <span class="vpill-dot z1"></span>
+                            <span class="vpill-text">Zone 1</span>
+                        </label>
+                        <label class="vbar-zone-pill z2" title="Toggle Zone 2 (Deep Amber Orange: Moderate-High Valuation)">
+                            <input type="checkbox" id="vquick-urban_zone2" onchange="toggleVillageMapLayer('urban_zone2', this.checked)">
+                            <span class="vpill-dot z2"></span>
+                            <span class="vpill-text">Zone 2</span>
+                        </label>
+                        <label class="vbar-zone-pill z3" title="Toggle Zone 3 (Emerald Green: Favorable Affordability)">
+                            <input type="checkbox" id="vquick-urban_zone3" onchange="toggleVillageMapLayer('urban_zone3', this.checked)">
+                            <span class="vpill-dot z3"></span>
+                            <span class="vpill-text">Zone 3</span>
+                        </label>
+                        <label class="vbar-zone-pill z4" title="Toggle Zone 4 (Royal Violet: Peripheral / Economic)">
+                            <input type="checkbox" id="vquick-urban_zone4" onchange="toggleVillageMapLayer('urban_zone4', this.checked)">
+                            <span class="vpill-dot z4"></span>
+                            <span class="vpill-text">Zone 4</span>
+                        </label>
+                    </div>
+
+                    <button class="vbar-action-btn highlight" onclick="openVillageAnalysisModal()" title="Open Comprehensive Village GIS Analysis & Cost Calculator">
+                        <i class="fa-solid fa-chart-pie"></i> Detailed Analysis & Costs
+                    </button>
+                    <button class="vbar-action-btn" onclick="zoomToActiveVillage()" title="Zoom to Village Extent">
+                        <i class="fa-solid fa-expand"></i> Zoom Extent
+                    </button>
+                    <button class="vbar-action-btn" id="btn-toggle-inspector" onclick="toggleInspector()" title="Show/Hide Feature & Site Inspector">
+                        <i class="fa-solid fa-circle-info"></i> Inspector
+                    </button>
+                    <button class="vbar-action-btn" id="btn-toggle-vpanel" onclick="toggleVillageLayerPanel()" title="Show/Hide GIS Layer Control Panel">
+                        <i class="fa-solid fa-sliders"></i> Layers Panel
+                    </button>
+                    <div class="vbar-layers-dropdown">
+                        <button class="vbar-layers-trigger" onclick="toggleVillageLayersDropdown()" title="Toggle Village GIS Layers">
+                            <i class="fa-solid fa-layer-group"></i> Quick Layers <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="vbar-layers-menu" id="vbar-layers-menu">
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-boundary" checked onchange="toggleVillageMapLayer('boundary', this.checked)"> <span><strong>Village Boundary</strong></span></label>
+                            <div class="vmenu-section-header">Urban Development Zones:</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-urban_zone1" onchange="toggleVillageMapLayer('urban_zone1', this.checked)"> <span class="vpill-dot z1"></span> <span><strong>Zone 1</strong> &bull; Central / High</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-urban_zone2" onchange="toggleVillageMapLayer('urban_zone2', this.checked)"> <span class="vpill-dot z2"></span> <span><strong>Zone 2</strong> &bull; Moderate-High</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-urban_zone3" onchange="toggleVillageMapLayer('urban_zone3', this.checked)"> <span class="vpill-dot z3"></span> <span><strong>Zone 3</strong> &bull; Favorable</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-urban_zone4" onchange="toggleVillageMapLayer('urban_zone4', this.checked)"> <span class="vpill-dot z4"></span> <span><strong>Zone 4</strong> &bull; Peripheral</span></label>
+                            <div class="vmenu-section-header">Road Infrastructure:</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-roads" onchange="toggleVillageMapLayer('roads', this.checked)"> <span class="vpill-dot" style="background:#0f172a;"></span> <span><strong>Road Network</strong> <small>(ROAD_PROXIMITY_MAP.shp)</small></span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-road_proximity_100m" onchange="toggleVillageMapLayer('road_proximity_100m', this.checked)"> <span class="vpill-dot" style="background:#06b6d4;"></span> <span>100 m Road Proximity</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-road_proximity_250m" onchange="toggleVillageMapLayer('road_proximity_250m', this.checked)"> <span class="vpill-dot" style="background:#06b6d4;"></span> <span>250 m Road Proximity</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-road_proximity_500m" onchange="toggleVillageMapLayer('road_proximity_500m', this.checked)"> <span class="vpill-dot" style="background:#06b6d4;"></span> <span>500 m Road Proximity</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-road_proximity_1km" onchange="toggleVillageMapLayer('road_proximity_1km', this.checked)"> <span class="vpill-dot" style="background:#06b6d4;"></span> <span>1 km Road Proximity</span></label>
+                            <div class="vmenu-section-header">Land Use / Land Cover (45,743 Parcels):</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_agriculture" onchange="toggleVillageMapLayer('lulc_agriculture', this.checked)"> <span class="vpill-dot" style="background:#84cc16;"></span> <span>Agricultural Land</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_builtup" onchange="toggleVillageMapLayer('lulc_builtup', this.checked)"> <span class="vpill-dot" style="background:#f97316;"></span> <span>Built-up / Settlement</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_water" onchange="toggleVillageMapLayer('lulc_water', this.checked)"> <span class="vpill-dot" style="background:#0284c7;"></span> <span>Water Bodies</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_forest" onchange="toggleVillageMapLayer('lulc_forest', this.checked)"> <span class="vpill-dot" style="background:#15803d;"></span> <span>Vegetation / Forest</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_barren" onchange="toggleVillageMapLayer('lulc_barren', this.checked)"> <span class="vpill-dot" style="background:#ca8a04;"></span> <span>Barren / Fallow Land (Wastelands)</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-lulc_other" onchange="toggleVillageMapLayer('lulc_other', this.checked)"> <span class="vpill-dot" style="background:#0d9488;"></span> <span>Other / Wetlands</span></label>
+                            <div class="vmenu-section-header">Other Physical Layers:</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-suitability" onchange="toggleVillageMapLayer('suitability', this.checked)"> <span>Suitability Zones (AHP)</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-roads" onchange="toggleVillageMapLayer('roads', this.checked)"> <span>Road Corridors & Proximity</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-waterbodies" onchange="toggleVillageMapLayer('waterbodies', this.checked)"> <span>Water Bodies & Buffers</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-flood_risk" onchange="toggleVillageMapLayer('flood_risk', this.checked)"> <span>Drainage / Flood Screening</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-slope" onchange="toggleVillageMapLayer('slope', this.checked)"> <span>Slope Classification</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-soil" onchange="toggleVillageMapLayer('soil', this.checked)"> <span>Soil Series Map</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-geomorphology" onchange="toggleVillageMapLayer('geomorphology', this.checked)"> <span>Geomorphology Landforms</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-groundwater_prospects" onchange="toggleVillageMapLayer('groundwater_prospects', this.checked)"> <span class="vpill-dot" style="background:#0284c7;"></span> <span><strong>Groundwater Prospects (Bhuvan GWIS)</strong></span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-contour_589m" onchange="toggleVillageMapLayer('contour_589m', this.checked)"> <span>Elevation Contours</span></label>
+                            <div class="vmenu-section-header">Cadastral &amp; Infrastructure:</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-cadastral" onchange="toggleVillageMapLayer('cadastral', this.checked)"> <span class="vpill-dot" style="background:#f59e0b;"></span> <span><strong>Cadastral Survey Parcels</strong></span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-util_water" onchange="toggleVillageMapLayer('util_water', this.checked)"> <span class="vpill-dot" style="background:#0284c7;"></span> <span>Water Supply Network</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-util_ugd" onchange="toggleVillageMapLayer('util_ugd', this.checked)"> <span class="vpill-dot" style="background:#b45309;"></span> <span>UGD Sewerage Network</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-util_power" onchange="toggleVillageMapLayer('util_power', this.checked)"> <span class="vpill-dot" style="background:#eab308;"></span> <span>Electricity Grid &amp; Lines</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-util_storm" onchange="toggleVillageMapLayer('util_storm', this.checked)"> <span class="vpill-dot" style="background:#0d9488;"></span> <span>Stormwater Drainage</span></label>
+                            <div class="vmenu-section-header">Hydrodynamic Flood Scenarios:</div>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-flood_10yr" onchange="toggleVillageMapLayer('flood_10yr', this.checked)"> <span class="vpill-dot" style="background:#38bdf8;"></span> <span>10-Yr Flood (Q=45k cfs)</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-flood_25yr" onchange="toggleVillageMapLayer('flood_25yr', this.checked)"> <span class="vpill-dot" style="background:#2563eb;"></span> <span>25-Yr Flood (Q=85k cfs)</span></label>
+                            <label class="vbar-layer-chk"><input type="checkbox" id="vchk-flood_50yr" onchange="toggleVillageMapLayer('flood_50yr', this.checked)"> <span class="vpill-dot" style="background:#1e1b4b;"></span> <span>50-Yr Flood (Q=140k cfs / 589m)</span></label>
+                        </div>
+                    </div>
+                </div>
+                <button class="vbar-close" onclick="clearActiveVillage()" title="Exit Village View">&times;</button>
+            </div>
+
+            <!-- Floating Village GIS Layer Control Panel -->
+            <!-- Floating Village GIS Layer Control Panel -->
+            <div class="village-layer-panel" id="village-layer-panel" style="display: none;">
+                <div class="bottom-sheet-handle-bar" onclick="toggleVillageLayerPanelCollapse()" title="Drag or tap to expand/minimize"></div>
+                <div class="vpanel-header">
+                    <div class="vpanel-header-left">
+                        <i class="fa-solid fa-sliders" style="color: #2563eb; font-size: 15px;"></i>
+                        <div>
+                            <div class="vpanel-title">Selected Village – Map Layers</div>
+                            <div class="vpanel-subtitle">
+                                <span class="vpanel-vname" id="vpanel-village-name">Bagalkota</span> &bull; 
+                                <span class="vpanel-vcount" id="vpanel-layer-count">1 Active Layer</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vpanel-header-actions">
+                        <button class="vpanel-btn-icon" id="vpanel-collapse-btn" onclick="toggleVillageLayerPanelCollapse()" title="Minimize / Expand Panel">
+                            <i class="fa-solid fa-chevron-up"></i>
+                        </button>
+                        <button class="vpanel-btn-icon" onclick="closeVillageLayerPanel()" title="Close Map Layers Panel">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="vpanel-content" id="vpanel-content">
+                    <div class="vpanel-toolbar">
+                        <button class="vpanel-batch-btn" onclick="selectAllVillageLayers()" title="Turn all layers ON">
+                            <i class="fa-solid fa-check-double"></i> Select All
+                        </button>
+                        <button class="vpanel-batch-btn" onclick="selectOnlyZonesVillageLayers()" title="Turn boundary + 4 zones ON">
+                            <i class="fa-solid fa-cubes"></i> Zones Only
+                        </button>
+                        <button class="vpanel-batch-btn" onclick="clearAllVillageLayers()" title="Turn all layers OFF (boundary outline remains)">
+                            <i class="fa-solid fa-ban"></i> Clear All
+                        </button>
+                    </div>
+
+                    <div class="vpanel-scrollable">
+                        <!-- 1. Administrative Boundary -->
+                        <div class="vpanel-section-title">Administrative Boundary</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-swatch boundary"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Village Boundary</span>
+                                    <span class="vpanel-layer-file">VILLAGE_MAP_BGK_GHAT_F1.shp &bull; Outline</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-boundary" checked onchange="toggleVillageMapLayer('boundary', this.checked)">
+                        </label>
+
+                        <!-- 2. Urban Development Zones (4 Independent Layers) -->
+                        <div class="vpanel-section-title">Urban Development Zones (4 Independent Layers)</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot z1"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Zone 1 &bull; Central / High</span>
+                                    <span class="vpanel-layer-file">URBAN_ZONE1.shp &bull; Crimson Red</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-urban_zone1" onchange="toggleVillageMapLayer('urban_zone1', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot z2"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Zone 2 &bull; Moderate-High</span>
+                                    <span class="vpanel-layer-file">URBAN_ZONE2.shp &bull; Orange</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-urban_zone2" onchange="toggleVillageMapLayer('urban_zone2', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot z3"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Zone 3 &bull; Favorable</span>
+                                    <span class="vpanel-layer-file">URBAN_ZONE3.shp &bull; Green</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-urban_zone3" onchange="toggleVillageMapLayer('urban_zone3', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot z4"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Zone 4 &bull; Peripheral</span>
+                                    <span class="vpanel-layer-file">URBAN_ZONE4.shp &bull; Purple</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-urban_zone4" onchange="toggleVillageMapLayer('urban_zone4', this.checked)">
+                        </label>
+
+                        <!-- 3. Road Infrastructure -->
+                        <div class="vpanel-section-title">Road Infrastructure</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot roads"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Road Network</span>
+                                    <span class="vpanel-layer-file">ROAD_PROXIMITY_MAP.shp &bull; State/National Highways</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-roads" onchange="toggleVillageMapLayer('roads', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot road_buffer_item"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">100 m Road Proximity</span>
+                                    <span class="vpanel-layer-file">Metric Buffer &bull; 100 m</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-road_proximity_100m" onchange="toggleVillageMapLayer('road_proximity_100m', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot road_buffer_item"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">250 m Road Proximity</span>
+                                    <span class="vpanel-layer-file">Metric Buffer &bull; 250 m</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-road_proximity_250m" onchange="toggleVillageMapLayer('road_proximity_250m', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot road_buffer_item"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">500 m Road Proximity</span>
+                                    <span class="vpanel-layer-file">Metric Buffer &bull; 500 m</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-road_proximity_500m" onchange="toggleVillageMapLayer('road_proximity_500m', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot road_buffer_item"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">1 km Road Proximity</span>
+                                    <span class="vpanel-layer-file">Metric Buffer &bull; 1,000 m</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-road_proximity_1km" onchange="toggleVillageMapLayer('road_proximity_1km', this.checked)">
+                        </label>
+
+                        <!-- 4. Land Use / Land Cover Parcels (45,743 source features) -->
+                        <div class="vpanel-expandable-section open" id="vpanel-lulc-section">
+                            <div class="vpanel-expandable-header" onclick="toggleLulcAccordion()">
+                                <div class="vpanel-expandable-title">
+                                    <i class="fa-solid fa-shapes" style="color:#16a34a;"></i>
+                                    <span>Land Use / Land Cover Parcels</span>
+                                    <span class="vpanel-badge-src">45,743 source features</span>
+                                    <span class="vpanel-badge-count" id="vpanel-lulc-village-badge">-- in village</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-down" id="vpanel-lulc-chevron" style="font-size:11px; color:#64748b; transition:transform 0.2s;"></i>
+                            </div>
+                            <div class="vpanel-expandable-body" id="vpanel-lulc-body">
+                                <div class="vpanel-subactions">
+                                    <button type="button" class="vpanel-subbtn" onclick="selectAllLulcLayers()"><i class="fa-solid fa-check"></i> All LULC ON</button>
+                                    <button type="button" class="vpanel-subbtn" onclick="clearAllLulcLayers()"><i class="fa-solid fa-xmark"></i> All LULC OFF</button>
+                                </div>
+                                <!-- 1. Agricultural Land -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_agriculture"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Agricultural Land <span class="vpanel-count-pill" id="vcount-lulc_agriculture">0</span></span>
+                                            <span class="vpanel-layer-file">Crop, Plantation, Fallow land &bull; Lime Green</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_agriculture" onchange="toggleVillageMapLayer('lulc_agriculture', this.checked)">
+                                </label>
+                                <!-- 2. Built-up / Settlement Areas -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_builtup"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Built-up / Settlement Areas <span class="vpanel-count-pill" id="vcount-lulc_builtup">0</span></span>
+                                            <span class="vpanel-layer-file">Rural, Urban, Transport, Industrial &bull; Coral Orange</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_builtup" onchange="toggleVillageMapLayer('lulc_builtup', this.checked)">
+                                </label>
+                                <!-- 3. Water Bodies -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_water"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Water Bodies <span class="vpanel-count-pill" id="vcount-lulc_water">0</span></span>
+                                            <span class="vpanel-layer-file">Ponds, Canals, Streams, Tanks, Rivers &bull; Azure</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_water" onchange="toggleVillageMapLayer('lulc_water', this.checked)">
+                                </label>
+                                <!-- 4. Vegetation / Forest -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_forest"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Vegetation / Forest <span class="vpanel-count-pill" id="vcount-lulc_forest">0</span></span>
+                                            <span class="vpanel-layer-file">Forest Scrub, Deciduous, Plantation &bull; Forest Green</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_forest" onchange="toggleVillageMapLayer('lulc_forest', this.checked)">
+                                </label>
+                                <!-- 5. Barren / Fallow Land -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_barren"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Barren / Fallow Land <span class="vpanel-count-pill" id="vcount-lulc_barren">0</span></span>
+                                            <span class="vpanel-layer-file">Source: Wastelands (Scrub, Stony, Gullied) &bull; Ochre</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_barren" onchange="toggleVillageMapLayer('lulc_barren', this.checked)">
+                                </label>
+                                <!-- 6. Other / Unclassified Land -->
+                                <label class="vpanel-layer-item">
+                                    <div class="vpanel-item-left">
+                                        <span class="vpanel-color-dot lulc_other"></span>
+                                        <div class="vpanel-text-group">
+                                            <span class="vpanel-layer-name">Other / Unclassified Land <span class="vpanel-count-pill" id="vcount-lulc_other">0</span></span>
+                                            <span class="vpanel-layer-file">Source: Wetlands (Inland waterlogged, Ox-bow) &bull; Teal</span>
+                                        </div>
+                                    </div>
+                                    <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-lulc_other" onchange="toggleVillageMapLayer('lulc_other', this.checked)">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 5. Urban Feasibility & Suitability -->
+                        <div class="vpanel-section-title">Urban Suitability (AHP Composite)</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot suitability"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Urban Feasibility (AHP Composite)</span>
+                                    <span class="vpanel-layer-file">URBANFEASIBILITY_MAP.shp &bull; Multi-Criteria Scores</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-suitability" onchange="toggleVillageMapLayer('suitability', this.checked)">
+                        </label>
+
+                        <!-- 5. Hydrology & Flood Screening -->
+                        <div class="vpanel-section-title">Hydrology &amp; Drainage</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot waterbodies"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Water Bodies &amp; Buffers</span>
+                                    <span class="vpanel-layer-file">WATERBODY_PROXIMITY_MAP.shp &bull; WRDO Buffers</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-waterbodies" onchange="toggleVillageMapLayer('waterbodies', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot flood_risk"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Drainage / Flood Risk Screening</span>
+                                    <span class="vpanel-layer-file">FLOOD_MAP.shp &bull; 1km - 5km Buffer Rings</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-flood_risk" onchange="toggleVillageMapLayer('flood_risk', this.checked)">
+                        </label>
+
+                        <!-- 5. Terrain & Physical Geography -->
+                        <div class="vpanel-section-title">Terrain & Physical Geography</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot slope"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Slope Classification Map</span>
+                                    <span class="vpanel-layer-file">SLOPEMAP.shp &bull; CartoDEM Slope Bands</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-slope" onchange="toggleVillageMapLayer('slope', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot soil"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Soil Series & Texture Map</span>
+                                    <span class="vpanel-layer-file">SOILMAP.shp &bull; NBSS&LUP Pedology</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-soil" onchange="toggleVillageMapLayer('soil', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot geomorphology"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Geomorphology Landforms</span>
+                                    <span class="vpanel-layer-file">GEOMORPHOLOGY.shp &bull; GSI / KSRSAC</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-geomorphology" onchange="toggleVillageMapLayer('geomorphology', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #0284c7; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Groundwater Prospects (Bhuvan GWIS)</span>
+                                    <span class="vpanel-layer-file">ISRO NRSC Bhujal GWIS &bull; 1:50k RGNDWM Hydrogeology</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-groundwater_prospects" onchange="toggleVillageMapLayer('groundwater_prospects', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-swatch contour_589m"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Elevation Contours (MSL)</span>
+                                    <span class="vpanel-layer-file">CONTOUR_589M.shp &bull; Topo Contours</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-contour_589m" onchange="toggleVillageMapLayer('contour_589m', this.checked)">
+                        </label>
+
+                        <!-- 6. Meteorology & Climate -->
+                        <div class="vpanel-section-title">Meteorology & Climate</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot rainfall" style="background-color: #0284c7; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Rainfall Distribution</span>
+                                    <span class="vpanel-layer-file">RAINFALL2023.shp &bull; KSNDMC / IMD Isohyets</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-rainfall" onchange="toggleVillageMapLayer('rainfall', this.checked)">
+                        </label>
+
+                        <!-- 7. Cadastral & Survey Parcels -->
+                        <div class="vpanel-section-title">Cadastral &amp; Survey Parcels</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #f59e0b; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Cadastral Survey Parcels</span>
+                                    <span class="vpanel-layer-file">Bhoomi / Revenue Cadastre &bull; Sy No &amp; Hissa</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-cadastral" onchange="toggleVillageMapLayer('cadastral', this.checked)">
+                        </label>
+
+                        <!-- 8. Utilities Infrastructure GIS -->
+                        <div class="vpanel-section-title">Utilities Infrastructure (4 Sectors)</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #0284c7; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Water Supply Network &amp; WTP</span>
+                                    <span class="vpanel-layer-file">KUWSDB / CMC 54 MLD Mains &amp; GLSR</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-util_water" onchange="toggleVillageMapLayer('util_water', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #b45309; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Underground Drainage (UGD) &amp; STP</span>
+                                    <span class="vpanel-layer-file">Central 18 MLD STP &amp; Trunk Outfalls</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-util_ugd" onchange="toggleVillageMapLayer('util_ugd', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #eab308; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Electricity Grid &amp; Substations</span>
+                                    <span class="vpanel-layer-file">HESCOM / KPTCL 110kV &amp; 33kV Stations</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-util_power" onchange="toggleVillageMapLayer('util_power', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #0d9488; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">Stormwater Drainage Channels</span>
+                                    <span class="vpanel-layer-file">Muchakhandi Nala &amp; Primary Drains</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-util_storm" onchange="toggleVillageMapLayer('util_storm', this.checked)">
+                        </label>
+
+                        <!-- 9. Hydrodynamic Flood Scenarios -->
+                        <div class="vpanel-section-title">Hydrodynamic Flood Modeling (2D Scenarios)</div>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #38bdf8; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">10-Year Scenario (Q=45,000 cfs)</span>
+                                    <span class="vpanel-layer-file">Depth: 0.5 - 1.8 m &bull; Lowland Inundation</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-flood_10yr" onchange="toggleVillageMapLayer('flood_10yr', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #2563eb; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">25-Year Scenario (Q=85,000 cfs)</span>
+                                    <span class="vpanel-layer-file">Depth: 1.0 - 2.8 m &bull; Fluvial Flood Extent</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-flood_25yr" onchange="toggleVillageMapLayer('flood_25yr', this.checked)">
+                        </label>
+                        <label class="vpanel-layer-item">
+                            <div class="vpanel-item-left">
+                                <span class="vpanel-color-dot" style="background-color: #1e1b4b; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>
+                                <div class="vpanel-text-group">
+                                    <span class="vpanel-layer-name">50-Year Scenario (Q=140,000 cfs)</span>
+                                    <span class="vpanel-layer-file">Depth: 1.8 - 4.5 m &bull; Almatti 589m MSL Backwater</span>
+                                </div>
+                            </div>
+                            <input type="checkbox" class="vpanel-toggle-input" id="vpanel-chk-flood_50yr" onchange="toggleVillageMapLayer('flood_50yr', this.checked)">
+                        </label>
+                    </div>
+
+                    <div class="vpanel-footer">
+                        <button class="vpanel-detail-btn" onclick="openVillageAnalysisModal()" title="View Detailed 15-Domain Analysis">
+                            <i class="fa-solid fa-chart-pie"></i> Detailed Analysis & Cost Calculator
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Urban Zones Map Legend (Hidden on initial load, togglable via legend tool or zone selection) -->
+            <div class="urban-zones-floating-legend collapsed" id="urban-zones-legend" style="display: none;">
+                <div class="legend-header" onclick="toggleZonesLegend()">
+                    <div class="legend-title">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Urban Zones, Roads &amp; LULC Legend</span>
+                    </div>
+                    <button class="legend-collapse-btn" id="legend-collapse-btn" title="Toggle Legend"><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+                <div class="legend-items" id="legend-items-container">
+                    <div class="legend-row" onclick="selectUrbanZone(1)" title="Click to zoom to Zone 1">
+                        <span class="legend-swatch z1" style="background-color: #ef4444; border-color: #dc2626;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Zone 1 &bull; Central / High</span>
+                            <span class="legend-cost">Crimson Red (#ef4444)</span>
+                        </div>
+                    </div>
+                    <div class="legend-row" onclick="selectUrbanZone(2)" title="Click to zoom to Zone 2">
+                        <span class="legend-swatch z2" style="background-color: #ea580c; border-color: #c2410c;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Zone 2 &bull; Moderate-High</span>
+                            <span class="legend-cost">Orange (#ea580c)</span>
+                        </div>
+                    </div>
+                    <div class="legend-row" onclick="selectUrbanZone(3)" title="Click to zoom to Zone 3">
+                        <span class="legend-swatch z3" style="background-color: #16a34a; border-color: #15803d;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Zone 3 &bull; Favorable</span>
+                            <span class="legend-cost">Green (#16a34a)</span>
+                        </div>
+                    </div>
+                    <div class="legend-row" onclick="selectUrbanZone(4)" title="Click to zoom to Zone 4">
+                        <span class="legend-swatch z4" style="background-color: #9333ea; border-color: #7e22ce;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Zone 4 &bull; Peripheral</span>
+                            <span class="legend-cost">Purple (#9333ea)</span>
+                        </div>
+                    </div>
+                    <div class="legend-row" title="Road Network – State/National Highways & Major Roads">
+                        <span class="legend-swatch-line" style="display:inline-block; width:18px; height:4px; background:#0f172a; border-radius:2px; flex-shrink:0;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Road Network</span>
+                            <span class="legend-cost">Distinguishable Line Style</span>
+                        </div>
+                    </div>
+                    <div class="legend-row" title="Road Proximity Buffer (100m, 250m, 500m, 1km)">
+                        <span class="legend-swatch-buf" style="display:inline-block; width:18px; height:14px; background:rgba(6, 182, 212, 0.35); border:1.5px dashed #0891b2; border-radius:3px; flex-shrink:0;"></span>
+                        <div class="legend-text">
+                            <span class="legend-name">Road Proximity</span>
+                            <span class="legend-cost">Translucent Metric Buffer</span>
+                        </div>
+                    </div>
+
+                    <!-- Land Use / Land Cover Parcels Legend (45,743 Features) -->
+                    <div style="border-top:1px solid #e2e8f0; margin-top:6px; padding-top:6px;">
+                        <div style="font-size:10px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:3px; display:flex; justify-content:space-between; align-items:center;">
+                            <span>LULC Parcels (KSRSAC)</span>
+                            <span style="font-size:9px; color:#0369a1; background:#e0f2fe; padding:1px 5px; border-radius:3px; font-weight:700;">45,743 Source Features</span>
+                        </div>
+                        <div style="font-size:9px; color:#64748b; margin-bottom:5px;">
+                            Dataset: <strong>LULCMAP.shp</strong> | In Village: <strong id="legend-lulc-village-total" style="color:#059669;">--</strong> | Status: <span style="color:#059669; font-weight:600;">Verified (100% Coverage)</span>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #84cc16; border-color: #4d7c0f;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Agricultural Land <small style="color:#64748b;">(Crop, Plantation, Fallow)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_agriculture">--</strong> parcels in village &bull; Lime Green</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #f97316; border-color: #c2410c;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Built-up / Settlement <small style="color:#64748b;">(Rural, Urban, Transport)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_builtup">--</strong> parcels in village &bull; Coral Orange</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #0284c7; border-color: #0369a1;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Water Bodies <small style="color:#64748b;">(Pond, Canal, Stream, Tank)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_water">--</strong> parcels in village &bull; Azure Blue</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #15803d; border-color: #14532d;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Vegetation / Forest <small style="color:#64748b;">(Scrub, Plantation, Forest)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_forest">--</strong> parcels in village &bull; Forest Green</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #ca8a04; border-color: #a16207;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Barren / Fallow Land <small style="color:#64748b;">(Wastelands, Stony, Scrub)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_barren">--</strong> parcels in village &bull; Ochre Tan</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #0d9488; border-color: #0f766e;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Other / Wetlands <small style="color:#64748b;">(Inland natural waterlogged)</small></span>
+                                <span class="legend-cost"><strong id="legend-count-lulc_other">--</strong> parcels in village &bull; Teal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ISRO NRSC Bhuvan Ground Water Prospects Legend -->
+                    <div style="border-top:1px solid #e2e8f0; margin-top:6px; padding-top:6px;">
+                        <div style="font-size:10px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:3px; display:flex; justify-content:space-between; align-items:center;">
+                            <span>Groundwater Prospects (Bhuvan GWIS)</span>
+                            <span style="font-size:9px; color:#0284c7; background:#e0f2fe; padding:1px 5px; border-radius:3px; font-weight:700;">1:50,000 RGNDWM</span>
+                        </div>
+                        <div style="font-size:9px; color:#64748b; margin-bottom:5px;">
+                            Source: <strong>ISRO NRSC Bhuvan Bhujal & CGWB</strong> | VIBGYOR Hydrogeology
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #0284c7; border-color: #0369a1;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">High / Excellent Prospect (200 - 300+ LPM)</span>
+                                <span class="legend-cost">Valley Fill Alluvium / Canal Seepage</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #0ea5e9; border-color: #0284c7;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Good to High Prospect (150 - 300 LPM)</span>
+                                <span class="legend-cost">Weathered Plateau/Pediplain under Canal Command</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #0d9488; border-color: #0f766e;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Good / Moderate to Good (100 - 200 LPM)</span>
+                                <span class="legend-cost">Moderately Weathered Pediplain (PPM)</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #10b981; border-color: #059669;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Moderate Prospect (50 - 120 LPM)</span>
+                                <span class="legend-cost">Shallow Weathered Pediplain (PPS)</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #f59e0b; border-color: #d97706;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Moderate to Low Prospect (30 - 75 LPM)</span>
+                                <span class="legend-cost">Dissected Plateau / Thin Regolith</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #f43f5e; border-color: #e11d48;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Low / Poor Prospect (15 - 45 LPM)</span>
+                                <span class="legend-cost">Pediment-Inselberg Complex / High Runoff</span>
+                            </div>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-swatch" style="background-color: #dc2626; border-color: #b91c1c;"></span>
+                            <div class="legend-text">
+                                <span class="legend-name">Poor / Very Low Prospect (&lt; 15 LPM)</span>
+                                <span class="legend-cost">Structural Hills &amp; Linear Ridges (Runoff Zone)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Floating Bottom-Right Map Legend Button (Wide Rectangular Apple Liquid Glass Button) -->
+            <button class="map-floating-legend-btn" id="btn-toggle-legend" onclick="toggleZonesLegend()" title="Toggle Symbology Legend" aria-label="Toggle Legend">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Legend</span>
+            </button>
 
             <!-- Map HUD Overlays -->
             <div class="map-coords-hud" id="coords-hud">
@@ -102,19 +869,185 @@
             </div>
 
             <div class="map-quick-tools">
+                <!-- 1. Reset to Bagalkot Center -->
+                <button class="tool-btn" id="btn-reset-map-view" onclick="resetMapView()" title="Reset to Bagalkot Center">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <!-- 2. Find My Location (Browser GPS) -->
+                <button class="tool-btn" id="btn-quick-my-location" onclick="handleMyLocationClick()" title="Find My Location (Browser GPS)">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+                <!-- 3. Remaining Existing Buttons (Preserving Relative Order) -->
+                <button class="tool-btn" id="btn-toggle-inspector-tool" onclick="toggleInspector()" title="Toggle Feature & Site Inspector (Left Side)">
+                    <i class="fa-solid fa-circle-info"></i>
+                </button>
+                <button class="tool-btn" id="btn-toggle-vlayers-tool" onclick="toggleVillageLayerPanel()" title="Toggle Selected Village – Map Layers (Right Side)">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+                <button class="tool-btn" id="bhoomi-quick-tool" onclick="openBhoomiModal()" title="Official Karnataka Bhoomi Maps & Land Records Portal" style="background: #ecfdf5; border-color: #059669; color: #047857;">
+                    <i class="fa-solid fa-landmark"></i>
+                </button>
+                <button class="tool-btn" id="clear-plot-btn" onclick="clearSelectedPlot()" title="Clear Selected Plot Parcel" style="display: none; background: #fffbeb; border-color: #f59e0b; color: #d97706;">
+                    <i class="fa-solid fa-vector-square"></i>
+                </button>
                 <button class="tool-btn active-toggle" id="eval-tool-btn" onclick="toggleEvaluationMode()" title="Toggle Point Inspection (Click Map to Evaluate Site)">
                     <i class="fa-solid fa-crosshairs"></i>
                 </button>
-                <button class="tool-btn" onclick="resetMapView()" title="Reset to Bagalkot Center">
-                    <i class="fa-solid fa-house"></i>
-                </button>
-                <button class="tool-btn" onclick="toggleBasemapSelector()" title="Switch Basemap">
+                <button class="tool-btn" id="btn-switch-basemap" onclick="toggleBasemapSelector()" title="Switch Basemap">
                     <i class="fa-solid fa-images"></i>
                 </button>
-                <button class="tool-btn" onclick="openModal('legend-modal')" title="View Active Legends">
-                    <i class="fa-solid fa-list-check"></i>
+                <!-- 4. Toggle Portal Navigation & Tools (MUST BE LAST BUTTON) -->
+                <button class="tool-btn" id="btn-toggle-portal-header" onclick="toggleAppHeader()" title="Toggle Portal Navigation & Tools">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
+
+            <!-- Bottom-Center Floating GIS Measurement Toolbar: Measure Length -> Measure Area -> Draw Polygon -->
+            <div class="map-bottom-center-toolbar" id="map-bottom-center-toolbar" role="toolbar" aria-label="Map Measurement and Drawing Tools">
+                <button type="button" class="tool-btn-map" id="btn-tool-measure-length" onclick="toggleMeasureLengthTool()" title="Measure Length: Click points on map to measure total distance">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                    <span><span class="lbl-measure-prefix">Measure </span>Length</span>
+                </button>
+                <button type="button" class="tool-btn-map" id="btn-tool-measure-area" onclick="toggleMeasureAreaTool()" title="Measure Area: Click vertices to draw a closed polygon and calculate area">
+                    <i class="fa-solid fa-draw-polygon"></i>
+                    <span><span class="lbl-measure-prefix">Measure </span>Area</span>
+                </button>
+                <button type="button" class="tool-btn-map" id="btn-tool-draw-polygon" onclick="toggleDrawPolygonTool()" title="Draw Polygon: Draw a custom temporary polygon boundary">
+                    <i class="fa-solid fa-pen-ruler"></i>
+                    <span><span class="lbl-draw-prefix">Draw </span>Polygon</span>
+                </button>
+            </div>
+
+            <!-- GIS Measure Length Floating Panel (Compact Modern Glass HUD) -->
+            <div class="gis-floating-hud" id="gis-measure-length-panel" style="display: none;">
+                <div class="gis-hud-header">
+                    <div class="gis-hud-title">
+                        <i class="fa-solid fa-ruler-combined" style="color: #0284c7;"></i>
+                        <span>Measure Length</span>
+                    </div>
+                    <button type="button" class="gis-hud-close" onclick="deactivateMeasureTools()" title="Close">&times;</button>
+                </div>
+                <div class="gis-hud-body">
+                    <div class="gis-hud-stats-block">
+                        <div class="gis-hud-primary-val">
+                            <span class="gis-hud-big-num highlight" id="gis-len-total-km">0.000 km</span>
+                            <span class="gis-hud-badge-tag"><span id="gis-len-points-count">0</span> pts</span>
+                        </div>
+                        <div class="gis-hud-sub-metrics">
+                            <span><strong id="gis-len-total-m">0.00 metres</strong></span>
+                            <span>&bull;</span>
+                            <span id="gis-len-segments-count">0 segments</span>
+                        </div>
+                    </div>
+                    <div class="gis-hud-instruction" id="gis-len-instruction">
+                        <i class="fa-solid fa-info-circle"></i> Click map points to measure distance.
+                    </div>
+                </div>
+                <div class="gis-hud-actions">
+                    <button type="button" class="gis-hud-btn primary" id="btn-finish-len" onclick="finishMeasureLength()" title="Finish Measurement">
+                        <i class="fa-solid fa-check"></i> Finish
+                    </button>
+                    <button type="button" class="gis-hud-btn secondary" onclick="resetMeasureLength()" title="Clear Points">
+                        <i class="fa-solid fa-rotate-left"></i> Clear
+                    </button>
+                    <button type="button" class="gis-hud-btn danger" onclick="deactivateMeasureTools()" title="Close Tool">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- GIS Measure Area Floating Panel (Compact Modern Glass HUD) -->
+            <div class="gis-floating-hud" id="gis-measure-area-panel" style="display: none;">
+                <div class="gis-hud-header">
+                    <div class="gis-hud-title">
+                        <i class="fa-solid fa-draw-polygon" style="color: #2563eb;"></i>
+                        <span>Measure Area</span>
+                    </div>
+                    <button type="button" class="gis-hud-close" onclick="deactivateMeasureTools()" title="Close">&times;</button>
+                </div>
+                <div class="gis-hud-body">
+                    <div class="gis-hud-stats-block">
+                        <div class="gis-hud-primary-val">
+                            <span class="gis-hud-big-num area" id="gis-area-acres">0.00 ac</span>
+                            <span class="gis-hud-badge-tag" id="gis-area-hectares">0.00 ha</span>
+                        </div>
+                        <div class="gis-hud-sub-metrics">
+                            <span><strong id="gis-area-sqm">0 m²</strong></span>
+                            <span>&bull;</span>
+                            <span id="gis-area-guntas">0 ac 0 guntas</span>
+                            <span>&bull;</span>
+                            <span>Perimeter: <span id="gis-area-perimeter">0.00 m</span></span>
+                        </div>
+                    </div>
+                    <div class="gis-hud-instruction" id="gis-area-instruction">
+                        <i class="fa-solid fa-info-circle"></i> Click vertices on map to enclose area.
+                    </div>
+                </div>
+                <div class="gis-hud-actions">
+                    <button type="button" class="gis-hud-btn primary" id="btn-finish-area" onclick="finishMeasureArea()" title="Finish Area Calculation">
+                        <i class="fa-solid fa-check"></i> Finish
+                    </button>
+                    <button type="button" class="gis-hud-btn secondary" onclick="resetMeasureArea()" title="Clear Vertices">
+                        <i class="fa-solid fa-rotate-left"></i> Clear
+                    </button>
+                    <button type="button" class="gis-hud-btn danger" onclick="deactivateMeasureTools()" title="Close Tool">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- GIS Draw Custom Polygon Floating Panel (Compact Modern Glass HUD) -->
+            <div class="gis-floating-hud" id="gis-draw-poly-panel" style="display: none;">
+                <div class="gis-hud-header">
+                    <div class="gis-hud-title">
+                        <i class="fa-solid fa-pen-ruler" style="color: #7c3aed;"></i>
+                        <span>Draw Polygon</span>
+                    </div>
+                    <button type="button" class="gis-hud-close" onclick="deactivateMeasureTools()" title="Close">&times;</button>
+                </div>
+                <div class="gis-hud-body">
+                    <div class="gis-hud-stats-block">
+                        <div class="gis-hud-primary-val">
+                            <span class="gis-hud-big-num draw" id="gis-draw-acres">0.00 ac</span>
+                            <span class="gis-hud-badge-tag"><span id="gis-draw-vertices">0</span> verts</span>
+                        </div>
+                        <div class="gis-hud-sub-metrics">
+                            <span><strong id="gis-draw-sqm">0 m²</strong></span>
+                            <span>&bull;</span>
+                            <span id="gis-draw-guntas">0 ac 0 guntas</span>
+                            <span>&bull;</span>
+                            <span>Perimeter: <span id="gis-draw-perimeter">0.00 m</span></span>
+                            <span>&bull;</span>
+                            <span id="gis-draw-status" style="font-weight:600; color:#7c3aed;">Drawing</span>
+                        </div>
+                        <!-- Dynamic Comparison & Market Valuation Pill -->
+                        <div id="gis-draw-comparison-pill" style="display:none; margin-top:6px; font-size:10px; background:rgba(245, 243, 255, 0.95); border:1px solid #c4b5fd; border-radius:6px; padding:4px 6px; text-align:left; color:#4c1d95; line-height:1.4;">
+                            <div id="gis-draw-comp-text" style="font-weight:600;"></div>
+                            <div id="gis-draw-mkt-text" style="color:#047857; font-weight:700; margin-top:2px;"></div>
+                        </div>
+                    </div>
+                    <div class="gis-hud-instruction" id="gis-draw-instruction">
+                        <i class="fa-solid fa-info-circle"></i> Click map points to sketch polygon.
+                    </div>
+                </div>
+                <div class="gis-hud-actions">
+                    <button type="button" class="gis-hud-btn primary" id="btn-finish-draw" onclick="finishDrawPolygon()" title="Finish Drawing">
+                        <i class="fa-solid fa-check"></i> Finish
+                    </button>
+                    <button type="button" class="gis-hud-btn info" id="btn-inspect-draw" onclick="openInspectorForDrawnPolygon()" style="display:none; background:#7c3aed; color:#fff;" title="Open in Feature & Site Inspector">
+                        <i class="fa-solid fa-table-list"></i> Inspect
+                    </button>
+                    <button type="button" class="gis-hud-btn secondary" onclick="resetDrawPolygon()" title="Clear Sketch">
+                        <i class="fa-solid fa-rotate-left"></i> Clear
+                    </button>
+                    <button type="button" class="gis-hud-btn danger" onclick="deactivateMeasureTools()" title="Close Tool">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Floating Location Toast Container -->
+            <div class="location-toast-container" id="location-toast-container"></div>
 
             <!-- Basemap Selector Popup -->
             <div class="basemap-selector" id="basemap-selector">
@@ -126,6 +1059,14 @@
                 <label class="basemap-option">
                     <input type="radio" name="basemap" value="satellite" onchange="changeBasemap('satellite')">
                     <span>Esri World Imagery (Satellite)</span>
+                </label>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="hybrid" onchange="changeBasemap('hybrid')">
+                    <span>Satellite Hybrid (Imagery + Labels)</span>
+                </label>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="terrain" onchange="changeBasemap('terrain')">
+                    <span>OpenTopoMap (Terrain & Contours)</span>
                 </label>
                 <label class="basemap-option">
                     <input type="radio" name="basemap" value="carto" onchange="changeBasemap('carto')">
@@ -140,21 +1081,38 @@
                     <span id="loading-layer-name">Rendering GIS Layer...</span>
                 </div>
             </div>
-        </main>
-
-        <!-- Right Inspector Panel (Collapsible) -->
-        <aside class="inspector-panel" id="inspector-panel">
-            <div class="inspector-header">
-                <h3><i class="fa-solid fa-circle-info"></i> Feature & Site Inspector</h3>
-                <button class="close-inspector-btn" onclick="closeInspector()">&times;</button>
-            </div>
-            <div class="inspector-content" id="inspector-content">
-                <div class="inspector-empty-state">
-                    <i class="fa-regular fa-hand-pointer"></i>
-                    <p>Click any map feature or click any location on the map to evaluate site suitability, land availability, and cost provenance.</p>
+            <!-- Left Feature & Site Inspector Panel (Floating, Collapsible) -->
+            <aside class="inspector-panel" id="inspector-panel" style="display: none;">
+                <div class="bottom-sheet-handle-bar" onclick="toggleInspectorCollapse()" title="Drag or tap to expand/minimize"></div>
+                <div class="inspector-header">
+                    <h3><i class="fa-solid fa-circle-info"></i> Feature &amp; Site Inspector</h3>
+                    <div class="inspector-header-actions">
+                        <button class="btn-clear-plot-header" id="clear-plot-header-btn" onclick="clearSelectedPlot()" title="Clear Selected Plot" style="display:none;">
+                            <i class="fa-solid fa-xmark"></i> Clear Plot
+                        </button>
+                        <button class="inspector-btn-icon" id="inspector-collapse-btn" onclick="toggleInspectorCollapse()" title="Minimize / Expand Inspector">
+                            <i class="fa-solid fa-chevron-up"></i>
+                        </button>
+                        <button class="inspector-btn-icon" onclick="closeInspector()" title="Close Inspector">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </aside>
+                <div class="inspector-content" id="inspector-content">
+                    <div class="inspector-empty-state">
+                        <i class="fa-regular fa-hand-pointer"></i>
+                        <p>Click any map feature or click any location on the map to evaluate site suitability, land availability, and cost provenance.</p>
+                    </div>
+                </div>
+                <!-- Bottom Action: Download PDF Report (Apple Liquid Glass Styled) -->
+                <div class="inspector-footer" id="inspector-footer">
+                    <button class="btn-download-inspector-pdf" id="btn-download-inspector-pdf" onclick="downloadInspectorPdfReport()" title="Download PDF Report for Currently Selected Map Feature">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Download PDF Report</span>
+                    </button>
+                </div>
+            </aside>
+        </main>
     </div>
 
     <!-- Modal 1: GIS Dataset Inventory -->
@@ -341,15 +1299,684 @@
         </div>
     </div>
 
-    <!-- Modal 7: Data Quality & Warnings -->
+    <!-- Modal 7: Data Quality & Warnings Dashboard -->
     <div class="modal-overlay" id="warnings-modal">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-xlarge">
             <div class="modal-header">
-                <h2><i class="fa-solid fa-triangle-exclamation"></i> Data Health & Quality Warnings</h2>
-                <button class="modal-close-btn" onclick="closeModal('warnings-modal')">&times;</button>
+                <h2><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Data Health &amp; Quality Warnings Dashboard</h2>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button class="nav-btn" onclick="openAdminImportModal()" style="background:#2563eb; color:#fff; font-size:11px;">
+                        <i class="fa-solid fa-file-import"></i> Data Import Console
+                    </button>
+                    <button class="nav-btn" onclick="loadDataHealthDashboard()" style="background:#0f172a; color:#fff; font-size:11px;">
+                        <i class="fa-solid fa-rotate"></i> Refresh Audit
+                    </button>
+                    <button class="modal-close-btn" onclick="closeModal('warnings-modal')">&times;</button>
+                </div>
             </div>
             <div class="modal-body" id="warnings-modal-body">
-                <!-- Dynamically populated from missing_data_report -->
+                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Auditing 5 analytical modules &amp; data health...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Village-Wise GIS Analysis, Suitability & Cost Estimator -->
+    <div class="modal-overlay" id="village-analysis-modal">
+        <div class="modal-dialog modal-xlarge">
+            <div class="modal-header">
+                <div class="village-modal-header-info">
+                    <h2><i class="fa-solid fa-tree-city" style="color: #3b82f6;"></i> <span id="vm-village-name">Village GIS Analysis</span></h2>
+                    <p id="vm-village-subtitle">Comprehensive Spatial Overlay, Suitability Assessment & Cost Estimation &bull; Bagalkot Study Area</p>
+                </div>
+                <div class="village-modal-header-actions">
+                    <button class="nav-btn" onclick="zoomToActiveVillage(); closeModal('village-analysis-modal');" title="Zoom to village boundary on map">
+                        <i class="fa-solid fa-crosshairs"></i> View on Map
+                    </button>
+                    <button class="modal-close-btn" onclick="closeModal('village-analysis-modal')">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="village-analysis-modal-body">
+                <!-- Nav tabs -->
+                <div class="village-modal-tabs">
+                    <button class="vtab-btn active" id="btn-vtab-overview" onclick="switchVillageTab('vtab-overview')">
+                        <i class="fa-solid fa-circle-info"></i> Overview & Metrics
+                    </button>
+                    <button class="vtab-btn" id="btn-vtab-lulc" onclick="switchVillageTab('vtab-lulc')">
+                        <i class="fa-solid fa-layer-group"></i> Land Use & Land Cover
+                    </button>
+                    <button class="vtab-btn" id="btn-vtab-suitability" onclick="switchVillageTab('vtab-suitability')">
+                        <i class="fa-solid fa-chart-pie"></i> Urban Suitability (AHP)
+                    </button>
+                    <button class="vtab-btn" id="btn-vtab-constraints" onclick="switchVillageTab('vtab-constraints')">
+                        <i class="fa-solid fa-mountain-city"></i> Terrain & Constraints
+                    </button>
+                    <button class="vtab-btn highlight" id="btn-vtab-cost" onclick="switchVillageTab('vtab-cost')">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> Cost Analysis & Calculator
+                    </button>
+                    <button class="vtab-btn" id="btn-vtab-statutory" onclick="switchVillageTab('vtab-statutory')">
+                        <i class="fa-solid fa-scale-balanced"></i> Statutory Rules & Availability
+                    </button>
+                </div>
+
+                <div class="village-tab-content-area" id="village-tab-content-area">
+                    <div class="inspector-card">
+                        <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Select or search any village to view comprehensive GIS analysis...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 9: Karnataka Official Bhoomi Maps & Land Records Integration -->
+    <div class="modal-overlay" id="bhoomi-modal">
+        <div class="modal-dialog modal-xlarge">
+            <div class="modal-header" style="background: linear-gradient(135deg, #064e3b 0%, #047857 100%); color: #fff;">
+                <div class="village-modal-header-info">
+                    <h2 style="color: #fff;"><i class="fa-solid fa-landmark-flag" style="color: #34d399;"></i> Karnataka Bhoomi Maps & Land Records Services</h2>
+                    <p style="color: #d1fae5;">Official Revenue Department Services &bull; District: Bagalkot &bull; Cadastral Maps & RTC (Pahani)</p>
+                </div>
+                <div class="village-modal-header-actions">
+                    <a href="https://rdservices.karnataka.gov.in/BhoomiMaps" target="_blank" rel="noopener noreferrer" class="nav-btn" style="background: #10b981; color: #fff; border-color: #34d399;" title="Open Official Bhoomi Maps in New Tab">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Bhoomi Maps
+                    </a>
+                    <button class="modal-close-btn" style="color: #fff;" onclick="closeModal('bhoomi-modal')">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="bhoomi-modal-body">
+                <!-- Nav tabs -->
+                <div class="village-modal-tabs">
+                    <button class="vtab-btn active" id="btn-btab-maps" onclick="switchBhoomiTab('btab-maps')">
+                        <i class="fa-solid fa-map-location-dot"></i> Bhoomi Maps (Spatial)
+                    </button>
+                    <button class="vtab-btn" id="btn-btab-lookup" onclick="switchBhoomiTab('btab-lookup')">
+                        <i class="fa-solid fa-magnifying-glass"></i> Survey Number Matching & RTC
+                    </button>
+                    <button class="vtab-btn" id="btn-btab-userrtc" onclick="switchBhoomiTab('btab-userrtc')">
+                        <i class="fa-solid fa-file-contract"></i> Record User RTC Document
+                    </button>
+                    <button class="vtab-btn" id="btn-btab-legal" onclick="switchBhoomiTab('btab-legal')">
+                        <i class="fa-solid fa-scale-balanced"></i> Legal Title vs RTC Reference
+                    </button>
+                </div>
+
+                <!-- Tab Contents Area -->
+                <div class="bhoomi-tab-content-area" id="bhoomi-tab-content-area">
+                    <!-- TAB 1: BHOOMI MAPS (SPATIAL) -->
+                    <div class="vtab-section" id="sec-btab-maps">
+                        <div class="alert-banner info" style="background: #ecfdf5; border-color: #a7f3d0; color: #065f46; margin-bottom: 14px;">
+                            <i class="fa-solid fa-circle-check" style="color: #059669; font-size: 18px;"></i>
+                            <div>
+                                <strong>Official Portal:</strong> Government of Karnataka Bhoomi Maps (Revenue Department) &bull; 
+                                <code>https://rdservices.karnataka.gov.in/BhoomiMaps</code><br>
+                                <small>Interactive spatial revenue cadastre: view surveyed parcel boundaries, village maps, and cadastral survey numbers.</small>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar for Launching Official Service -->
+                        <div class="bhoomi-launch-bar" style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                            <a href="https://rdservices.karnataka.gov.in/BhoomiMaps" target="_blank" rel="noopener noreferrer" class="bhoomi-btn-launch primary" style="background: #047857; color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Official Bhoomi Maps (rdservices.karnataka.gov.in)
+                            </a>
+                            <a href="https://landrecords.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="bhoomi-btn-launch" style="background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-globe"></i> Bhoomi Land Records Main Portal
+                            </a>
+                            <a href="https://landrecords.karnataka.gov.in/Service84/" target="_blank" rel="noopener noreferrer" class="bhoomi-btn-launch" style="background: #2563eb; color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-file-invoice"></i> View RTC (Service84)
+                            </a>
+                        </div>
+
+                        <!-- Location Cross-Reference Card -->
+                        <div class="inspector-card" style="border: 2px solid #a7f3d0; background: #f0fdf4; margin-bottom: 14px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <h4 style="color:#065f46; margin:0;"><i class="fa-solid fa-location-crosshairs"></i> Selected GIS Location Cross-Reference Helper</h4>
+                                <span class="badge" style="background:#d1fae5; color:#065f46; font-weight:700;">Parameters for Bhoomi Maps</span>
+                            </div>
+                            <p style="font-size: 11px; color: #334155; margin-bottom: 10px;">
+                                Use these exact parameters when navigating the official Bhoomi Maps portal to quickly zoom to your selected parcel:
+                            </p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                                <div style="background: #fff; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                    <div style="font-size: 10px; color: #64748b; font-weight: 600;">DISTRICT</div>
+                                    <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Bagalkot</div>
+                                </div>
+                                <div style="background: #fff; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                    <div style="font-size: 10px; color: #64748b; font-weight: 600;">TALUK</div>
+                                    <div style="font-size: 13px; font-weight: 700; color: #0f172a;" id="bmap-taluk-name">Bagalkot</div>
+                                </div>
+                                <div style="background: #fff; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                    <div style="font-size: 10px; color: #64748b; font-weight: 600;">VILLAGE</div>
+                                    <div style="font-size: 13px; font-weight: 700; color: #0f172a;" id="bmap-village-name">Bagalkota</div>
+                                </div>
+                                <div style="background: #fff; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                    <div style="font-size: 10px; color: #64748b; font-weight: 600;">BHOOMI VILLAGE CODE</div>
+                                    <div style="font-size: 13px; font-weight: 700; color: #047857;"><code id="bmap-bhoomi-code">0205010001</code></div>
+                                </div>
+                                <div style="background: #fff; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                    <div style="font-size: 10px; color: #64748b; font-weight: 600;">GPS COORDINATES</div>
+                                    <div style="font-size: 12px; font-weight: 600; color: #2563eb;" id="bmap-coords">16.18241°N, 75.69832°E</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Embedded Viewer Container with SAMEORIGIN Fallback -->
+                        <div class="bhoomi-embed-container" style="position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; min-height: 440px;">
+                            <div class="bhoomi-fallback-card" id="bhoomi-fallback-card" style="padding: 30px 20px; text-align: center; max-width: 640px; margin: 0 auto;">
+                                <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: #047857; margin-bottom: 12px;"></i>
+                                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Official Bhoomi Maps Security Notice</h3>
+                                <p style="font-size: 12px; color: #475569; line-height: 1.5; margin-bottom: 16px;">
+                                    The Government of Karnataka Bhoomi Maps portal (<code>rdservices.karnataka.gov.in</code>) sets the <code>X-Frame-Options: SAMEORIGIN</code> security policy to prevent framing by third-party applications.
+                                    To access official cadastral survey maps, parcel sketches, and boundary drawings safely, please open the official site directly:
+                                </p>
+                                <a href="https://rdservices.karnataka.gov.in/BhoomiMaps" target="_blank" rel="noopener noreferrer" class="nav-btn highlight-btn" style="display: inline-flex; justify-content: center; font-size: 14px; padding: 12px 24px; background: #047857; color: #fff; text-decoration: none;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Official Bhoomi Maps in New Tab
+                                </a>
+                                <div style="margin-top: 14px; font-size: 11px; color: #64748b;">
+                                    <strong>Step 1:</strong> Click above &bull; <strong>Step 2:</strong> Select District Bagalkot &bull; <strong>Step 3:</strong> Choose Village & Survey No.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: SURVEY NUMBER MATCHING & RTC -->
+                    <div class="vtab-section" id="sec-btab-lookup" style="display:none;">
+                        <div class="inspector-card" style="border: 1px solid #bfdbfe; background: #eff6ff; margin-bottom: 14px;">
+                            <h4 style="color:#1d4ed8; margin:0 0 6px 0;"><i class="fa-solid fa-magnifying-glass"></i> Cadastral Survey Lookup Interface</h4>
+                            <p style="font-size:11px; color:#334155; margin:0;">
+                                Enter official revenue identifiers to match your plot with certified Bhoomi RTC records or generate guided links to the Government portal. <em>Note: Physical GIS polygon OBJECTIDs are not official survey numbers.</em>
+                            </p>
+                        </div>
+
+                        <div class="bhoomi-form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; background: #fff; padding: 14px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">District</label>
+                                <input type="text" value="Bagalkot" readonly style="width: 100%; padding: 7px 10px; font-size: 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; font-weight: 600;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Taluk *</label>
+                                <select id="bhoomi-taluk-select" class="village-dropdown-select" style="width: 100%; font-size: 12px;" onchange="onBhoomiTalukChanged()">
+                                    <option value="Bagalkot">Bagalkot</option>
+                                    <option value="Badami">Badami</option>
+                                    <option value="Bilagi">Bilagi</option>
+                                    <option value="Hungund">Hungund</option>
+                                    <option value="Jamkhandi">Jamkhandi</option>
+                                    <option value="Mudhol">Mudhol</option>
+                                    <option value="Guledagudda">Guledagudda</option>
+                                    <option value="Ilkal">Ilkal</option>
+                                    <option value="Rabkavi Banhatti">Rabkavi Banhatti</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Hobli *</label>
+                                <select id="bhoomi-hobli-select" class="village-dropdown-select" style="width: 100%; font-size: 12px;">
+                                    <option value="Bagalkot Kasaba">Bagalkot Kasaba</option>
+                                    <option value="Kaladgi">Kaladgi</option>
+                                    <option value="Sitimani">Sitimani</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Village *</label>
+                                <select id="bhoomi-village-select" class="village-dropdown-select" style="width: 100%; font-size: 12px;" onchange="onBhoomiVillageChanged()">
+                                    <option value="Bagalkota">Bagalkota</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Survey Number *</label>
+                                <input type="text" id="bhoomi-survey-input" placeholder="e.g. 102, 45, 88" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;" onkeydown="if(event.key==='Enter') executeSurveyMatch()">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Surnoc</label>
+                                <input type="text" id="bhoomi-surnoc-input" value="*" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Hissa Number</label>
+                                <input type="text" id="bhoomi-hissa-input" value="*" placeholder="e.g. 1A, 2, *" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+                            <button class="nav-btn highlight-btn" onclick="executeSurveyMatch()" style="background: #047857; color: #fff; border-color: #10b981;">
+                                <i class="fa-solid fa-magnifying-glass"></i> Match Survey & Check RTC
+                            </button>
+                            <button class="nav-btn" onclick="openOfficialRtcPortal()" style="background: #2563eb; color: #fff; border-color: #3b82f6;">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Official RTC Service (Service84)
+                            </button>
+                            <button class="nav-btn" onclick="switchBhoomiTab('btab-userrtc')" style="background: #f8fafc; color: #334155; border-color: #cbd5e1;">
+                                <i class="fa-solid fa-file-circle-plus"></i> Record User RTC Document
+                            </button>
+                        </div>
+
+                        <!-- Match Results Output Container -->
+                        <div id="bhoomi-survey-match-result">
+                            <div class="inspector-card" style="text-align: center; padding: 24px;">
+                                <i class="fa-solid fa-search" style="font-size: 28px; color: #94a3b8; margin-bottom: 8px;"></i>
+                                <h4 style="color: #475569; margin: 0 0 4px 0;">Ready for Survey Matching</h4>
+                                <p style="font-size: 11px; color: #64748b; margin: 0;">
+                                    Enter a survey number above (or test with verified samples: <strong>Bagalkota Sy 102/1A</strong>, <strong>Bagalkota Sy 45</strong>, <strong>Muchakhandi Sy 88/2</strong>) and click 'Match Survey'.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: RECORD USER RTC DOCUMENT -->
+                    <div class="vtab-section" id="sec-btab-userrtc" style="display:none;">
+                        <div class="alert-banner warning" style="margin-bottom: 14px;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <strong>User-Supplied Record Disclosure:</strong>
+                                Information submitted here is sourced from the user's officially obtained physical or digital RTC (Pahani).
+                                <strong>It will be explicitly watermarked as "User-Supplied Record (Unverified by Government API)".</strong>
+                                Do not enter citizen Aadhaar numbers, phone numbers, or private personal data.
+                            </div>
+                        </div>
+
+                        <div class="bhoomi-form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; background: #fff; padding: 14px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Link to Selected Plot ID</label>
+                                <input type="text" id="urtc-plot-id" readonly placeholder="Auto-populated if plot selected" style="width: 100%; padding: 7px 10px; font-size: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Village Name *</label>
+                                <input type="text" id="urtc-village" value="Bagalkota" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Taluk *</label>
+                                <input type="text" id="urtc-taluk" value="Bagalkot" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Survey Number *</label>
+                                <input type="text" id="urtc-survey-no" placeholder="e.g. 102" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Surnoc</label>
+                                <input type="text" id="urtc-surnoc" value="*" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Hissa Number</label>
+                                <input type="text" id="urtc-hissa" value="*" placeholder="e.g. 1, 2, A, *" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Recorded Owner Name(s) as per RTC *</label>
+                                <input type="text" id="urtc-owner-name" placeholder="Enter Khatedar name(s) (supports multiple owners separated by commas)" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Ownership Type</label>
+                                <select id="urtc-ownership-type" class="village-dropdown-select" style="width: 100%; font-size: 12px;">
+                                    <option value="Individual Khatedar">Individual Khatedar</option>
+                                    <option value="Joint Khatedars (Multiple Owners)">Joint Khatedars (Multiple Owners)</option>
+                                    <option value="Government of Karnataka">Government of Karnataka</option>
+                                    <option value="Institutional / Religious Trust">Institutional / Religious Trust</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Recorded Extent (Acres/Guntas)</label>
+                                <input type="text" id="urtc-extent" placeholder="e.g. 2 Acres 15 Guntas" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">RTC/Pahani Reference No.</label>
+                                <input type="text" id="urtc-reference" placeholder="e.g. KA-BGK-2026-RTC-XXXX" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Mutation (MR) Number & Notes</label>
+                                <input type="text" id="urtc-notes" placeholder="e.g. MR No. 24/2023-24 Inheritance" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px;">
+                            <button class="nav-btn highlight-btn" onclick="submitUserRtc()" style="background: #047857; color:#fff; border-color:#10b981;">
+                                <i class="fa-solid fa-floppy-disk"></i> Save & Attach to Selected Parcel
+                            </button>
+                            <button class="nav-btn" onclick="clearUserRtcForm()" style="background:#f8fafc; color:#475569; border-color:#cbd5e1;">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Form
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: LEGAL TITLE VS RTC REFERENCE -->
+                    <div class="vtab-section" id="sec-btab-legal" style="display:none;">
+                        <div class="alert-banner warning" style="margin-bottom: 14px;">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <div>
+                                <strong>Section 133 of the Karnataka Land Revenue Act 1964:</strong>
+                                <em>"An entry in the Record of Rights and a certified copy of any entry in the Record of Rights shall be presumed to be true until the contrary is proved."</em>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+                            <div class="inspector-card" style="border-left: 4px solid #10b981;">
+                                <h4 style="color:#047857; margin: 0 0 8px 0;"><i class="fa-solid fa-file-invoice"></i> What the Bhoomi RTC (Pahani) Proves:</h4>
+                                <ul style="font-size: 11px; color: #334155; line-height: 1.5; padding-left: 18px; margin: 0;">
+                                    <li><strong>Tenancy & Cultivation:</strong> Records who is actively cultivating the land, seasonal crops grown, and irrigation source.</li>
+                                    <li><strong>Revenue Administration:</strong> Identifies the person liable to pay land assessment tax to the State Government.</li>
+                                    <li><strong>Rebuttable Presumption:</strong> Serves as prima facie evidence of possession before revenue authorities.</li>
+                                    <li><strong>Mutation Trail:</strong> Documents succession, registered sales, partition deeds, or land acquisition entries recorded by the Tahsildar.</li>
+                                </ul>
+                            </div>
+                            <div class="inspector-card" style="border-left: 4px solid #ef4444;">
+                                <h4 style="color:#b91c1c; margin: 0 0 8px 0;"><i class="fa-solid fa-hand-holding-hand"></i> What the RTC DOES NOT Prove (Title Limits):</h4>
+                                <ul style="font-size: 11px; color: #334155; line-height: 1.5; padding-left: 18px; margin: 0;">
+                                    <li><strong>Conclusive Legal Title:</strong> As affirmed by the Hon'ble Supreme Court of India, revenue records do not confer or extinguish ownership title.</li>
+                                    <li><strong>Judicial Marketable Title:</strong> Conclusive title is established strictly through registered deeds under the Registration Act 1908.</li>
+                                    <li><strong>Encumbrances & Mortgages:</strong> Bank charges or equitable mortgages may exist without immediate mutation endorsement.</li>
+                                    <li><strong>Litigation Disputed Rights:</strong> Civil court suits (O.S. / R.A.) take precedence over revenue khata entries.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="missing-prerequisites-card">
+                            <h4><i class="fa-solid fa-shield-halved"></i> Statutory Due Diligence Required for Genuine Land Acquisition in Bagalkot:</h4>
+                            <ol style="font-size: 11px; color: #475569; line-height: 1.5; margin: 6px 0 0 18px;">
+                                <li><strong>Sub-Registrar Encumbrance Certificate (Form 15):</strong> Obtain a 30-year non-encumbrance certificate from the Senior Sub-Registrar, Bagalkot.</li>
+                                <li><strong>Chain of Title Deeds:</strong> Examine original parent documents, registered sale deeds, gift deeds, or grant orders.</li>
+                                <li><strong>Mutation Register Extracts (Form 12):</strong> Verify certified copies of all historical mutations from the Bhoomi kiosk.</li>
+                                <li><strong>DC Conversion Order (Section 95):</strong> Verify non-agricultural conversion permission from the Deputy Commissioner Bagalkot before any commercial construction.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 10: GIS Data Import & Quality Administration Console -->
+    <div class="modal-overlay" id="admin-import-modal">
+        <div class="modal-dialog modal-xlarge">
+            <div class="modal-header" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff;">
+                <div class="village-modal-header-info">
+                    <h2 style="color: #fff;"><i class="fa-solid fa-file-import" style="color: #60a5fa;"></i> GIS Data Import &amp; Quality Console</h2>
+                    <p style="color: #94a3b8;">Administrator Ingestion Pipeline &bull; Cadastral Parcels &bull; Municipal Utilities &bull; Valuation Rates &bull; 2D Hydrodynamic Models</p>
+                </div>
+                <div class="village-modal-header-actions">
+                    <button class="nav-btn" onclick="openModal('warnings-modal')" style="background: #334155; color: #fff; font-size: 11px;">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> View Data Health
+                    </button>
+                    <button class="modal-close-btn" style="color: #fff;" onclick="closeModal('admin-import-modal')">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="admin-import-modal-body">
+                <!-- Nav tabs -->
+                <div class="village-modal-tabs">
+                    <button class="vtab-btn active" id="btn-atab-cadastral" onclick="switchAdminTab('atab-cadastral')">
+                        <i class="fa-solid fa-map-location-dot" style="color: #f59e0b;"></i> Cadastral Parcels
+                    </button>
+                    <button class="vtab-btn" id="btn-atab-utilities" onclick="switchAdminTab('atab-utilities')">
+                        <i class="fa-solid fa-faucet-drip" style="color: #0284c7;"></i> Utilities Infrastructure
+                    </button>
+                    <button class="vtab-btn" id="btn-atab-valuation" onclick="switchAdminTab('atab-valuation')">
+                        <i class="fa-solid fa-calculator" style="color: #10b981;"></i> Guidance &amp; Civil Rates
+                    </button>
+                    <button class="vtab-btn" id="btn-atab-flood" onclick="switchAdminTab('atab-flood')">
+                        <i class="fa-solid fa-water" style="color: #38bdf8;"></i> Flood Inundation Scenarios
+                    </button>
+                    <button class="vtab-btn" id="btn-atab-hecras" onclick="switchAdminTab('atab-hecras')">
+                        <i class="fa-solid fa-list-check" style="color: #a855f7;"></i> HEC-RAS 2D Checklist
+                    </button>
+                </div>
+
+                <div class="admin-tab-content-area" id="admin-tab-content-area" style="padding-top: 14px;">
+                    <!-- TAB 1: CADASTRAL PARCELS IMPORT -->
+                    <div class="admin-tab-sec" id="sec-atab-cadastral">
+                        <div class="alert-banner info" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <strong>Module 1 Cadastral Pipeline:</strong> Ingest verified survey parcel polygons (EPSG:4326 or EPSG:32643). Mandatory properties: <code>survey_no</code>, <code>village</code>. Optional: <code>surnoc</code>, <code>hissa</code>, <code>owner_name</code>, <code>area_acres</code>.
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Village Name</label>
+                                <input type="text" id="adm-cad-village" value="Bagalkota" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Verification Authority</label>
+                                <select id="adm-cad-authority" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                    <option value="Verified Official RTC Record">Verified Official RTC Record (Survey Settlement / Bhoomi)</option>
+                                    <option value="Government Cadastral Vector Map">Government Cadastral Vector Map (KSRSAC Cadastre)</option>
+                                    <option value="Survey Settlement & Land Records">Survey Settlement &amp; Land Records (SSLR)</option>
+                                    <option value="User-Supplied Record (Unverified by Government API)">User-Supplied Record (Unverified by Government API)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Cadastral GeoJSON / FeatureCollection (WGS 84 or UTM Zone 43N)</span>
+                                <button type="button" onclick="loadSampleCadastralGeoJson()" style="background: none; border: none; color: #2563eb; font-size: 11px; cursor: pointer; text-decoration: underline;">Load Sample GeoJSON</button>
+                            </label>
+                            <textarea id="adm-cad-geojson" rows="8" placeholder='{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"survey_no": "105", "hissa": "1", "owner_name": "Authentic Holder", "area_acres": 2.5}, "geometry": {"type": "Polygon", "coordinates": [[[75.698, 16.182], [75.700, 16.182], [75.700, 16.184], [75.698, 16.184], [75.698, 16.182]]]}}]}' style="width: 100%; font-family: monospace; font-size: 11px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="nav-btn highlight-btn" onclick="submitCadastralImport()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Validate &amp; Import Cadastral GeoJSON
+                            </button>
+                            <span id="adm-cad-status" style="font-size: 11px; font-weight: 600;"></span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: UTILITIES INFRASTRUCTURE IMPORT -->
+                    <div class="admin-tab-sec" id="sec-atab-utilities" style="display:none;">
+                        <div class="alert-banner info" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <strong>Module 2 Utilities Pipeline:</strong> Ingest municipal utilities networks. Distances from plots will be dynamically calculated in metres using projected coordinates (EPSG:32643).
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Target Sector / Layer</label>
+                                <select id="adm-util-layer" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                    <option value="water_supply_mains">Water Supply Feeder Mains (KUWSDB)</option>
+                                    <option value="water_storage_treatment">Water Treatment &amp; Reservoirs (WTP / GLSR / ELSR)</option>
+                                    <option value="sewerage_network_ugd">Underground Drainage (UGD) Mains</option>
+                                    <option value="sewerage_treatment_plants">Sewage Treatment Plants (STP)</option>
+                                    <option value="electricity_lines">Electricity Transmission Corridors (110kV/33kV)</option>
+                                    <option value="electricity_substations">Electrical Substations (HESCOM / KPTCL)</option>
+                                    <option value="stormwater_channels">Stormwater Natural Channels &amp; Drains</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Source Agency</label>
+                                <input type="text" id="adm-util-agency" value="KUWSDB / Bagalkot CMC / HESCOM" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Survey / Commission Date</label>
+                                <input type="date" id="adm-util-date" value="2026-11-01" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Utility GeoJSON (LineStrings, MultiLineStrings, or Points)</span>
+                                <button type="button" onclick="loadSampleUtilityGeoJson()" style="background: none; border: none; color: #2563eb; font-size: 11px; cursor: pointer; text-decoration: underline;">Load Sample GeoJSON</button>
+                            </label>
+                            <textarea id="adm-util-geojson" rows="8" placeholder='{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Navanagar 400mm Feeder Line", "material": "DI K7", "capacity": "54 MLD"}, "geometry": {"type": "LineString", "coordinates": [[75.695, 16.180], [75.705, 16.185]]}}]}' style="width: 100%; font-family: monospace; font-size: 11px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="nav-btn highlight-btn" onclick="submitUtilityImport()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Validate &amp; Ingest Utility Layer
+                            </button>
+                            <span id="adm-util-status" style="font-size: 11px; font-weight: 600;"></span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: GUIDANCE & CIVIL RATES IMPORT -->
+                    <div class="admin-tab-sec" id="sec-atab-valuation" style="display:none;">
+                        <div class="alert-banner info" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <strong>Module 3 Valuation Pipeline:</strong> Update Department of Stamps &amp; Registration Guidance Rates or Karnataka PWD Schedule of Rates (SR 2024-25) for civil works.
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Rate Category</label>
+                                <select id="adm-rate-category" onchange="onRateCategoryChanged()" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                    <option value="guidance_values">Department of Stamps &amp; Registration Guidance Values (Kaveri Portal)</option>
+                                    <option value="engineering_rates">Karnataka PWD Schedule of Rates (SR 2024-25 Civil Works)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Source Authority / Gazette No.</label>
+                                <input type="text" id="adm-rate-gazette" value="Govt of Karnataka Gazette / PWD SR 2024-25" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Rate Table JSON</span>
+                                <button type="button" onclick="loadSampleRateJson()" style="background: none; border: none; color: #2563eb; font-size: 11px; cursor: pointer; text-decoration: underline;">Load Current Rates Template</button>
+                            </label>
+                            <textarea id="adm-rate-json" rows="8" placeholder='{"Bagalkota": {"residential_sqm": 12500, "commercial_sqm": 22000, "agri_dry_acre": 2500000}}' style="width: 100%; font-family: monospace; font-size: 11px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="nav-btn highlight-btn" onclick="submitRateImport()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Update Valuation Rate Schedule
+                            </button>
+                            <span id="adm-rate-status" style="font-size: 11px; font-weight: 600;"></span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: FLOOD SCENARIOS IMPORT -->
+                    <div class="admin-tab-sec" id="sec-atab-flood" style="display:none;">
+                        <div class="alert-banner info" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <strong>Module 4 Hydrodynamic Modeling:</strong> Ingest 2D unsteady flow simulation inundation polygons (HEC-RAS 2D / MIKE 21) across Ghataprabha river reach &amp; Almatti 589m MSL backwater zone.
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;">
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Scenario Identifier</label>
+                                <select id="adm-flood-scenario" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                    <option value="flood_10yr">10-Year Return Period (Q = 45,000 cfs)</option>
+                                    <option value="flood_25yr">25-Year Return Period (Q = 85,000 cfs)</option>
+                                    <option value="flood_50yr">50-Year Return Period (Q = 140,000 cfs / Almatti 589m MSL)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Peak Discharge Q (cfs)</label>
+                                <input type="number" id="adm-flood-q" value="45000" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 11px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Modeling Engine</label>
+                                <input type="text" id="adm-flood-engine" value="HEC-RAS 2D Unsteady Flow" style="width: 100%; padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Scenario Inundation GeoJSON (Polygon / MultiPolygon)</span>
+                                <button type="button" onclick="loadSampleFloodGeoJson()" style="background: none; border: none; color: #2563eb; font-size: 11px; cursor: pointer; text-decoration: underline;">Load Sample GeoJSON</button>
+                            </label>
+                            <textarea id="adm-flood-geojson" rows="8" placeholder='{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"depth_max_m": 1.5, "velocity_avg_mps": 0.8}, "geometry": {"type": "Polygon", "coordinates": [[[75.68, 16.19], [75.72, 16.19], [75.72, 16.21], [75.68, 16.21], [75.68, 16.19]]]}}]}' style="width: 100%; font-family: monospace; font-size: 11px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button class="nav-btn highlight-btn" onclick="submitFloodImport()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Ingest 2D Flood Scenario
+                            </button>
+                            <span id="adm-flood-status" style="font-size: 11px; font-weight: 600;"></span>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: HEC-RAS 2D CHECKLIST -->
+                    <div class="admin-tab-sec" id="sec-atab-hecras" style="display:none;">
+                        <div class="alert-banner warning" style="margin-bottom: 12px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>Engineering Transparency Requirement:</strong> Under Indian water resources modeling codes, 2D hydrodynamic models must not be certified as "Complete" without verified field calibration against river gauge hydrographs and bathymetry soundings.
+                            </div>
+                        </div>
+                        <div id="adm-hecras-checklist-container">
+                            <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Loading HEC-RAS 2D readiness checklist...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 11: About Project / Website Information & Exhibition QR Code -->
+    <div class="modal-overlay" id="about-qr-modal">
+        <div class="modal-dialog modal-xlarge">
+            <div class="modal-header" style="background: linear-gradient(135deg, #0b193d 0%, #1e3a8a 100%); color: #fff;">
+                <h2 style="margin:0; font-size:16px; color:#ffffff; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-qrcode" style="color:#34d399;"></i>
+                    About Project &amp; Exhibition QR Code Access
+                </h2>
+                <button class="modal-close-btn" style="color:#fff;" onclick="closeModal('about-qr-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="about-qr-modal-body">
+                <div class="about-qr-grid">
+                    <!-- Left Column: About Project & Website Information -->
+                    <div class="about-project-col">
+                        <div class="about-info-card">
+                            <span class="about-badge"><i class="fa-solid fa-graduation-cap"></i> Civil Engineering GIS Portal</span>
+                            <h3 style="margin:8px 0 6px; color:#0f2454; font-size:16px;">Bagalkot GIS Urban Suitability &amp; Land Availability Portal</h3>
+                            <p style="margin:0 0 10px; font-size:12.5px; color:#334155; font-weight:600;">
+                                Basaveshwar Engineering College, Bagalkote &ndash; Civil Engineering Department
+                            </p>
+                            <p style="margin:0 0 12px; font-size:12.5px; color:#475569; line-height:1.55;">
+                                Interactive web GIS platform integrating multi-criteria AHP urban suitability modeling, 217 Bagalkote revenue villages, Karnataka Bhoomi cadastral &amp; RTC records, ISRO NRSC Bhuvan groundwater prospects, road proximity multipliers, and automated preliminary site valuation &amp; PDF inspection reporting.
+                            </p>
+                            <ul class="about-feature-list">
+                                <li><i class="fa-solid fa-check-circle"></i> <span>Coordinate Reference System: EPSG:32643 (UTM 43N) &amp; EPSG:4326</span></li>
+                                <li><i class="fa-solid fa-check-circle"></i> <span>Satellite Imagery, Urban Zones, Flood Screening &amp; Land Classification</span></li>
+                                <li><i class="fa-solid fa-check-circle"></i> <span>Real-time Plot Inspector, Polygon Area Comparison &amp; PDF Reports</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Public Deployment URL Configuration & Status -->
+                        <div class="qr-deploy-card" id="qr-deploy-status-box">
+                            <div style="font-size:12px; color:#475569;"><i class="fa-solid fa-spinner fa-spin"></i> Checking public deployment configuration...</div>
+                        </div>
+
+                        <div class="qr-config-form">
+                            <label for="qr-public-url-input" style="display:block; font-size:11.5px; font-weight:700; color:#0f2454; margin-bottom:5px;">
+                                <i class="fa-solid fa-globe"></i> Configure Deployed Public Website URL (HTTPS)
+                            </label>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <input type="url" id="qr-public-url-input" placeholder="https://bagalkot-gis-portal.onrender.com" style="flex:1; min-width:200px; padding:8px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px;">
+                                <button type="button" onclick="saveDeployedPublicUrl()" style="padding:8px 14px; border:none; border-radius:6px; background:#0f2454; color:#fff; font-size:12px; font-weight:600; cursor:pointer;">
+                                    Save Public URL
+                                </button>
+                            </div>
+                            <div id="qr-config-feedback" style="font-size:11px; margin-top:5px;"></div>
+                            <p style="margin:6px 0 0; font-size:11px; color:#64748b;">
+                                Local addresses (<code>localhost</code>, <code>127.0.0.1</code>) and temporary dev tunnels are automatically rejected so exhibition visitors always receive a permanent public website link.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Exhibition QR Poster & Download/Copy/Print Actions -->
+                    <div class="about-qr-col">
+                        <div class="qr-poster-card" id="qr-poster-card">
+                            <div class="qr-poster-header">
+                                <div class="qr-poster-heading">SCAN TO EXPLORE OUR GIS WEBSITE</div>
+                                <div class="qr-poster-subtitle">Bagalkot GIS Urban Suitability &amp; Land Availability Portal</div>
+                                <div class="qr-poster-college">Basaveshwar Engineering College, Bagalkote &ndash; Civil Engineering Department</div>
+                            </div>
+
+                            <div class="qr-poster-stage" id="qr-poster-stage">
+                                <div class="loading-layers"><i class="fa-solid fa-spinner fa-spin"></i> Preparing exhibition QR preview...</div>
+                            </div>
+
+                            <div class="qr-poster-footer">
+                                <div class="qr-poster-caption">Explore Interactive GIS Mapping, Land Suitability &amp; Site Analysis.</div>
+                                <div class="qr-poster-url-pill" id="qr-poster-url-pill">Deployment required to generate public QR URL</div>
+                            </div>
+                        </div>
+
+                        <div class="qr-action-toolbar" id="qr-action-toolbar">
+                            <button type="button" class="qr-action-btn primary" id="btn-download-qr-png" onclick="downloadExhibitionQr('png')" disabled>
+                                <i class="fa-solid fa-download"></i> Download PNG
+                            </button>
+                            <button type="button" class="qr-action-btn secondary" id="btn-download-qr-svg" onclick="downloadExhibitionQr('svg')" disabled>
+                                <i class="fa-solid fa-file-code"></i> Download SVG
+                            </button>
+                            <button type="button" class="qr-action-btn neutral" id="btn-copy-website-link" onclick="copyDeployedWebsiteLink()" disabled>
+                                <i class="fa-solid fa-copy"></i> Copy Website Link
+                            </button>
+                            <button type="button" class="qr-action-btn accent" id="btn-print-qr-poster" onclick="printExhibitionQr()" disabled>
+                                <i class="fa-solid fa-print"></i> Print QR Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -357,6 +1984,6 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Custom JS -->
-    <script src="/static/js/app.js"></script>
+    <script src="/static/js/app.js?v=20261211_1340"></script>
 </body>
 </html>

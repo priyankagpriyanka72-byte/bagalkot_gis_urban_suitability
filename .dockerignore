@@ -6,5 +6,5 @@ __pycache__/
 scratch/
 cloudflared.exe
 *.log
-.cache/*.geojson
+bagalkot_gis_cloud_package.zip
 tests/

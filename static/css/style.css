@@ -18,6 +18,21 @@
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     --sidebar-width: 380px;
     --inspector-width: 380px;
+
+    /* Apple Liquid Glass Design System Tokens */
+    --liquid-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.68) 100%);
+    --liquid-glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+    --liquid-glass-bg-active: linear-gradient(135deg, rgba(241, 245, 249, 0.92) 0%, rgba(226, 232, 240, 0.88) 100%);
+    --liquid-glass-panel-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.82) 100%);
+    --liquid-glass-blur: blur(22px) saturate(190%);
+    --liquid-glass-blur-sm: blur(14px) saturate(180%);
+    --liquid-glass-border: 1px solid rgba(255, 255, 255, 0.68);
+    --liquid-glass-border-hover: 1px solid rgba(147, 197, 253, 0.85);
+    --liquid-glass-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    --liquid-glass-shadow-hover: 0 10px 28px rgba(37, 99, 235, 0.2), 0 0 14px -1px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    --liquid-glass-shadow-active: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    --liquid-glass-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --liquid-glass-transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -36,7 +51,7 @@ body {
     flex-direction: column;
 }
 
-/* Header */
+/* Header (Collapsible Overlay) */
 .app-header {
     height: 60px;
     background-color: var(--bg-primary);
@@ -45,8 +60,21 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    box-shadow: var(--shadow-md);
-    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-header.collapsed {
+    transform: translateY(-100%);
+    pointer-events: none;
+    box-shadow: none;
+    display: none !important;
 }
 
 .header-left {
@@ -74,14 +102,17 @@ body {
 
 .header-right {
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    align-items: center;
 }
 
 .nav-btn {
-    background-color: #334155;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
     color: var(--text-light);
-    border: none;
-    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
     padding: 7px 12px;
     font-size: 12px;
     font-weight: 500;
@@ -89,46 +120,140 @@ body {
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-btn:hover {
-    background-color: #475569;
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3), 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
+}
+
+.nav-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .nav-btn.warning-btn {
-    background-color: #78350f;
+    background: rgba(180, 83, 9, 0.4);
     color: #fef3c7;
-    border: 1px solid #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.5);
 }
 
 .nav-btn.warning-btn:hover {
-    background-color: #92400e;
+    background: rgba(180, 83, 9, 0.65);
+    border-color: rgba(245, 158, 11, 0.85);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.3);
 }
 
-/* Main Workspace */
-.main-container {
-    flex: 1;
+.nav-btn.warning-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(180, 83, 9, 0.5);
+}
+
+.close-header-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    color: var(--text-light);
     display: flex;
-    position: relative;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.close-header-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(239, 68, 68, 0.6);
+    color: #fca5a5;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.25);
+}
+
+.close-header-btn:active {
+    transform: translateY(0.5px) scale(0.96);
+    background: rgba(239, 68, 68, 0.35);
+}
+
+
+/* ==========================================================================
+   Mobile Off-Canvas Backdrop & Bottom Sheet Handle Bar
+   ========================================================================== */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1999;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+body.sidebar-open .sidebar-backdrop {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bottom-sheet-handle-bar {
+    display: none;
+    width: 44px;
+    height: 4.5px;
+    border-radius: 3px;
+    background: #cbd5e1;
+    margin: 8px auto 4px auto;
+    cursor: grab;
+    flex-shrink: 0;
+}
+
+/* Main Workspace (Full Viewport) */
+.main-container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
     overflow: hidden;
 }
 
-/* Sidebar */
+/* Sidebar (Collapsible Drawer Overlay) */
 .sidebar {
     width: var(--sidebar-width);
     background-color: #ffffff;
     border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    z-index: 900;
-    transition: transform 0.3s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    z-index: 1050;
+    transform: translateX(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
 }
 
 .sidebar.collapsed {
     transform: translateX(-100%);
-    position: absolute;
-    height: 100%;
+    pointer-events: none;
+    box-shadow: none;
 }
 
 .sidebar-header {
@@ -435,45 +560,68 @@ body {
 
 .map-quick-tools {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 18px;
+    right: 18px;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 800;
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+    z-index: 1050;
 }
 
 .tool-btn {
-    width: 36px;
-    height: 36px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.70) 100%);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-primary);
+    color: #1e293b;
     cursor: pointer;
-    box-shadow: var(--shadow-md);
-    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     font-size: 14px;
+    user-select: none;
+    box-sizing: border-box;
 }
 
 .tool-btn:hover {
-    background-color: var(--bg-light);
-    color: var(--accent-blue);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.85) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #2563eb;
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22), 0 0 12px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.tool-btn:active {
+    transform: translateY(0.5px) scale(0.96);
+    background: rgba(239, 246, 255, 0.92);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.tool-btn.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.8);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
 .basemap-selector {
     position: absolute;
-    top: 60px;
-    right: 16px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 12px;
-    box-shadow: var(--shadow-lg);
-    z-index: 850;
+    top: 64px;
+    right: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.85) 100%);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.14), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    z-index: 1060;
     display: none;
     min-width: 220px;
 }
@@ -521,50 +669,211 @@ body {
     color: #60a5fa;
 }
 
-/* Inspector Panel */
+/* Feature & Site Inspector Panel (LEFT SIDE OF GIS MAP) */
 .inspector-panel {
-    width: var(--inspector-width);
-    background-color: #ffffff;
-    border-left: 1px solid var(--border-color);
+    position: absolute;
+    top: 84px;
+    left: 16px;
+    z-index: 1000;
+    width: 360px;
+    max-height: calc(100vh - 108px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.82) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 16px 48px -8px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
     display: none;
     flex-direction: column;
-    z-index: 900;
-    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: max-height 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, transform 0.25s ease;
 }
 
 .inspector-panel.open {
     display: flex;
 }
 
+.inspector-panel.collapsed {
+    max-height: 48px !important;
+}
+
+.inspector-panel.collapsed .inspector-content,
+.inspector-panel.collapsed .inspector-footer {
+    display: none !important;
+}
+
+.inspector-panel.collapsed #inspector-collapse-btn i {
+    transform: rotate(180deg);
+}
+
 .inspector-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: var(--bg-light);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.7) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    user-select: none;
+    flex-shrink: 0;
 }
 
 .inspector-header h3 {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    color: #0f172a;
     display: flex;
     align-items: center;
     gap: 8px;
+    margin: 0;
+}
+
+.inspector-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inspector-btn-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inspector-btn-icon:hover {
+    background: rgba(255, 255, 255, 0.98);
+    color: #2563eb;
+    border-color: rgba(147, 197, 253, 0.9);
+    transform: translateY(-1.5px) scale(1.08);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2), 0 0 8px rgba(59, 130, 246, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.inspector-btn-icon:active {
+    transform: translateY(0.5px) scale(0.95);
+    background: rgba(239, 246, 255, 0.9);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
 }
 
 .close-inspector-btn {
-    background: none;
-    border: none;
-    font-size: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 14px;
     color: var(--text-secondary);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.close-inspector-btn:hover {
+    color: #ef4444;
+    background: rgba(254, 226, 226, 0.9);
+    border-color: rgba(252, 165, 165, 0.85);
+    transform: translateY(-1.5px) scale(1.08);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25), 0 0 8px rgba(239, 68, 68, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.close-inspector-btn:active {
+    transform: translateY(0.5px) scale(0.95);
+    background: rgba(254, 202, 202, 0.95);
 }
 
 .inspector-content {
     flex: 1;
     overflow-y: auto;
-    padding: 16px;
+    padding: 14px;
+}
+
+/* Inspector Footer & Download PDF Report Button (Apple Liquid Glass) */
+.inspector-footer {
+    padding: 10px 14px 12px;
+    border-top: 1px solid rgba(226, 232, 240, 0.7);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(241, 245, 249, 0.85) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    flex-shrink: 0;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.btn-download-inspector-pdf {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.92) 0%, rgba(29, 78, 216, 0.88) 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    backdrop-filter: blur(16px) saturate(190%);
+    -webkit-backdrop-filter: blur(16px) saturate(190%);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-download-inspector-pdf::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 42%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 12px 12px 0 0;
+    pointer-events: none;
+}
+
+.btn-download-inspector-pdf:hover {
+    transform: translateY(-2px) scale(1.02);
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.96) 0%, rgba(30, 64, 175, 0.94) 100%);
+    border-color: rgba(191, 219, 254, 0.9);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), 0 0 16px rgba(96, 165, 250, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.btn-download-inspector-pdf:active {
+    transform: translateY(1px) scale(0.98);
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.98) 0%, rgba(30, 58, 138, 0.96) 100%);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-download-inspector-pdf i {
+    font-size: 14px;
+    color: #ffffff;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.btn-download-inspector-pdf:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
 .inspector-empty-state {
@@ -669,13 +978,15 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     z-index: 2000;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal-overlay.active {
@@ -683,15 +994,19 @@ body {
 }
 
 .modal-dialog {
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.9) 100%);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    box-shadow: 0 24px 64px -12px rgba(15, 23, 42, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 1);
     width: 100%;
     max-width: 720px;
     max-height: 85vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal-dialog.modal-large {
@@ -700,27 +1015,53 @@ body {
 
 .modal-header {
     padding: 14px 20px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: var(--bg-light);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.75) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .modal-header h2 {
     font-size: 15px;
     font-weight: 700;
+    color: #0f172a;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .modal-close-btn {
-    background: none;
-    border: none;
-    font-size: 22px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
     cursor: pointer;
-    color: var(--text-secondary);
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-close-btn:hover {
+    color: #ef4444;
+    background: rgba(254, 226, 226, 0.9);
+    border-color: rgba(252, 165, 165, 0.85);
+    transform: translateY(-1.5px) scale(1.08);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.modal-close-btn:active {
+    transform: translateY(0.5px) scale(0.95);
+    background: rgba(254, 202, 202, 0.95);
 }
 
 .modal-body {
@@ -978,4 +1319,5755 @@ body {
     border-radius: 4px;
     display: inline-block;
     margin-top: 4px;
+}
+
+/* ========================================================
+   Leaflet Zoom Controls & My Location Floating Button
+   ======================================================== */
+.leaflet-top.leaflet-left {
+    top: 68px;
+    left: 18px;
+}
+
+/* Move Leaflet Zoom Controls to Right Side of Map, Further Down */
+.leaflet-top.leaflet-right {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px; /* Consistent 10-12px vertical spacing between controls */
+    pointer-events: none;
+}
+
+.leaflet-top.leaflet-right .leaflet-control {
+    pointer-events: auto;
+    margin: 0 !important;
+}
+
+/* Individual separation and 10-12px spacing between Zoom In and Zoom Out */
+.leaflet-control-zoom {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 11px !important; /* Consistent 10-12px vertical spacing between Zoom In and Zoom Out */
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Leaflet Zoom Controls - Apple Liquid Glass Style */
+.leaflet-bar {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+.leaflet-bar a {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%) !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+    color: #1e293b !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    user-select: none !important;
+}
+
+.leaflet-bar a:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #2563eb !important;
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2), 0 0 10px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1) !important;
+    z-index: 2;
+}
+
+.leaflet-bar a:active {
+    transform: scale(0.94);
+    background: rgba(239, 246, 255, 0.95) !important;
+    color: #1d4ed8 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+.leaflet-bar a.leaflet-disabled {
+    background: rgba(241, 245, 249, 0.6) !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Floating Bottom-Right Map Legend Button (Wide Rectangular Apple Liquid Glass Button) */
+.map-floating-legend-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 1050;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    height: 38px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.map-floating-legend-btn i {
+    font-size: 14px;
+    color: #2563eb;
+}
+
+.map-floating-legend-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.85) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #2563eb;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22), 0 0 14px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.map-floating-legend-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(239, 246, 255, 0.95);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Translucent Apple Glass Attribution Badge (Positioned beside Legend button with zero overlap) */
+.leaflet-bottom.leaflet-right {
+    bottom: 12px !important;
+    right: 135px !important;
+    z-index: 1000;
+}
+
+.leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 8px !important;
+    padding: 2px 8px !important;
+    font-size: 10px !important;
+    color: #64748b !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    margin: 0 !important;
+}
+
+.map-floating-location-container {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.my-location-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 0 16px;
+    height: 38px;
+    box-sizing: border-box;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.my-location-btn i {
+    font-size: 14px;
+    color: #2563eb;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.my-location-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.88) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #2563eb;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22), 0 0 14px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.my-location-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(239, 246, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.my-location-btn.locating {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.85) 100%);
+    border-color: rgba(59, 130, 246, 0.8);
+    color: #1d4ed8;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+}
+
+.my-location-btn.locating i {
+    animation: fa-spin 1s infinite linear;
+}
+
+.my-location-btn.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.8);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.my-location-btn.active i {
+    color: #ffffff;
+}
+
+/* Pulsating User Location Marker on Map */
+.user-location-custom-icon {
+    background: transparent;
+    border: none;
+}
+
+.user-pulse-wrapper {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-pulse-halo {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.35);
+    animation: userPulse 2s infinite ease-out;
+}
+
+.user-pulse-dot {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    background: #2563eb;
+    border: 2.5px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    color: #ffffff;
+    font-size: 11px;
+}
+
+@keyframes userPulse {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.9;
+    }
+    70% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* User Location Leaflet Popup */
+.user-location-leaflet-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    box-shadow: 0 16px 40px -6px rgba(15, 23, 42, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.user-location-leaflet-popup .leaflet-popup-content {
+    margin: 0;
+}
+
+.user-loc-popup {
+    padding: 14px 16px;
+    font-family: inherit;
+}
+
+.user-loc-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    margin-bottom: 9px;
+}
+
+.user-loc-popup-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.user-loc-popup-sub {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.user-loc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+}
+
+.user-loc-table th {
+    text-align: left;
+    color: #64748b;
+    padding: 3px 0;
+    font-weight: 600;
+    width: 80px;
+}
+
+.user-loc-table td {
+    padding: 3px 0;
+    color: #0f172a;
+}
+
+.user-loc-acc-badge {
+    background: rgba(239, 246, 255, 0.85);
+    color: #1d4ed8;
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.user-loc-btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.user-loc-action-btn {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.user-loc-action-btn.locate-again {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.6);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.user-loc-action-btn.locate-again:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4), inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.user-loc-action-btn.locate-again:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #1d4ed8;
+}
+
+.user-loc-action-btn.remove-loc {
+    background: linear-gradient(135deg, rgba(255, 241, 242, 0.9) 0%, rgba(254, 226, 226, 0.8) 100%);
+    color: #be123c;
+    border-color: rgba(254, 205, 211, 0.85);
+}
+
+.user-loc-action-btn.remove-loc:hover {
+    background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+    border-color: #fda4af;
+    color: #9f1239;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.user-loc-action-btn.remove-loc:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #fecdd3;
+}
+
+/* Floating Location Toast Container */
+.location-toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.location-toast {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    pointer-events: auto;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: toastSlideUp 0.25s ease-out;
+}
+
+.location-toast.error {
+    background: rgba(185, 28, 28, 0.95);
+    border: 1px solid #ef4444;
+}
+
+.location-toast.warning {
+    background: rgba(180, 83, 9, 0.95);
+    border: 1px solid #f59e0b;
+}
+
+.location-toast.info {
+    background: rgba(29, 78, 216, 0.95);
+    border: 1px solid #60a5fa;
+}
+
+.location-toast.success {
+    background: rgba(4, 120, 87, 0.95);
+    border: 1px solid #34d399;
+}
+
+@keyframes toastSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================================
+   Top-Left Controls: Map Layers & My Location Toolbar
+   ======================================================== */
+.map-top-left-toolbar {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 1050;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+}
+
+.map-floating-layers-btn {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: auto;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    height: 38px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.map-floating-layers-btn i {
+    color: #2563eb;
+    font-size: 14px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-floating-layers-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.88) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #2563eb;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22), 0 0 14px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.map-floating-layers-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(239, 246, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.map-floating-layers-btn.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: rgba(147, 197, 253, 0.8);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.map-floating-layers-btn.active i {
+    color: #ffffff;
+}
+
+/* ========================================================
+   GIS Measurement & Drawing Tool Buttons (Top-Left Toolbar)
+   Order: [Map Layers] [My Location] [Measure Length] [Measure Area] [Draw Polygon]
+   ======================================================== */
+.tool-btn-map {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 0 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    height: 38px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.tool-btn-map i {
+    font-size: 13.5px;
+    color: #2563eb;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#btn-tool-measure-length i {
+    color: #0284c7;
+}
+
+#btn-tool-measure-area i {
+    color: #2563eb;
+}
+
+#btn-tool-draw-polygon i {
+    color: #7c3aed;
+}
+
+.tool-btn-map:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.88) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #2563eb;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22), 0 0 14px rgba(59, 130, 246, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.tool-btn-map:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(239, 246, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.tool-btn-map.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff !important;
+    border-color: rgba(147, 197, 253, 0.8);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.tool-btn-map.active i {
+    color: #ffffff !important;
+}
+
+.map-search-container {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: calc(100% - 32px);
+    max-width: 480px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.map-search-bar {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.74) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    border-radius: 36px;
+    padding: 6px 8px 6px 20px;
+    box-shadow: 0 10px 32px -4px rgba(15, 23, 42, 0.14), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    height: 54px;
+    box-sizing: border-box;
+}
+
+.map-search-bar:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+    border-color: rgba(191, 219, 254, 0.85);
+    box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.16), 0 0 16px rgba(59, 130, 246, 0.15), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    transform: translateY(-1.5px) scale(1.005);
+}
+
+.map-search-bar:focus-within {
+    border-color: rgba(37, 99, 235, 0.65);
+    box-shadow: 0 14px 42px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.15), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    transform: translateY(-2px) scale(1.01);
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.map-search-icon {
+    font-size: 18px;
+    color: #2563eb;
+    margin-right: 14px;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15.5px;
+    font-weight: 500;
+    font-family: inherit;
+    color: #0f172a;
+    background: transparent;
+    padding: 6px 0;
+    min-width: 0;
+}
+
+.map-search-input::placeholder {
+    color: #94a3b8;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.map-search-clear-btn {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    outline: none;
+    color: #94a3b8;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.map-search-clear-btn:hover {
+    color: #ef4444;
+    background: rgba(254, 226, 226, 0.9);
+    border-color: rgba(252, 165, 165, 0.85);
+    transform: translateY(-1px) scale(1.1) rotate(90deg);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.map-search-clear-btn:active {
+    transform: translateY(0.5px) scale(0.95);
+    background: rgba(254, 202, 202, 0.95);
+}
+
+.map-search-submit-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    outline: none;
+    cursor: pointer;
+    padding: 9px 22px;
+    border-radius: 24px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    height: 42px;
+}
+
+.map-search-submit-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45), 0 0 14px rgba(96, 165, 250, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px) scale(1.03);
+}
+
+.map-search-submit-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.map-search-autocomplete {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+}
+
+.map-search-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.map-search-item:last-child {
+    border-bottom: none;
+}
+
+.map-search-item:hover,
+.map-search-item.highlighted {
+    background: #f8fafc;
+}
+
+.map-search-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.map-search-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-search-item-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.map-search-item-sub {
+    font-size: 11px;
+    color: #64748b;
+    margin-left: 20px;
+}
+
+.map-search-empty {
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zone-color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.zone-color-dot.all {
+    background: linear-gradient(135deg, #dc2626 25%, #ea580c 25% 50%, #16a34a 50% 75%, #7c3aed 75%);
+}
+.zone-color-dot.z1, .legend-swatch.z1 { background-color: #ef4444; border-color: #dc2626; }
+.zone-color-dot.z2, .legend-swatch.z2 { background-color: #ea580c; border-color: #c2410c; }
+.zone-color-dot.z3, .legend-swatch.z3 { background-color: #16a34a; border-color: #15803d; }
+.zone-color-dot.z4, .legend-swatch.z4 { background-color: #9333ea; border-color: #7e22ce; }
+
+/* Floating Map Legend */
+.urban-zones-floating-legend {
+    position: absolute;
+    bottom: 58px;
+    right: 12px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    width: 250px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.urban-zones-floating-legend.collapsed .legend-items {
+    display: none;
+}
+
+.legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.legend-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-collapse-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.legend-items {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.legend-row:hover {
+    background: #f1f5f9;
+}
+
+.legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid;
+    flex-shrink: 0;
+}
+
+.legend-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.legend-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.legend-cost {
+    font-size: 10px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .map-search-container {
+        top: 10px;
+        width: calc(100% - 16px);
+        max-width: 100%;
+        padding: 0;
+    }
+    .map-search-bar {
+        height: 48px;
+        padding: 4px 6px 4px 14px;
+    }
+    .map-search-input {
+        font-size: 13.5px;
+    }
+    .map-search-input::placeholder {
+        font-size: 12.5px;
+    }
+    .map-search-submit-btn span {
+        display: none;
+    }
+    .map-search-submit-btn {
+        padding: 7px 12px;
+        height: 36px;
+    }
+    .map-top-left-toolbar {
+        top: 12px;
+        left: 12px;
+        gap: 8px;
+    }
+    .map-floating-layers-btn,
+    .my-location-btn,
+    .tool-btn-map {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 11.5px;
+    }
+    .village-active-toolbar {
+        top: 70px;
+        width: calc(100% - 20px);
+        flex-wrap: wrap;
+    }
+    .village-layer-panel {
+        top: 115px;
+        width: calc(100% - 20px);
+        right: 10px;
+    }
+    .urban-zones-floating-legend {
+        bottom: 58px;
+        right: 12px;
+        width: 210px;
+    }
+}
+
+/* ==========================================================================
+   Village-Wise GIS Search & Land Suitability Analysis Styles
+   ========================================================================== */
+
+/* Quick Village Selector in Sidebar */
+.village-select-wrapper {
+    margin: 8px 12px 14px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.village-select-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.village-dropdown-select {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.village-dropdown-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Floating Active Village Toolbar on Map */
+.village-active-toolbar {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 990;
+    max-width: calc(100vw - 740px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid #93c5fd;
+    border-radius: 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #0f172a;
+    transition: all 0.2s ease;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.vbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vbar-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 2px 7px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vbar-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.vbar-stat {
+    font-size: 11px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.vbar-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vbar-action-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+}
+
+.vbar-action-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.vbar-action-btn.highlight {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #1d4ed8;
+}
+
+.vbar-action-btn.highlight:hover {
+    background: #1d4ed8;
+}
+
+.vbar-layers-dropdown {
+    position: relative;
+}
+
+.vbar-layers-trigger {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vbar-layers-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 8px 10px;
+    min-width: 220px;
+    z-index: 1001;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.vbar-layers-menu.show {
+    display: block;
+}
+
+.vbar-layer-chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px;
+    font-size: 11px;
+    color: #1e293b;
+    cursor: pointer;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.vbar-layer-chk:hover {
+    background: #f1f5f9;
+}
+
+.vbar-layer-chk input {
+    cursor: pointer;
+}
+
+.vbar-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.vbar-close:hover {
+    color: #dc2626;
+}
+
+/* Independent Zone Toggles in Village Toolbar */
+.vbar-zones-toggles {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 2px 4px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.vbar-zone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.vbar-zone-pill:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.vbar-zone-pill input[type="checkbox"] {
+    display: none;
+}
+
+.vpill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.vpill-dot.z1 { background-color: #ef4444; box-shadow: 0 0 0 1px #dc2626; }
+.vpill-dot.z2 { background-color: #ea580c; box-shadow: 0 0 0 1px #c2410c; }
+.vpill-dot.z3 { background-color: #16a34a; box-shadow: 0 0 0 1px #15803d; }
+.vpill-dot.z4 { background-color: #9333ea; box-shadow: 0 0 0 1px #7e22ce; }
+
+/* Active checked states for zone pills */
+.vbar-zone-pill:has(input:checked) {
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.vbar-zone-pill.z1:has(input:checked) { border-color: #dc2626; color: #991b1b; }
+.vbar-zone-pill.z2:has(input:checked) { border-color: #ea580c; color: #9a3412; }
+.vbar-zone-pill.z3:has(input:checked) { border-color: #16a34a; color: #166534; }
+.vbar-zone-pill.z4:has(input:checked) { border-color: #7c3aed; color: #5b21b6; }
+
+/* Inactive unchecked states */
+.vbar-zone-pill:has(input:not(:checked)) {
+    opacity: 0.5;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+}
+.vbar-zone-pill:has(input:not(:checked)) .vpill-dot {
+    background-color: #94a3b8;
+    box-shadow: none;
+}
+
+.vmenu-section-header {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 6px 6px 2px 6px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 4px;
+}
+
+/* Floating Village GIS Layer Control Panel (RIGHT SIDE OF GIS MAP) */
+.village-layer-panel {
+    position: absolute;
+    top: 84px;
+    right: 16px;
+    z-index: 1000;
+    width: 340px;
+    max-height: calc(100vh - 108px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.82) 100%);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 16px 48px -8px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: max-height 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, transform 0.25s ease;
+}
+
+.village-layer-panel.collapsed {
+    max-height: 48px;
+}
+
+.village-layer-panel.collapsed .vpanel-content {
+    display: none;
+}
+
+.village-layer-panel.collapsed #vpanel-collapse-btn i {
+    transform: rotate(180deg);
+}
+
+.vpanel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.7) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    user-select: none;
+}
+
+.vpanel-header-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.vpanel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.vpanel-subtitle {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 1px;
+}
+
+.vpanel-vname {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.vpanel-vcount {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.vpanel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vpanel-btn-icon {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    color: #64748b;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vpanel-btn-icon:hover {
+    background: rgba(255, 255, 255, 0.98);
+    color: #2563eb;
+    border-color: rgba(147, 197, 253, 0.9);
+    transform: translateY(-1.5px) scale(1.08);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2), 0 0 8px rgba(59, 130, 246, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.vpanel-btn-icon:active {
+    transform: translateY(0.5px) scale(0.95);
+    background: rgba(239, 246, 255, 0.9);
+}
+
+.vpanel-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: calc(100vh - 170px);
+}
+
+.vpanel-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+}
+
+.vpanel-batch-btn {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.75) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #334155;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vpanel-batch-btn:hover {
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.85) 100%);
+    border-color: rgba(147, 197, 253, 0.9);
+    color: #1d4ed8;
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2), 0 0 8px rgba(59, 130, 246, 0.25);
+}
+
+.vpanel-batch-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(219, 234, 254, 0.9);
+}
+
+.vpanel-scrollable {
+    overflow-y: auto;
+    padding: 6px 10px 10px 10px;
+    flex: 1;
+}
+
+.vpanel-section-title {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin: 8px 4px 4px 4px;
+    padding-top: 4px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.vpanel-section-title:first-child {
+    border-top: none;
+    margin-top: 2px;
+    padding-top: 0;
+}
+
+.vpanel-layer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 6px;
+    margin-bottom: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+    user-select: none;
+}
+
+.vpanel-layer-item:hover {
+    background: #f1f5f9;
+}
+
+.vpanel-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.vpanel-text-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    overflow: hidden;
+}
+
+.vpanel-layer-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.vpanel-layer-file {
+    font-size: 9.5px;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* Swatches and color dots */
+.vpanel-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+}
+
+.vpanel-swatch.boundary {
+    background: transparent;
+    border: 2px solid #1d4ed8;
+}
+
+.vpanel-swatch.contour_589m {
+    background: transparent;
+    border: none;
+    border-top: 2.5px solid #64748b;
+    border-bottom: 2.5px solid #64748b;
+    height: 8px;
+    width: 14px;
+}
+
+.vpanel-color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.vpanel-color-dot.z1 { background-color: #ef4444; box-shadow: 0 0 0 1.5px #dc2626; }
+.vpanel-color-dot.z2 { background-color: #ea580c; box-shadow: 0 0 0 1.5px #c2410c; }
+.vpanel-color-dot.z3 { background-color: #16a34a; box-shadow: 0 0 0 1.5px #15803d; }
+.vpanel-color-dot.z4 { background-color: #9333ea; box-shadow: 0 0 0 1.5px #7e22ce; }
+
+.vpanel-color-dot.lulc { background-color: #16a34a; }
+.vpanel-color-dot.lulc_agriculture { background-color: #84cc16; box-shadow: 0 0 0 1.5px #4d7c0f; }
+.vpanel-color-dot.lulc_builtup { background-color: #f97316; box-shadow: 0 0 0 1.5px #c2410c; }
+.vpanel-color-dot.lulc_water { background-color: #0284c7; box-shadow: 0 0 0 1.5px #0369a1; }
+.vpanel-color-dot.lulc_forest { background-color: #15803d; box-shadow: 0 0 0 1.5px #14532d; }
+.vpanel-color-dot.lulc_barren { background-color: #ca8a04; box-shadow: 0 0 0 1.5px #a16207; }
+.vpanel-color-dot.lulc_other { background-color: #0d9488; box-shadow: 0 0 0 1.5px #0f766e; }
+.vpanel-color-dot.road_buffer_item { background-color: rgba(6, 182, 212, 0.4); width: 11px; height: 11px; border-radius: 2px; border: 1.5px dashed #0891b2; }
+.vpanel-color-dot.suitability { background-color: #8c564b; }
+.vpanel-color-dot.roads { background-color: #0f172a; width: 14px; height: 3px; border-radius: 1px; }
+.vpanel-color-dot.road_proximity { background-color: rgba(6, 182, 212, 0.4); width: 12px; height: 10px; border-radius: 2px; border: 1.5px dashed #0891b2; }
+.vpanel-color-dot.waterbodies { background-color: #0284c7; }
+.vpanel-color-dot.flood_risk { background-color: #2563eb; }
+.vpanel-color-dot.slope { background-color: #854d0e; }
+.vpanel-color-dot.soil { background-color: #78350f; }
+.vpanel-color-dot.geomorphology { background-color: #0d9488; }
+
+/* Expandable LULC Category in Panel */
+.vpanel-expandable-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    margin: 8px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+.vpanel-expandable-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.15s ease;
+}
+.vpanel-expandable-header:hover {
+    background: #f1f5f9;
+}
+.vpanel-expandable-section.open .vpanel-expandable-header {
+    border-bottom-color: #e2e8f0;
+    background: #eff6ff;
+}
+.vpanel-expandable-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.vpanel-badge-src {
+    font-size: 9.5px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+.vpanel-badge-count {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 2px;
+}
+.vpanel-expandable-body {
+    display: none;
+    padding: 6px 4px 6px 6px;
+}
+.vpanel-expandable-section.open .vpanel-expandable-body {
+    display: block;
+}
+.vpanel-subactions {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 6px;
+    padding: 0 4px;
+}
+.vpanel-subbtn {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(241, 245, 249, 0.7) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #475569;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vpanel-subbtn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.9) 100%);
+    color: #1e293b;
+    border-color: rgba(147, 197, 253, 0.85);
+    transform: translateY(-1.5px) scale(1.04);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15), 0 0 8px rgba(59, 130, 246, 0.25);
+}
+.vpanel-subbtn:active {
+    transform: translateY(0.5px) scale(0.96);
+    background: rgba(226, 232, 240, 0.9);
+}
+.vpanel-count-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0 5px;
+    margin-left: 4px;
+}
+
+/* Buffer selector buttons */
+.vpanel-buffer-selector {
+    display: flex;
+    gap: 4px;
+    margin: 2px 0 8px 30px;
+}
+.buffer-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(241, 245, 249, 0.7) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #475569;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.buffer-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.9) 100%);
+    color: #1e293b;
+    border-color: rgba(147, 197, 253, 0.85);
+    transform: translateY(-1.5px) scale(1.05);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15), 0 0 8px rgba(59, 130, 246, 0.25);
+}
+.buffer-btn:active {
+    transform: translateY(0.5px) scale(0.96);
+    background: rgba(226, 232, 240, 0.9);
+}
+.buffer-btn.active {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border-color: rgba(125, 211, 252, 0.8);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Apple Liquid Glass Custom Toggle Switch */
+.vpanel-toggle-input {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 32px;
+    height: 18px;
+    border-radius: 10px;
+    background: rgba(203, 213, 225, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    outline: none;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.vpanel-toggle-input:hover {
+    background: rgba(148, 163, 184, 0.75);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 8px rgba(148, 163, 184, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    transform: scale(1.05);
+}
+
+.vpanel-toggle-input::after {
+    content: '';
+    position: absolute;
+    top: 1.5px;
+    left: 1.5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.15s ease;
+}
+
+.vpanel-toggle-input:active::after {
+    width: 16px;
+}
+
+.vpanel-toggle-input:checked {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: rgba(147, 197, 253, 0.85);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.vpanel-toggle-input:checked:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.6), inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
+}
+
+.vpanel-toggle-input:checked::after {
+    transform: translateX(14px);
+}
+
+.vpanel-footer {
+    padding: 8px 12px;
+    background: rgba(248, 250, 252, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.vpanel-detail-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vpanel-detail-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    transform: translateY(-1.5px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.vpanel-detail-btn:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    .village-layer-panel {
+        top: auto;
+        bottom: 20px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-height: 50vh;
+    }
+}
+
+/* Modal Extra Large */
+.modal-xlarge {
+    max-width: 1060px;
+    width: 95%;
+}
+
+.village-modal-header-info h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.village-modal-header-info p {
+    font-size: 11px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.village-modal-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Village Modal Tab Navigation */
+.village-modal-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.vtab-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.vtab-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.vtab-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.vtab-btn.highlight {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.vtab-btn.highlight.active {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #b45309;
+}
+
+/* Village Metrics Grid */
+.village-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.village-metric-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.village-metric-card.accent {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.vmetric-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vmetric-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.vmetric-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* Functional Zones Grid */
+.functional-zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.functional-zone-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.fzone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.fzone-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fzone-area {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.fzone-pct {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.fzone-desc {
+    font-size: 11px;
+    color: #475569;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* Cost Calculator Cards & Controls */
+.cost-calculator-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.cost-input-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.cost-input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.cost-input-group input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cost-input-group input[type="number"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.cost-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.cost-result-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.cost-result-box.total-box {
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+}
+
+.cr-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.cr-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.total-box .cr-value {
+    font-size: 20px;
+    color: #1d4ed8;
+}
+
+.cost-formula-explanation {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: #92400e;
+    line-height: 1.5;
+}
+
+.provenance-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+}
+
+.provenance-tag.user {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.provenance-tag.gis {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.provenance-tag.bec {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+/* ==========================================================================
+   Plot Identification & Land Ownership Information Styles
+   ========================================================================== */
+
+/* Leaflet Custom Popup for Plots */
+.plot-custom-leaflet-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #fde68a;
+    overflow: hidden;
+}
+
+.plot-custom-leaflet-popup .leaflet-popup-content {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.plot-popup-box {
+    padding: 12px 14px;
+    font-size: 12px;
+}
+
+.plot-popup-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.plot-badge-id {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.plot-badge-village {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.plot-popup-details {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.plot-popup-details td {
+    padding: 3px 0;
+    vertical-align: top;
+    font-size: 11.5px;
+}
+
+.plot-popup-details td.lbl {
+    width: 38%;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.plot-popup-details td.lbl i {
+    width: 14px;
+    color: #94a3b8;
+    margin-right: 2px;
+}
+
+.plot-popup-details td.val {
+    color: #0f172a;
+}
+
+.val-unavailable, .plot-unavailable-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    color: #b45309;
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-style: italic;
+}
+
+.badge-verification-unverified {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.badge-verification-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #fde68a;
+}
+
+.plot-popup-actions {
+    display: flex;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-clear-plot, .btn-zoom-plot {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-clear-plot {
+    background: linear-gradient(135deg, rgba(255, 241, 242, 0.9) 0%, rgba(254, 226, 226, 0.75) 100%);
+    color: #e11d48;
+    border-color: rgba(254, 205, 211, 0.85);
+}
+
+.btn-clear-plot:hover {
+    background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+    border-color: #fda4af;
+    color: #be123c;
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.btn-clear-plot:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #fecdd3;
+}
+
+.btn-zoom-plot {
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.9) 0%, rgba(220, 252, 231, 0.75) 100%);
+    color: #166534;
+    border-color: rgba(187, 247, 208, 0.85);
+}
+
+.btn-zoom-plot:hover {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    border-color: #86efac;
+    color: #14532d;
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+.btn-zoom-plot:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #bbf7d0;
+}
+
+/* Plot Inspector Card in Right Sidebar */
+.plot-inspector-main-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.plot-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.plot-pill-id {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b45309;
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.btn-clear-selection-card {
+    background: #ffffff;
+    border: 1px solid #fecdd3;
+    color: #e11d48;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-clear-selection-card:hover {
+    background: #fff1f2;
+}
+
+.plot-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 4px 0 2px 0;
+}
+
+.plot-card-sub {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+}
+
+.plot-attr-table th {
+    width: 36%;
+    font-size: 11px;
+    color: #475569;
+    font-weight: 600;
+    vertical-align: top;
+    padding: 6px 8px;
+}
+
+.plot-attr-table td {
+    font-size: 11.5px;
+    vertical-align: top;
+    padding: 6px 8px;
+}
+
+.plot-sub-note {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 3px;
+    line-height: 1.35;
+}
+
+.plot-area-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.area-pill {
+    font-size: 10px;
+    font-weight: 600;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.btn-clear-plot-header {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #e11d48;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-clear-plot-header:hover {
+    background: #ffe4e6;
+}
+
+/* ==========================================================================
+   Environmental & Land Property Analysis Styles
+   ========================================================================== */
+
+.env-section-header {
+    margin: 16px 0 10px 0;
+    padding: 8px 10px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.env-section-header h4 {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.env-section-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #ffffff;
+    color: #059669;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #a7f3d0;
+}
+
+.env-property-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.15s ease;
+}
+
+.env-property-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.env-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.env-card-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.env-card-title i {
+    font-size: 12px;
+}
+
+.env-card-value-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.env-hero-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.env-hero-unit {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.env-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.env-metric-cell {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.env-metric-label {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.env-metric-value {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.env-card-explanation {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.env-card-meta {
+    font-size: 9.5px;
+    color: #64748b;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.env-distinction-banner {
+    font-size: 10px;
+    color: #0369a1;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
+
+/* -------------------------------------------------------------------------
+   Bhoomi Maps & Land Ownership Information Styles
+   ------------------------------------------------------------------------- */
+.bhoomi-header-btn {
+    transition: all 0.2s ease;
+}
+.bhoomi-header-btn:hover {
+    background: #059669 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+}
+
+.bhoomi-zone-btn:hover {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+}
+
+.bhoomi-clean-card {
+    background: #ffffff;
+    border: 2px solid #10b981;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(16, 185, 129, 0.12);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.bhoomi-clean-card-header {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    color: #ffffff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bhoomi-clean-card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.bhoomi-clean-card-body {
+    padding: 12px 14px;
+}
+
+.bhoomi-section-divider {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #047857;
+    margin: 10px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed #a7f3d0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bhoomi-section-divider:first-child {
+    margin-top: 0;
+}
+
+.bhoomi-clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+}
+
+.bhoomi-clean-table th {
+    text-align: left;
+    width: 38%;
+    color: #475569;
+    padding: 3px 0;
+    font-weight: 600;
+}
+
+.bhoomi-clean-table td {
+    color: #0f172a;
+    padding: 3px 0;
+    font-weight: 500;
+}
+
+.bhoomi-badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.bhoomi-badge-unverified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.bhoomi-badge-usersupplied {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.bhoomi-action-btn-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.bhoomi-btn {
+    padding: 7px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: center;
+}
+
+.bhoomi-btn.maps {
+    background: linear-gradient(135deg, rgba(236, 253, 245, 0.9) 0%, rgba(209, 250, 229, 0.75) 100%);
+    color: #047857;
+    border-color: rgba(167, 243, 208, 0.85);
+}
+.bhoomi-btn.maps:hover {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    color: #ffffff;
+    border-color: rgba(110, 231, 183, 0.9);
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 14px rgba(4, 120, 87, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
+}
+.bhoomi-btn.maps:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #065f46;
+}
+
+.bhoomi-btn.verify {
+    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    color: #ffffff;
+    border-color: rgba(167, 243, 208, 0.6);
+    box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.bhoomi-btn.verify:hover {
+    background: linear-gradient(135deg, #065f46 0%, #022c22 100%);
+    border-color: rgba(110, 231, 183, 0.8);
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 16px rgba(4, 120, 87, 0.4), inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
+}
+.bhoomi-btn.verify:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: #022c22;
+}
+
+.bhoomi-btn.zoom {
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.75) 100%);
+    color: #334155;
+    border-color: rgba(226, 232, 240, 0.85);
+}
+.bhoomi-btn.zoom:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.9) 100%);
+    color: #0f172a;
+    border-color: rgba(147, 197, 253, 0.9);
+    transform: translateY(-1.5px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15), inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+.bhoomi-btn.zoom:active {
+    transform: translateY(0.5px) scale(0.97);
+    background: rgba(226, 232, 240, 0.9);
+}
+
+.bhoomi-joint-owner-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 6px 0;
+}
+
+.bhoomi-owner-item {
+    font-size: 11px;
+    color: #166534;
+    padding: 3px 0;
+    border-bottom: 1px dashed #dcfce7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bhoomi-owner-item:last-child {
+    border-bottom: none;
+}
+
+/* ========================================================
+   MODULES 1-6 UPGRADES: Data Health, Utilities, Valuation, Flood, Admin Console
+   ======================================================== */
+
+/* Data Health Dashboard Badges */
+.badge-status-complete {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-status-partially-complete {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-status-missing {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-status-proxy {
+    background: #f5f3ff;
+    color: #5b21b6;
+    border: 1px solid #ddd6fe;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-status-pending {
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Data Health Summary Bar */
+.health-summary-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.health-stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+.health-stat-num {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.health-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* 9-Field Module Health Card */
+.module-health-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.module-health-header {
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.module-health-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.module-health-table th {
+    width: 26%;
+    padding: 6px 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.module-health-table td {
+    padding: 6px 12px;
+    color: #0f172a;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Utilities Proximity Cards */
+.utility-proximity-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+
+.utility-prox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.utility-prox-dist {
+    font-size: 13px;
+    font-weight: 700;
+    font-family: monospace;
+}
+
+.utility-rating-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.utility-rating-badge.optimal {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.utility-rating-badge.feasible {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.utility-rating-badge.major {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Flood Risk Hazard Badges */
+.flood-hazard-pill {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.flood-hazard-pill.low {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.flood-hazard-pill.moderate {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.flood-hazard-pill.high {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.flood-hazard-pill.extreme {
+    background: #450a0a;
+    color: #fecaca;
+    border: 1px solid #991b1b;
+}
+
+/* Valuation Calculator Table */
+.calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin: 6px 0;
+}
+
+.calc-table th {
+    padding: 5px 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.calc-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.calc-total-row {
+    background: #eff6ff;
+    font-weight: 700;
+    color: #1e40af;
+}
+
+/* Admin Console Tab Section */
+.admin-tab-sec {
+    animation: fadeIn 0.15s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========================================================
+   Dual Floating Side Panels Responsive Layout Rules
+   ======================================================== */
+@media (max-width: 1200px) {
+    .village-active-toolbar {
+        max-width: calc(100vw - 640px);
+    }
+    .inspector-panel {
+        width: 330px;
+    }
+    .village-layer-panel {
+        width: 310px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .map-search-container {
+        top: 66px;
+        width: calc(100% - 28px);
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .map-top-left-toolbar {
+        top: 16px;
+        left: 14px;
+        gap: 10px;
+    }
+    .map-floating-layers-btn,
+    .my-location-btn,
+    .tool-btn-map {
+        height: 36px;
+        padding: 0 13px;
+        font-size: 12px;
+    }
+    .map-search-container {
+        top: 64px;
+        width: calc(100% - 28px);
+        max-width: 520px;
+    }
+    .village-active-toolbar {
+        top: 76px;
+        max-width: calc(100vw - 40px);
+        font-size: 11px;
+    }
+    .inspector-panel {
+        top: 130px;
+        width: 320px;
+        max-height: calc(100vh - 150px);
+    }
+    .village-layer-panel {
+        top: 130px;
+        width: 300px;
+        max-height: calc(100vh - 150px);
+    }
+    .map-quick-tools {
+        top: 16px;
+        right: 14px;
+        gap: 8px;
+    }
+    .tool-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ==========================================================================
+   BAGALKOT GIS PORTAL - ENHANCED MOBILE RESPONSIVE ENGINE (320px - 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* 1. Header Responsive Overrides */
+    .app-header:not(.collapsed) {
+        height: auto !important;
+        max-height: 85vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 16px;
+        z-index: 2500;
+    }
+    .app-header .header-left {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+    .app-header .header-right {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .app-header .header-right .nav-btn {
+        flex: 1 1 calc(50% - 6px);
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 11.5px;
+        min-height: 40px;
+    }
+
+    /* 2. Sidebar Off-Canvas Slide-Out Drawer */
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: min(340px, 86vw) !important;
+        max-width: 86vw !important;
+        height: 100% !important;
+        z-index: 2000 !important;
+        box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35) !important;
+        transform: translateX(0);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .sidebar.collapsed {
+        transform: translateX(-100%) !important;
+        pointer-events: none !important;
+        box-shadow: none !important;
+    }
+    .sidebar-header {
+        padding: 12px 16px;
+    }
+    .sidebar-header .icon-btn {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        border-radius: 8px;
+    }
+    .sidebar .search-box {
+        padding: 10px 14px;
+    }
+    .sidebar .search-input-wrapper {
+        height: 42px;
+    }
+    .sidebar .village-dropdown-select {
+        height: 42px;
+    }
+
+    /* 3. Top-Left Floating Toolbar (Map Layers & My Location) */
+    /* Compact measurement button labels on mobile */
+    .lbl-measure-prefix,
+    .lbl-draw-prefix {
+        display: none !important;
+    }
+
+    /* 3. Top-Left Floating Toolbar (Map Layers & My Location) */
+    .map-top-left-toolbar {
+        top: 10px;
+        left: 10px;
+        gap: 6px;
+        z-index: 1010;
+        display: flex;
+        align-items: center;
+    }
+    .map-floating-layers-btn,
+    .my-location-btn {
+        height: 40px;
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 12px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    /* 4. Top-Right Quick Tools Scrollable Floating Dock */
+    .map-quick-tools {
+        top: 10px;
+        right: 10px;
+        left: auto;
+        gap: 5px;
+        z-index: 1005;
+        display: flex;
+        align-items: center;
+        max-width: calc(100vw - 110px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 4px;
+        scrollbar-width: none;
+    }
+    .map-quick-tools::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide duplicate My Location in quick tools on mobile */
+    #btn-quick-my-location {
+        display: none !important;
+    }
+    .tool-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        font-size: 13.5px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    /* 5. Top Map GIS Search Bar */
+    .map-search-container {
+        top: 58px;
+        width: calc(100% - 20px);
+        left: 10px;
+        right: 10px;
+        transform: none;
+        max-width: none;
+        z-index: 1000;
+        padding: 0;
+    }
+    .map-search-bar {
+        height: 44px;
+        padding: 4px 6px 4px 14px;
+        border-radius: 22px;
+    }
+    .map-search-input {
+        font-size: 13.5px;
+    }
+    .map-search-input::placeholder {
+        font-size: 12px;
+    }
+    .map-search-submit-btn {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 18px;
+    }
+    .map-search-autocomplete {
+        top: 48px;
+        max-height: 220px;
+        border-radius: 14px;
+        z-index: 1002;
+    }
+
+    /* 6. Active Village Toolbar */
+    .village-active-toolbar {
+        top: 110px;
+        left: 10px;
+        right: 10px;
+        transform: none;
+        width: calc(100% - 20px);
+        max-width: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: 14px;
+        z-index: 999;
+    }
+    .vbar-left {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+    }
+    .vbar-center {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        align-items: center;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+    }
+    .vbar-center::-webkit-scrollbar {
+        display: none;
+    }
+    .vbar-zones-toggles {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+        scrollbar-width: none;
+    }
+    .vbar-zone-pill {
+        padding: 4px 8px;
+        font-size: 10.5px;
+        flex-shrink: 0;
+    }
+    .vbar-action-btn {
+        height: 30px;
+        min-height: 30px;
+        font-size: 11px;
+        padding: 0 10px;
+        border-radius: 15px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+    .vbar-layers-dropdown {
+        flex-shrink: 0;
+    }
+    .vbar-layers-trigger {
+        height: 30px;
+        min-height: 30px;
+        padding: 0 10px;
+        font-size: 11px;
+        border-radius: 15px;
+        white-space: nowrap;
+    }
+
+    /* 7. Bottom Sheet Drag Handle */
+    .bottom-sheet-handle-bar {
+        display: block !important;
+    }
+
+    /* 8. Feature & Site Inspector as Bottom Sheet */
+    .inspector-panel {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 58vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        border: 1px solid rgba(203, 213, 225, 0.85) !important;
+        border-bottom: none !important;
+        box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.22) !important;
+        z-index: 1300 !important;
+        background: #ffffff !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        display: none;
+        flex-direction: column;
+        transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease !important;
+    }
+    .inspector-panel.open {
+        display: flex !important;
+    }
+    /* Peek / Minimized Mode */
+    .inspector-panel.collapsed {
+        max-height: 54px !important;
+        overflow: hidden !important;
+    }
+    .inspector-panel.collapsed .inspector-content,
+    .inspector-panel.collapsed .inspector-footer {
+        display: none !important;
+    }
+    /* Expanded Mode */
+    .inspector-panel.expanded {
+        max-height: 86vh !important;
+    }
+    .inspector-header {
+        padding: 6px 14px 8px 14px;
+        flex-shrink: 0;
+    }
+    .inspector-header h3 {
+        font-size: 13px;
+    }
+    .inspector-header-actions button {
+        min-width: 34px;
+        min-height: 34px;
+    }
+    .inspector-content {
+        padding: 10px 14px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        flex: 1 1 auto;
+        overscroll-behavior: contain;
+    }
+    .inspector-footer {
+        padding: 10px 14px;
+        flex-shrink: 0;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+    }
+    .btn-download-inspector-pdf {
+        min-height: 42px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 12px;
+    }
+
+    /* 9. Selected Village Map Layers Panel as Bottom Sheet */
+    .village-layer-panel {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 60vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        border: 1px solid rgba(203, 213, 225, 0.85) !important;
+        border-bottom: none !important;
+        box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.22) !important;
+        z-index: 1250 !important;
+        background: #ffffff !important;
+        backdrop-filter: blur(20px) !important;
+        margin: 0 !important;
+        display: none;
+        flex-direction: column;
+    }
+    .village-layer-panel.collapsed {
+        max-height: 54px !important;
+        overflow: hidden !important;
+    }
+    .village-layer-panel.collapsed .vpanel-content {
+        display: none !important;
+    }
+    .vpanel-header {
+        padding: 6px 14px 8px 14px;
+    }
+    .vpanel-btn-icon {
+        min-width: 34px;
+        min-height: 34px;
+    }
+    .vpanel-content {
+        padding: 10px 14px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: calc(60vh - 54px);
+    }
+
+    /* 10. Bottom-Center Floating Toolbar (Length, Area, Polygon) */
+    .map-bottom-center-toolbar {
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1040;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 26px;
+        max-width: calc(100vw - 24px);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    }
+    .map-bottom-center-toolbar .tool-btn-map {
+        height: 38px;
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 11.5px;
+        font-weight: 600;
+        border-radius: 19px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* 11. Floating Legend Button - Positioned safely above bottom toolbar */
+    .map-floating-legend-btn {
+        bottom: 68px;
+        right: 12px;
+        height: 38px;
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: 19px;
+        font-size: 12px;
+        z-index: 1030;
+    }
+    .urban-zones-floating-legend {
+        bottom: 112px;
+        right: 12px;
+        width: min(230px, calc(100vw - 32px));
+        z-index: 1035;
+    }
+
+    /* 12. Leaflet Zoom Control - Vertically Centered on Right */
+    .leaflet-top.leaflet-right {
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        right: 12px !important;
+        z-index: 950 !important;
+    }
+    .leaflet-control-zoom {
+        gap: 8px !important;
+    }
+    .leaflet-bar a,
+    .leaflet-control-zoom a {
+        width: 38px !important;
+        height: 38px !important;
+        line-height: 38px !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;
+    }
+
+    /* 13. Map Scale Bar - Clean bottom left */
+    .leaflet-bottom.leaflet-left {
+        bottom: 2px !important;
+        left: 6px !important;
+        z-index: 800 !important;
+    }
+    .leaflet-control-scale {
+        margin: 0 !important;
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* 14. Hide Coordinates HUD on mobile to prevent bottom map obstruction */
+    .map-coords-hud {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   Narrow Mobile Viewports (<= 520px)
+   ========================================================================== */
+@media (max-width: 520px) {
+    .map-top-left-toolbar {
+        gap: 6px;
+    }
+    .map-floating-layers-btn span,
+    .my-location-btn span {
+        display: none;
+    }
+    .map-floating-layers-btn,
+    .my-location-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    .map-search-submit-btn span {
+        display: none;
+    }
+    .map-search-submit-btn {
+        width: 36px;
+        padding: 0;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Compact Phone Viewports (<= 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+    .map-bottom-center-toolbar .tool-btn-map {
+        padding: 0 9px;
+        font-size: 11px;
+    }
+    .map-bottom-center-toolbar .tool-btn-map span {
+        font-size: 10.5px;
+    }
+}
+
+/* ==========================================================================
+   Small Mobile Viewports (<= 375px like iPhone SE)
+   ========================================================================== */
+@media (max-width: 375px) {
+    .map-bottom-center-toolbar {
+        padding: 4px 6px;
+        gap: 4px;
+    }
+    .map-bottom-center-toolbar .tool-btn-map {
+        padding: 0 7px;
+        font-size: 10px;
+    }
+    .map-bottom-center-toolbar .tool-btn-map i {
+        font-size: 11px;
+    }
+}
+
+/* ========================================================
+   Apple Liquid Glass: Mobile Touch & Accessibility
+   ======================================================== */
+@media (hover: none) and (pointer: coarse) {
+    .my-location-btn:active,
+    .map-floating-layers-btn:active,
+    .map-search-submit-btn:active,
+    .map-search-clear-btn:active,
+    .tool-btn:active,
+    .vpanel-batch-btn:active,
+    .vpanel-subbtn:active,
+    .vpanel-detail-btn:active,
+    .buffer-btn:active,
+    .bhoomi-btn:active,
+    .btn-clear-plot:active,
+    .btn-zoom-plot:active,
+    .inspector-btn-icon:active,
+    .vpanel-btn-icon:active,
+    .close-inspector-btn:active,
+    .btn-download-inspector-pdf:active,
+    .map-floating-legend-btn:active,
+    .leaflet-bar a:active,
+    .leaflet-control-zoom a:active,
+    .modal-close-btn:active,
+    .nav-btn:active {
+        transform: scale(0.96) !important;
+        opacity: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transform: none !important;
+    }
+    .user-pulse-halo {
+        animation: none !important;
+        opacity: 0.4 !important;
+    }
+}
+
+
+/* ==========================================================================
+   COMPACT FLOATING MEASUREMENT & DRAWING HUD (MODERN GLASS STYLE)
+   ========================================================================== */
+/* Positioned directly ABOVE bottom-center measurement toolbar with small gap */
+.gis-floating-hud {
+    position: absolute;
+    bottom: 78px;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1060;
+    width: 310px;
+    max-width: calc(100vw - 24px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    animation: gisHudSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+@keyframes gisHudSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.gis-hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background: rgba(248, 250, 252, 0.95);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.gis-hud-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.2px;
+}
+
+.gis-hud-close {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    line-height: 1;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 1px 4px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.gis-hud-close:hover {
+    color: #e11d48;
+    background: rgba(225, 29, 72, 0.1);
+}
+
+.gis-hud-body {
+    padding: 5px 10px;
+}
+
+.gis-hud-stats-block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin-bottom: 3px;
+}
+
+.gis-hud-primary-val {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.gis-hud-big-num {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+}
+
+.gis-hud-big-num.highlight {
+    color: #0284c7;
+}
+
+.gis-hud-big-num.area {
+    color: #2563eb;
+}
+
+.gis-hud-big-num.draw {
+    color: #7c3aed;
+}
+
+.gis-hud-badge-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.gis-hud-sub-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    font-size: 9.5px;
+    color: #475569;
+    margin-top: 2px;
+    padding-top: 2px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.gis-hud-sub-metrics strong {
+    color: #0f172a;
+}
+
+.gis-hud-instruction {
+    font-size: 9px;
+    color: #64748b;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.gis-hud-instruction i {
+    font-size: 10.5px;
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.gis-hud-actions {
+    display: flex;
+    gap: 5px;
+    padding: 4px 10px 5px 10px;
+    background: rgba(248, 250, 252, 0.85);
+    border-top: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.gis-hud-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 23px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.gis-hud-btn.primary {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.gis-hud-btn.primary:hover {
+    background: #1d4ed8;
+}
+
+.gis-hud-btn.info {
+    background: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(124, 58, 237, 0.25);
+}
+
+.gis-hud-btn.info:hover {
+    background: #6d28d9;
+}
+
+.gis-hud-btn.secondary {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.gis-hud-btn.secondary:hover {
+    background: #f1f5f9;
+}
+
+.gis-hud-btn.danger {
+    background: #ffffff;
+    color: #dc2626;
+    border-color: #fecdd3;
+}
+
+.gis-hud-btn.danger:hover {
+    background: #fff1f2;
+}
+
+/* ==========================================================================
+   FEATURE & SITE INSPECTOR: PLOT MASTER PROPERTY CARD & OWNERSHIP DISCLOSURE
+   ========================================================================== */
+.plot-master-properties-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.plot-master-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+
+.plot-master-table th {
+    width: 36%;
+    padding: 7px 10px;
+    text-align: left;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: top;
+}
+
+.plot-master-table td {
+    padding: 7px 10px;
+    color: #1e293b;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+.plot-master-table tr:last-child th,
+.plot-master-table tr:last-child td {
+    border-bottom: none;
+}
+
+.plot-unavailable-tag {
+    display: inline-block;
+    background: #fffbeb;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #fde68a;
+}
+
+.ownership-unlinked-notice {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.ownership-unlinked-notice .unlinked-icon {
+    color: #d97706;
+    font-size: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.ownership-unlinked-notice .unlinked-text {
+    flex: 1;
+}
+
+.ownership-unlinked-notice strong {
+    font-size: 12px;
+    color: #92400e;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.ownership-unlinked-notice p {
+    font-size: 10.5px;
+    color: #78350f;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
+}
+
+.bhoomi-external-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #047857;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(4, 120, 87, 0.25);
+    transition: all 0.2s ease;
+}
+
+.bhoomi-external-link-btn:hover {
+    background: #065f46;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(4, 120, 87, 0.35);
+}
+
+/* Opacity slider inside layer accordion */
+.layer-opacity-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: #f8fafc;
+    border-radius: 5px;
+    margin-top: 4px;
+}
+
+.layer-opacity-control label {
+    font-size: 10px;
+    color: #64748b;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.layer-opacity-slider {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #cbd5e1;
+    border-radius: 2px;
+    outline: none;
+}
+
+.layer-opacity-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.layer-opacity-val {
+    font-size: 10px;
+    font-weight: 700;
+    color: #334155;
+    min-width: 30px;
+    text-align: right;
+    font-feature-settings: "tnum";
+}
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   BOTTOM-CENTER FLOATING GIS MEASUREMENT TOOLBAR (APPLE LIQUID GLASS DOCK)
+   ========================================================================== */
+.map-bottom-center-toolbar {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.map-bottom-center-toolbar:hover {
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22), 0 3px 10px rgba(15, 23, 42, 0.1);
+}
+
+.map-bottom-center-toolbar .tool-btn-map {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   FEATURE & SITE INSPECTOR 8 COLLAPSIBLE ACCORDION SECTIONS
+   ========================================================================== */
+.inspector-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+.inspector-accordion-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inspector-accordion-section:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.inspector-accordion-section.expanded {
+    border-color: #bfdbfe;
+}
+
+.inspector-accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    border: none;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.inspector-accordion-section.expanded .inspector-accordion-header {
+    border-bottom-color: #e2e8f0;
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+}
+
+.accordion-title-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.accordion-title-group i.sec-icon {
+    font-size: 13.5px;
+    width: 18px;
+    text-align: center;
+}
+
+.accordion-badge-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accordion-status-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.status-pill-verified {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.status-pill-unverified {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.status-pill-regional {
+    background: #e0e7ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+}
+
+.status-pill-unavailable {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.accordion-chevron {
+    font-size: 11px;
+    color: #64748b;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inspector-accordion-section.expanded .accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.inspector-accordion-body {
+    padding: 12px 14px;
+    display: block;
+}
+
+.inspector-accordion-section.collapsed .inspector-accordion-body {
+    display: none;
+}
+
+/* Geotechnical & Foundation Mandatory Disclaimer Box */
+.geotechnical-disclaimer-box {
+    margin: 10px 0;
+    padding: 10px 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #92400e;
+    line-height: 1.5;
+}
+
+.geotechnical-disclaimer-box strong {
+    color: #78350f;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11.5px;
+}
+
+.regional-notice-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    font-size: 10.5px;
+    color: #1e40af;
+    line-height: 1.45;
+    margin: 8px 0;
+}
+
+.regional-notice-banner i {
+    font-size: 13px;
+    color: #2563eb;
+    margin-top: 2px;
+}
+
+/* 7-Section Land Parcel & Ownership Record Card Styling */
+.bhoomi-7section-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.bhoomi-7section-header {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bhoomi-7section-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bhoomi-sub-section {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.bhoomi-sub-section:last-child {
+    border-bottom: none;
+}
+
+.bhoomi-sub-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.bhoomi-sub-title i {
+    margin-right: 6px;
+    color: #047857;
+}
+
+/* Responsive adjustments for bottom toolbar */
+@media (max-width: 768px) {
+    .map-bottom-center-toolbar {
+        bottom: 12px;
+        gap: 5px;
+        padding: 5px 8px;
+        max-width: calc(100vw - 20px);
+    }
+    .map-bottom-center-toolbar .tool-btn-map {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+    .gis-floating-hud {
+        bottom: 70px;
+        top: auto;
+        width: calc(100vw - 20px);
+        max-width: 320px;
+    }
+}
+
+
+/* ==========================================================================
+   Structured Engineering Plot Inspector & Expandable Sections
+   ========================================================================== */
+.eng-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 6px 0 10px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.eng-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.eng-table thead {
+    background: #f8fafc;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+
+.eng-table th {
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.eng-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    color: #1e293b;
+    line-height: 1.45;
+}
+
+.eng-table tr:last-child td {
+    border-bottom: none;
+}
+
+.eng-table tr:hover td {
+    background: #f8fafc;
+}
+
+.eng-table td.col-param {
+    width: 25%;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.eng-table td.col-val {
+    width: 28%;
+    font-weight: 500;
+}
+
+.eng-table td.col-unit {
+    width: 14%;
+    color: #64748b;
+}
+
+.eng-table td.col-source {
+    width: 18%;
+    font-size: 10px;
+    color: #475569;
+}
+
+.eng-table td.col-status {
+    width: 15%;
+}
+
+.eng-unit-badge {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.eng-code-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #f8fafc;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    color: #d97706;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+/* Expandable sub-sections inside .bhoomi-7section-card */
+.bhoomi-sub-section.expandable-sub-section {
+    padding: 0;
+}
+
+.bhoomi-sub-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.bhoomi-sub-header:hover {
+    background: #f8fafc;
+}
+
+.bhoomi-sub-section.expandable-sub-section.expanded .bhoomi-sub-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bhoomi-sub-section.expandable-sub-section .bhoomi-sub-title {
+    margin-bottom: 0;
+}
+
+.bhoomi-sub-section.expandable-sub-section .accordion-chevron {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bhoomi-sub-section.expandable-sub-section.expanded .accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.bhoomi-sub-section.expandable-sub-section .bhoomi-sub-body {
+    padding: 10px 14px 12px 14px;
+    display: block;
+}
+
+.bhoomi-sub-section.expandable-sub-section.collapsed .bhoomi-sub-body {
+    display: none;
+}
+
+
+/* ==========================================================================
+   Mobile-Responsive Engineering Tables & Property Records (<= 640px)
+   ========================================================================== */
+.plot-master-table {
+    table-layout: fixed;
+    width: 100%;
+}
+.plot-master-table th {
+    width: 38%;
+    word-break: break-word;
+}
+.plot-master-table td {
+    width: 62%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .plot-inspector-main-card {
+        padding: 10px 12px;
+    }
+    .plot-card-title {
+        font-size: 15px;
+    }
+    .plot-master-table th {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+    .plot-master-table td {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    /* Responsive Engineering Parameter Cards - Zero Horizontal Scrolling */
+    .eng-table-wrapper {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        overflow-x: visible;
+        margin: 4px 0 8px 0;
+    }
+
+    .eng-table {
+        min-width: 100% !important;
+        width: 100% !important;
+        display: block !important;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+    }
+
+    .eng-table thead {
+        display: none !important;
+    }
+
+    .eng-table tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .eng-table tr {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 10px 12px !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+        gap: 5px !important;
+    }
+
+    .eng-table tr:hover {
+        background: #ffffff !important;
+    }
+
+    .eng-table td {
+        padding: 0 !important;
+        border: none !important;
+        width: 100% !important;
+    }
+
+    .eng-table td.col-param {
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .eng-table td.col-val {
+        font-size: 11.5px !important;
+        font-weight: 600 !important;
+        color: #1e3a8a !important;
+        line-height: 1.45 !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .eng-table td.col-unit {
+        display: inline-block !important;
+        width: auto !important;
+    }
+
+    .eng-table td.col-status {
+        display: inline-block !important;
+        width: auto !important;
+    }
+
+    .eng-table td.col-source {
+        font-size: 10px !important;
+        color: #64748b !important;
+        border-top: 1px dashed #f1f5f9 !important;
+        padding-top: 4px !important;
+        margin-top: 2px !important;
+    }
+
+    .bhoomi-7section-card {
+        border-radius: 10px;
+    }
+    .bhoomi-7section-header {
+        padding: 10px 12px;
+    }
+    .bhoomi-7section-title {
+        font-size: 12px;
+    }
+    .inspector-accordion-header {
+        padding: 9px 12px;
+    }
+    .accordion-title-group {
+        font-size: 12px;
+    }
+    .inspector-accordion-body {
+        padding: 10px 12px;
+    }
+}
+
+/* ========================================================================== */
+/* PROFESSIONAL GIS LAND ASSESSMENT INTERFACE & INTELLIGENCE REPORT TABLE     */
+/* ========================================================================== */
+.gis-assessment-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.gis-assessment-report-header {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.report-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.report-badge-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.report-badge-primary {
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.report-badge-status {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.report-badge-status.verified {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+.report-badge-status.unverified {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-gis-action {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+}
+.btn-gis-action:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.report-parcel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.report-parcel-title code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    color: #0284c7;
+    background: #f0f9ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #bae6fd;
+}
+
+.report-meta-row {
+    font-size: 11px;
+    color: #64748b;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Single Structured Assessment Table */
+.gis-assessment-table-wrapper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+    overflow-y: visible;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 12px;
+}
+
+.gis-assessment-table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.gis-assessment-table thead th {
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #334155;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-sizing: border-box;
+}
+
+.gis-assessment-table thead th.col-num {
+    width: 36px;
+    text-align: center;
+    padding: 10px 4px;
+}
+.gis-assessment-table thead th.col-prop {
+    width: 29%;
+    text-align: left;
+}
+.gis-assessment-table thead th.col-val {
+    width: calc(71% - 36px);
+    text-align: left;
+}
+
+.gis-assessment-table tbody tr {
+    transition: background 0.15s ease;
+    height: auto;
+}
+.gis-assessment-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+.gis-assessment-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.gis-assessment-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: top;
+    color: #334155;
+    box-sizing: border-box;
+    height: auto;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+.gis-assessment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gis-assessment-table td.col-num {
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    user-select: none;
+    border-right: 1px solid #f1f5f9;
+    padding: 10px 4px;
+}
+
+.gis-assessment-table td.col-prop {
+    font-weight: 600;
+    color: #1e293b;
+    border-right: 1px solid #f1f5f9;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.prop-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+}
+.prop-icon {
+    font-size: 11px;
+    color: #475569;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.prop-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.35;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    flex: 1 1 0%;
+    min-width: 0;
+}
+.prop-cat-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-top: 3px;
+    letter-spacing: 0.2px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Values and Highlights */
+.gis-assessment-table td.col-val {
+    font-size: 12px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.eng-val-key {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+.eng-key-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.1px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    max-width: 100%;
+}
+.eng-key-sub {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Subtle highlights for Area, RL, Land Cost, and GWT without aggressive colors */
+.eng-key-highlight {
+    border-left: 3px solid #0284c7;
+    padding-left: 8px;
+}
+.eng-key-highlight.cost {
+    border-left-color: #059669;
+}
+.eng-key-highlight.area {
+    border-left-color: #2563eb;
+}
+.eng-key-highlight.rl {
+    border-left-color: #0d9488;
+}
+.eng-key-highlight.gwt {
+    border-left-color: #0284c7;
+}
+
+.eng-val-sub-units {
+    font-size: 11.5px;
+    color: #334155;
+    margin-top: 3px;
+    margin-bottom: 4px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.eng-val-desc {
+    font-size: 11px;
+    color: #475569;
+    margin-top: 3px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.eng-val-sub {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-top: 1px dashed #f1f5f9;
+    padding-top: 4px;
+    max-width: 100%;
+}
+
+.eng-source-badge {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.eng-source-text {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.eng-status-badge {
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.eng-status-badge.verified {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+.eng-status-badge.pending, .eng-status-badge.unverified {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+.eng-status-badge.notice {
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.eng-val-unavailable {
+    color: #b45309;
+    font-weight: 600;
+    font-style: italic;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.eng-infra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 4px 12px;
+    font-size: 11px;
+    margin-top: 2px;
+    color: #334155;
+    word-break: break-word;
+}
+.eng-infra-grid > div {
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.eng-constraints-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    color: #334155;
+    margin-top: 2px;
+}
+.eng-constraints-list > div {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.gis-assessment-disclaimer-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 10.5px;
+    color: #475569;
+    line-height: 1.45;
+}
+.disclaimer-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.disclaimer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+.btn-bhoomi-external {
+    font-size: 11px;
+    font-weight: 600;
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.btn-bhoomi-external:hover {
+    background: #047857;
+    color: #ffffff;
+}
+
+/* Responsive Overrides for Mobile */
+@media (max-width: 640px) {
+    .gis-assessment-report-header {
+        padding: 10px 12px;
+    }
+    .report-parcel-title {
+        font-size: 13px;
+        word-break: break-word;
+    }
+    .report-meta-row {
+        font-size: 10px;
+        gap: 4px;
+    }
+    .gis-assessment-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        width: 100%;
+        max-width: 100%;
+    }
+    .gis-assessment-table {
+        table-layout: fixed;
+        width: 100%;
+        min-width: 100%;
+        font-size: 11px;
+    }
+    .gis-assessment-table thead th {
+        padding: 8px 6px;
+        font-size: 10px;
+    }
+    .gis-assessment-table thead th.col-num {
+        width: 26px;
+        padding: 8px 2px;
+        font-size: 9.5px;
+    }
+    .gis-assessment-table thead th.col-prop {
+        width: 27%;
+        padding: 8px 6px;
+    }
+    .gis-assessment-table thead th.col-val {
+        width: calc(73% - 26px);
+        padding: 8px 6px;
+    }
+    .gis-assessment-table tbody td {
+        padding: 8px 6px;
+        font-size: 11px;
+        line-height: 1.4;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .gis-assessment-table td.col-num {
+        padding: 8px 2px;
+        font-size: 10px;
+    }
+    .gis-assessment-table td.col-prop {
+        padding: 8px 6px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    .gis-assessment-table td.col-val {
+        padding: 8px 6px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .prop-name {
+        font-size: 10.5px;
+        line-height: 1.3;
+    }
+    .prop-icon {
+        font-size: 10px;
+        width: 12px;
+    }
+    .prop-cat-badge {
+        font-size: 8.5px;
+        padding: 1px 4px;
+    }
+    .eng-key-value {
+        font-size: 12px;
+        line-height: 1.35;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .eng-val-desc {
+        font-size: 10.5px;
+        line-height: 1.35;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .eng-val-sub-units {
+        font-size: 10.5px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .eng-val-sub {
+        font-size: 9.5px;
+        gap: 4px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .eng-source-badge {
+        font-size: 8.5px;
+        padding: 1px 4px;
+    }
+    .eng-infra-grid {
+        grid-template-columns: 1fr;
+        gap: 4px 6px;
+    }
+    .gis-assessment-disclaimer-box {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+    .disclaimer-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    .btn-bhoomi-external,
+    .disclaimer-actions .btn-gis-action {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   STYLISH BLUE LOCATION PIN MARKER (MODERN GIS-STYLE PIN)
+   ========================================================================== */
+.gis-selected-location-pin-wrapper {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* When measurement or polygon drawing is active, disable pin pointer events to prevent interference */
+body.measuring-active .gis-selected-location-pin-wrapper,
+.leaflet-container.measuring-active .gis-selected-location-pin-wrapper,
+.gis-measuring-active .gis-selected-location-pin-wrapper {
+    pointer-events: none !important;
+}
+
+.gis-selected-location-pin {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transform-origin: bottom center;
+    animation: stylishPinDrop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes stylishPinDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.65);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.06);
+    }
+    85% {
+        transform: translateY(-2px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Pulsing radar wave ring at the pin tip on the ground */
+.gis-pin-pulse-wave {
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: 28px;
+    height: 12px;
+    margin-left: -14px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.45) 0%, rgba(59, 130, 246, 0.25) 45%, rgba(96, 165, 250, 0) 75%);
+    border: 1.5px solid rgba(59, 130, 246, 0.85);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+    pointer-events: none;
+    transform-origin: center center;
+    animation: pinPulseWave 2.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes pinPulseWave {
+    0% {
+        transform: scale(0.4);
+        opacity: 0.95;
+    }
+    60% {
+        transform: scale(1.6);
+        opacity: 0.25;
+    }
+    100% {
+        transform: scale(2.3);
+        opacity: 0;
+    }
+}
+
+/* Contact ground shadow directly underneath the pin tip */
+.gis-pin-ground-shadow {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 14px;
+    height: 6px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.48);
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+/* Coordinate floating pill directly above the pin */
+.gis-pin-coords-badge {
+    position: absolute;
+    bottom: 48px;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", monospace;
+    letter-spacing: 0.15px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35), 0 0 8px rgba(37, 99, 235, 0.25);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 4.5px;
+    z-index: 10;
+}
+
+.gis-pin-badge-icon {
+    color: #60a5fa;
+    font-size: 9.5px;
+}
+
+/* Stylish Leaflet popup for blue location pin */
+.gis-pin-leaflet-popup .leaflet-popup-content-wrapper {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid #3b82f6 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.45), 0 0 15px rgba(37, 99, 235, 0.3) !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+}
+
+.gis-pin-leaflet-popup .leaflet-popup-tip {
+    background: #0f172a !important;
+    border: 1px solid #3b82f6 !important;
+}
+
+.gis-pin-leaflet-popup .leaflet-popup-close-button {
+    color: #94a3b8 !important;
+    padding: 6px 8px !important;
+    font-size: 14px !important;
+}
+
+.gis-pin-leaflet-popup .leaflet-popup-close-button:hover {
+    color: #ffffff !important;
+}
+
+.gis-pin-popup {
+    padding: 10px 14px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-width: 210px;
+}
+
+.gis-pin-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #60a5fa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+}
+
+.gis-pin-popup-header i {
+    color: #38bdf8;
+    font-size: 12px;
+}
+
+.gis-pin-popup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gis-pin-popup-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    gap: 12px;
+}
+
+.gis-pin-prop {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.gis-pin-val {
+    color: #f8fafc;
+    font-weight: 600;
+    font-family: monospace;
+}
+
+/* ============================================================================
+   About Project & Exhibition QR Code Modal (Responsive Desktop / Tablet / Mobile)
+   ============================================================================ */
+.about-qr-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.about-info-card,
+.qr-deploy-card,
+.qr-config-form {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.about-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    color: #334155;
+}
+
+.about-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.about-feature-list i {
+    color: #059669;
+    margin-top: 2px;
+}
+
+.qr-deploy-card.warning {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.qr-deploy-card.ready {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.qr-poster-card {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(15, 36, 84, 0.10);
+    text-align: center;
+}
+
+.qr-poster-header {
+    background: linear-gradient(135deg, #0b193d 0%, #1e3a8a 100%);
+    padding: 16px 14px;
+    border-bottom: 3px solid #10b981;
+    color: #ffffff;
+}
+
+.qr-poster-heading {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+}
+
+.qr-poster-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a7f3d0;
+    margin-bottom: 3px;
+}
+
+.qr-poster-college {
+    font-size: 10.5px;
+    color: #e2e8f0;
+}
+
+.qr-poster-stage {
+    padding: 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+}
+
+.qr-poster-stage img {
+    max-width: 100%;
+    width: 280px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.qr-placeholder-box {
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 24px 18px;
+    background: #f8fafc;
+    color: #334155;
+    max-width: 310px;
+}
+
+.qr-poster-footer {
+    padding: 0 16px 16px;
+    background: #ffffff;
+}
+
+.qr-poster-caption {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f2454;
+    margin-bottom: 8px;
+}
+
+.qr-poster-url-pill {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.qr-action-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.qr-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.qr-action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.qr-action-btn.primary {
+    background: #0f2454;
+    color: #ffffff;
+}
+
+.qr-action-btn.secondary {
+    background: #1e3a8a;
+    color: #ffffff;
+}
+
+.qr-action-btn.neutral {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.qr-action-btn.accent {
+    background: #047857;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .about-qr-grid {
+        grid-template-columns: 1fr;
+    }
+    .qr-action-toolbar {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Genuine Cadastral Survey Labels & Boundary Disambiguation */
+.leaflet-tooltip.cadastral-survey-label,
+.cadastral-survey-label-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+.cad-label-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fef08a;
+    font-weight: 800;
+    font-size: 11px;
+    line-height: 1.05;
+    letter-spacing: 0.2px;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow:
+        -1px -1px 0 rgba(15, 23, 42, 0.92),
+         1px -1px 0 rgba(15, 23, 42, 0.92),
+        -1px  1px 0 rgba(15, 23, 42, 0.92),
+         1px  1px 0 rgba(15, 23, 42, 0.92),
+         0px  1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.cad-label-pill.is-selected {
+    color: #ffffff;
+    background: rgba(234, 88, 12, 0.88);
+    border: 1px solid #ffedd5;
+    border-radius: 4px;
+    padding: 2px 5px;
+    text-shadow: none;
+}
+
+.cad-label-pill .cad-hissa {
+    font-size: 9px;
+    font-weight: 700;
+    color: #fde047;
+    opacity: 0.95;
+}
+
+.cad-label-pill.is-selected .cad-hissa {
+    color: #ffedd5;
+}
+
+.boundary-candidates-box {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 5px;
+}
+
+.boundary-candidate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 3px 4px 0 0;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid #d97706;
+    background: #ffffff;
+    color: #92400e;
+    cursor: pointer;
+}
+
+.boundary-candidate-btn.active {
+    background: #ea580c;
+    border-color: #c2410c;
+    color: #ffffff;
+}
+
+/* Surrounding Survey Boundaries Toggle Button (Directly Above Zoom Controls) */
+.cadastral-boundaries-ctrl {
+    width: 36px;
+    height: 34px;
+    position: relative;
+    overflow: visible;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: auto;
+}
+
+.cadastral-boundaries-toggle-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 11px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1e293b;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.84) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cadastral-boundaries-toggle-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+}
+
+.cadastral-boundaries-toggle-btn:active {
+    transform: scale(0.97);
+}
+
+.cadastral-boundaries-toggle-btn .cb-state-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #475569;
+    letter-spacing: 0.3px;
+}
+
+.cadastral-boundaries-toggle-btn.is-on {
+    background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+    color: #0f172a;
+    border-color: #fef08a;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.cadastral-boundaries-toggle-btn.is-on .cb-state-pill {
+    background: #0f172a;
+    color: #fde047;
+}
+
+@media (max-width: 768px) {
+    .cadastral-boundaries-ctrl {
+        width: 38px;
+        height: 32px;
+    }
+    .cadastral-boundaries-toggle-btn {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 10.5px;
+        border-radius: 10px;
+        gap: 5px;
+    }
 }

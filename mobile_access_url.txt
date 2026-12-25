@@ -1,0 +1,8 @@
+BAGALKOT GIS PORTAL — MOBILE ACCESS LINKS
+Generated: 2026-12-26 00:13:42
+
+PUBLIC MOBILE URL:     https://democrats-gained-array-salem.trycloudflare.com
+1-TAP UNLOCK URL:      https://democrats-gained-array-salem.trycloudflare.com/?pin=756534
+ACCESS PIN:            756534
+SAME WI-FI URL:        http://10.123.42.49:5000/
+LAPTOP LOCAL URL:      http://127.0.0.1:5000/

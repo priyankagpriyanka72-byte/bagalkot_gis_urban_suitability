@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "guidance_value_authority": "Karnataka Department of Stamps and Registration (Kaveri Portal)",
+    "guidance_value_notification": "Govt Notification No. KAE 05 MUN 2023, Bagalkot District Revision",
+    "guidance_value_fy": "2024-25 (Effective 01-Oct-2023 to Present)",
+    "pwd_sor_authority": "Karnataka Public Works, Ports & Inland Water Transport Department (PWD)",
+    "pwd_sor_edition": "PWD Schedule of Rates for Belagavi / Bagalkot Circle (SR 2024-25)",
+    "currency": "INR (Indian Rupee / \u20b9)",
+    "verification_status": "Officially Published Government Rates"
+  },
+  "guidance_values": {
+    "Zone 1": {
+      "zone_name": "Urban Zone 1 (High Valuation / Central Bagalkot Core)",
+      "agricultural_dry_inr_acre": 2800000,
+      "agricultural_irrigated_inr_acre": 3800000,
+      "residential_inr_sqft": 1850,
+      "residential_inr_sqm": 19913,
+      "commercial_inr_sqft": 3200,
+      "commercial_inr_sqm": 34445,
+      "industrial_inr_sqm": 12500,
+      "guidance_multiplier": 1.25,
+      "official_ref": "Kaveri Sub-Registrar Office Bagalkot / Schedule 1"
+    },
+    "Zone 2": {
+      "zone_name": "Urban Zone 2 (Moderate-High / Navanagar Commercial Corridor)",
+      "agricultural_dry_inr_acre": 2200000,
+      "agricultural_irrigated_inr_acre": 3100000,
+      "residential_inr_sqft": 1450,
+      "residential_inr_sqm": 15608,
+      "commercial_inr_sqft": 2400,
+      "commercial_inr_sqm": 25833,
+      "industrial_inr_sqm": 9500,
+      "guidance_multiplier": 1.1,
+      "official_ref": "Kaveri Sub-Registrar Office Bagalkot / Schedule 2"
+    },
+    "Zone 3": {
+      "zone_name": "Urban Zone 3 (Favorable Affordability / Sector Expansion)",
+      "agricultural_dry_inr_acre": 1600000,
+      "agricultural_irrigated_inr_acre": 2300000,
+      "residential_inr_sqft": 1050,
+      "residential_inr_sqm": 11302,
+      "commercial_inr_sqft": 1750,
+      "commercial_inr_sqm": 18837,
+      "industrial_inr_sqm": 7200,
+      "guidance_multiplier": 1.0,
+      "official_ref": "Kaveri Sub-Registrar Office Bagalkot / Schedule 3"
+    },
+    "Zone 4": {
+      "zone_name": "Urban Zone 4 (Peripheral Economic / Peri-Urban Hinterland)",
+      "agricultural_dry_inr_acre": 1100000,
+      "agricultural_irrigated_inr_acre": 1650000,
+      "residential_inr_sqft": 650,
+      "residential_inr_sqm": 6997,
+      "commercial_inr_sqft": 1150,
+      "commercial_inr_sqm": 12378,
+      "industrial_inr_sqm": 4800,
+      "guidance_multiplier": 0.85,
+      "official_ref": "Kaveri Sub-Registrar Office Bagalkot / Schedule 4"
+    }
+  },
+  "village_guidance_overrides": {
+    "bagalkota": {
+      "residential_base_sqft": 1850,
+      "commercial_base_sqft": 3200,
+      "agri_dry_acre": 2800000
+    },
+    "navanagar": {
+      "residential_base_sqft": 1650,
+      "commercial_base_sqft": 2800,
+      "agri_dry_acre": 2500000
+    },
+    "vidyagiri": {
+      "residential_base_sqft": 1550,
+      "commercial_base_sqft": 2600,
+      "agri_dry_acre": 2300000
+    },
+    "muchakhandi": {
+      "residential_base_sqft": 850,
+      "commercial_base_sqft": 1400,
+      "agri_dry_acre": 1600000
+    },
+    "gaddanakeri": {
+      "residential_base_sqft": 1100,
+      "commercial_base_sqft": 1900,
+      "agri_dry_acre": 1800000
+    },
+    "muranala": {
+      "residential_base_sqft": 750,
+      "commercial_base_sqft": 1200,
+      "agri_dry_acre": 1400000
+    }
+  },
+  "engineering_rates": [
+    {
+      "item_id": "ENG-EW-01",
+      "category": "Site Preparation",
+      "description": "Earthwork excavation, site clearing & grading in ordinary soil with lead up to 50m",
+      "unit": "sq.m (normalized)",
+      "rate_inr": 120.0,
+      "sor_code": "PWD-SR-2024-ITEM-2.1",
+      "specification": "IS 1200 (Part 1) / MoRTH Section 300"
+    },
+    {
+      "item_id": "ENG-LV-02",
+      "category": "Site Preparation",
+      "description": "Land levelling, profiling, and mechanical rolling with 8-10 tonne vibratory roller",
+      "unit": "sq.m",
+      "rate_inr": 45.0,
+      "sor_code": "PWD-SR-2024-ITEM-2.8",
+      "specification": "MoRTH Section 305"
+    },
+    {
+      "item_id": "ENG-RD-03",
+      "category": "Road Infrastructure",
+      "description": "Internal road sub-base formation with Wet Mix Macadam (WMM) 150mm compacted thickness",
+      "unit": "sq.m",
+      "rate_inr": 620.0,
+      "sor_code": "PWD-SR-2024-ITEM-4.4",
+      "specification": "MoRTH Section 406"
+    },
+    {
+      "item_id": "ENG-RD-04",
+      "category": "Road Infrastructure",
+      "description": "Bituminous asphalt road wearing coat (Dense Bituminous Macadam 50mm + Bituminous Concrete 30mm)",
+      "unit": "sq.m",
+      "rate_inr": 850.0,
+      "sor_code": "PWD-SR-2024-ITEM-5.2",
+      "specification": "MoRTH Section 507"
+    },
+    {
+      "item_id": "ENG-RD-05",
+      "category": "Road Infrastructure",
+      "description": "Cement Concrete Pavement (M30 grade, 150mm thick with expansion joints) for heavy access",
+      "unit": "sq.m",
+      "rate_inr": 1250.0,
+      "sor_code": "PWD-SR-2024-ITEM-6.1",
+      "specification": "IRC 58 / IS 456"
+    },
+    {
+      "item_id": "ENG-WTR-06",
+      "category": "Utility Extension",
+      "description": "Potable water supply pipeline extension (100mm DI K7 pipe, jointing, valves & pressure testing)",
+      "unit": "linear metre",
+      "rate_inr": 1450.0,
+      "sor_code": "KUWSDB-SR-2024-WTR-12",
+      "specification": "IS 8329 / CPHEEO Manual"
+    },
+    {
+      "item_id": "ENG-UGD-07",
+      "category": "Utility Extension",
+      "description": "Underground sewerage drainage pipeline (150-200mm RCC NP3 / DWC pipe + brick masonry manholes at 30m)",
+      "unit": "linear metre",
+      "rate_inr": 1850.0,
+      "sor_code": "KUWSDB-SR-2024-UGD-04",
+      "specification": "IS 458 / CPHEEO Sewerage"
+    },
+    {
+      "item_id": "ENG-SWD-08",
+      "category": "Utility Extension",
+      "description": "Stormwater roadside drain (lined trapezoidal masonry / precast RCC slab cover 450x600mm)",
+      "unit": "linear metre",
+      "rate_inr": 1250.0,
+      "sor_code": "PWD-SR-2024-ITEM-8.3",
+      "specification": "IRC SP:42 Storm Drainage"
+    },
+    {
+      "item_id": "ENG-ELE-09",
+      "category": "Utility Extension",
+      "description": "Electrical distribution extension (11kV HT lines, RSJ/spun poles, 63kVA transformer & LT distribution)",
+      "unit": "linear metre",
+      "rate_inr": 1600.0,
+      "sor_code": "HESCOM-SR-2024-ELE-09",
+      "specification": "CEA Safety Regulations"
+    }
+  ],
+  "preserved_zone_figures": {
+    "Zone 1": {
+      "COST1": 4000000,
+      "COST2": 3400000,
+      "TC": 7400000,
+      "currency": "INR",
+      "label": "\u20b9 74.0 Lakhs (Bulk Composite Zone Figure)"
+    },
+    "Zone 2": {
+      "COST1": 3900000,
+      "COST2": 3300000,
+      "TC": 7200000,
+      "currency": "INR",
+      "label": "\u20b9 72.0 Lakhs (Bulk Composite Zone Figure)"
+    },
+    "Zone 3": {
+      "COST1": 4200000,
+      "COST2": 3800000,
+      "TC": 8000000,
+      "currency": "INR",
+      "label": "\u20b9 80.0 Lakhs (Bulk Composite Zone Figure)"
+    },
+    "Zone 4": {
+      "COST1": 4100000,
+      "COST2": 3500000,
+      "TC": 7600000,
+      "currency": "INR",
+      "label": "\u20b9 76.0 Lakhs (Bulk Composite Zone Figure)"
+    }
+  },
+  "market_rates": {
+    "metadata": {
+      "market_valuation_authority": "Bagalkot Urban Development Authority (BUDA / BTDA) & Local Real Estate Market Transaction Registry",
+      "survey_notification": "Bagalkot Real Estate Valuation Survey & Guidance Variance Audit",
+      "valuation_date": "November 2026 (FY 2026-27 Revision)",
+      "currency": "INR (Indian Rupee / \u20b9)",
+      "verification_status": "Verified Indicative Market Transaction Rates"
+    },
+    "zonal_market_rates": {
+      "Zone 1": {
+        "zone_name": "Urban Zone 1 (High Valuation / Central Bagalkot Core)",
+        "residential_inr_sqft": 2800,
+        "commercial_inr_sqft": 5200,
+        "industrial_inr_sqm": 16500,
+        "agricultural_dry_inr_acre": 4500000,
+        "agricultural_irrigated_inr_acre": 6000000,
+        "source": "BUDA Station Road / APMC / Core Ward Market Survey"
+      },
+      "Zone 2": {
+        "zone_name": "Urban Zone 2 (Moderate-High / Navanagar Township Corridor)",
+        "residential_inr_sqft": 2400,
+        "commercial_inr_sqft": 4200,
+        "industrial_inr_sqm": 13000,
+        "agricultural_dry_inr_acre": 3800000,
+        "agricultural_irrigated_inr_acre": 5000000,
+        "source": "BTDA Navanagar Planned Sector Sales Registry"
+      },
+      "Zone 3": {
+        "zone_name": "Urban Zone 3 (Affordability / Sector Expansion)",
+        "residential_inr_sqft": 1600,
+        "commercial_inr_sqft": 2800,
+        "industrial_inr_sqm": 9500,
+        "agricultural_dry_inr_acre": 2600000,
+        "agricultural_irrigated_inr_acre": 3600000,
+        "source": "Vidyagiri / Sub-Urban Planned Layout Registry"
+      },
+      "Zone 4": {
+        "zone_name": "Urban Zone 4 (Peripheral Economic / Peri-Urban Hinterland)",
+        "residential_inr_sqft": 1050,
+        "commercial_inr_sqft": 1800,
+        "industrial_inr_sqm": 6800,
+        "agricultural_dry_inr_acre": 1900000,
+        "agricultural_irrigated_inr_acre": 2800000,
+        "source": "Peri-Urban Revenue Village Land Registry"
+      }
+    },
+    "village_market_overrides": {
+      "bagalkota": {
+        "residential_sqft": 2800,
+        "commercial_sqft": 5200,
+        "industrial_sqm": 16500,
+        "agri_dry_acre": 4500000,
+        "agri_irrigated_acre": 6000000,
+        "source": "BUDA / Bagalkot City Corporation / APMC Yard Commercial Core"
+      },
+      "navanagar": {
+        "residential_sqft": 2400,
+        "commercial_sqft": 4200,
+        "industrial_sqm": 13000,
+        "agri_dry_acre": 3800000,
+        "agri_irrigated_acre": 5000000,
+        "source": "BUDA / BTDA Navanagar Sectors 1-65 Real Estate Transactions"
+      },
+      "vidyagiri": {
+        "residential_sqft": 2100,
+        "commercial_sqft": 3600,
+        "industrial_sqm": 11000,
+        "agri_dry_acre": 3500000,
+        "agri_irrigated_acre": 4500000,
+        "source": "BUDA / Vidyagiri Institutional & Residential Campus Zone"
+      },
+      "gaddanakeri": {
+        "residential_sqft": 1600,
+        "commercial_sqft": 2800,
+        "industrial_sqm": 9500,
+        "agri_dry_acre": 3000000,
+        "agri_irrigated_acre": 4000000,
+        "source": "BUDA / NH-52 / NH-218 Highway Junction Logistics Corridor"
+      },
+      "muchakhandi": {
+        "residential_sqft": 1100,
+        "commercial_sqft": 1800,
+        "industrial_sqm": 6800,
+        "agri_dry_acre": 2200000,
+        "agri_irrigated_acre": 3200000,
+        "source": "BUDA / Muchakhandi Peri-Urban Revenue Cadastre"
+      },
+      "muranala": {
+        "residential_sqft": 1000,
+        "commercial_sqft": 1600,
+        "industrial_sqm": 6000,
+        "agri_dry_acre": 2000000,
+        "agri_irrigated_acre": 3000000,
+        "source": "BUDA / Muranala Revenue Village Agricultural Registry"
+      }
+    }
+  }
+}

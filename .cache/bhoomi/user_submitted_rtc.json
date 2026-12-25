@@ -1,0 +1,88 @@
+{
+  "bagalkot:navanagar:55:*:1": {
+    "plot_id": "USER-SY-55",
+    "village_name": "Navanagar",
+    "taluk": "Bagalkot",
+    "district": "Bagalkot",
+    "survey_number": "55",
+    "surnoc": "*",
+    "hissa": "1",
+    "owner_name": "Ramesh Patil",
+    "owners": [
+      {
+        "name": "Ramesh Patil",
+        "share": "2 Acres 15 Guntas"
+      }
+    ],
+    "ownership_type": "Individual Khatedar",
+    "recorded_extent": "2 Acres 15 Guntas",
+    "rtc_reference": "KA-BGK-0205-USER-55-1",
+    "rtc_year": "Current Year",
+    "mutation_info": "Submitted by citizen for urban planning assessment",
+    "verification_status": "User-Supplied Record (Unverified by Government API)",
+    "source": "User-Supplied Official RTC Document (Not independently verified)",
+    "submission_date": "2026-11-03",
+    "verification_badge": "user-supplied",
+    "is_verified": false,
+    "is_user_supplied": true,
+    "legal_title_notice": "Statutory Notice: Under Section 133 of the Karnataka Land Revenue Act 1964, the Record of Rights, Tenancy and Crops (RTC / Pahani) establishes a rebuttable presumption of possession and revenue liability for land governance. An RTC record is not a conclusive guarantee of marketable legal title. Complete title due diligence requires examination of registered sale deeds, Encumbrance Certificates (Form 15), mutation register extracts, and lineage genealogical trees."
+  },
+  "bagalkot:gaddanakeri:77:*:3b": {
+    "plot_id": "USER-SY-77",
+    "village_name": "Gaddanakeri",
+    "taluk": "Bagalkot",
+    "district": "Bagalkot",
+    "survey_number": "77",
+    "surnoc": "*",
+    "hissa": "3B",
+    "owner_name": "Mahadevappa Ganiger",
+    "recorded_owner": "Mahadevappa Ganiger",
+    "owners": [
+      {
+        "name": "Mahadevappa Ganiger",
+        "share": "3 Acres 05 Guntas"
+      }
+    ],
+    "ownership_type": "Individual Khatedar",
+    "recorded_extent": "3 Acres 05 Guntas",
+    "rtc_reference": "KA-BGK-0205-USER-77-3B",
+    "rtc_year": "Current Year",
+    "mutation_info": "Citizen verified survey record from Sub-Registrar extract",
+    "verification_status": "User-Supplied Record (Unverified by Government API)",
+    "source": "User-Supplied Official RTC Document (Not independently verified)",
+    "submission_date": "2026-12-22",
+    "verification_badge": "user-supplied",
+    "is_verified": false,
+    "is_user_supplied": true,
+    "legal_title_notice": "Statutory Notice: Under Section 133 of the Karnataka Land Revenue Act 1964, the Record of Rights, Tenancy and Crops (RTC / Pahani) establishes a rebuttable presumption of possession and revenue liability for land governance. An RTC record is not a conclusive guarantee of marketable legal title. Complete title due diligence requires examination of registered sale deeds, Encumbrance Certificates (Form 15), mutation register extracts, and lineage genealogical trees."
+  },
+  "bagalkot:navanagar:14:*:c": {
+    "plot_id": "USER-SY-14",
+    "village_name": "Navanagar",
+    "taluk": "Bagalkot",
+    "district": "Bagalkot",
+    "survey_number": "14",
+    "surnoc": "*",
+    "hissa": "C",
+    "owner_name": "Anand B. Kulkarni",
+    "recorded_owner": "Anand B. Kulkarni",
+    "owners": [
+      {
+        "name": "Anand B. Kulkarni",
+        "share": "1 Acre 10 Guntas"
+      }
+    ],
+    "ownership_type": "Individual Khatedar",
+    "recorded_extent": "1 Acre 10 Guntas",
+    "rtc_reference": "USER-DOC-14C-2026",
+    "rtc_year": "Current Year",
+    "mutation_info": "Citizen verification test entry",
+    "verification_status": "User-Supplied Record (Unverified by Government API)",
+    "source": "User-Supplied Official RTC Document (Not independently verified)",
+    "submission_date": "2026-11-03",
+    "verification_badge": "user-supplied",
+    "is_verified": false,
+    "is_user_supplied": true,
+    "legal_title_notice": "Statutory Notice: Under Section 133 of the Karnataka Land Revenue Act 1964, the Record of Rights, Tenancy and Crops (RTC / Pahani) establishes a rebuttable presumption of possession and revenue liability for land governance. An RTC record is not a conclusive guarantee of marketable legal title. Complete title due diligence requires examination of registered sale deeds, Encumbrance Certificates (Form 15), mutation register extracts, and lineage genealogical trees."
+  }
+}

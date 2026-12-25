@@ -1,0 +1,497 @@
+{
+  "found": true,
+  "village_name": "Agasanakoppa",
+  "taluk": "Bagalkot",
+  "bhoomi_code": "0204020036",
+  "census_code": "",
+  "lgd_code": "598647",
+  "hobli_id": 611,
+  "dataset_source": "bagalkot_villages",
+  "full_coverage": true,
+  "centroid": {
+    "lat": 16.056627,
+    "lon": 75.557689
+  },
+  "bbox": [
+    [
+      16.045796,
+      75.547976
+    ],
+    [
+      16.065538,
+      75.568409
+    ]
+  ],
+  "area": {
+    "sq_meters": 2914363.94,
+    "acres": 720.16,
+    "hectares": 291.44,
+    "sq_km": 2.91
+  },
+  "land_use_and_land_cover": {
+    "total_features": 118,
+    "functional_summary": {
+      "residential_acres": 17.34,
+      "commercial_acres": 0.0,
+      "industrial_acres": 0.0,
+      "agricultural_acres": 620.45,
+      "public_use_acres": 1.49,
+      "vacant_wasteland_acres": 67.64,
+      "waterbodies_acres": 4.29,
+      "transportation_acres": 8.24,
+      "forest_acres": 0.0,
+      "quarry_mining_acres": 0.0
+    },
+    "classes_breakdown": [
+      {
+        "class_name": "Crop land",
+        "parent_category": "Crop land",
+        "area_sq_meters": 2223642.57,
+        "area_acres": 549.47,
+        "area_hectares": 222.36,
+        "percentage": 76.3,
+        "polygon_count": 11
+      },
+      {
+        "class_name": "Fallow land",
+        "parent_category": "Fallow land",
+        "area_sq_meters": 287247.14,
+        "area_acres": 70.98,
+        "area_hectares": 28.72,
+        "percentage": 9.86,
+        "polygon_count": 10
+      },
+      {
+        "class_name": "Scrub land (Scrub land-Open)",
+        "parent_category": "Scrub land",
+        "area_sq_meters": 273722.41,
+        "area_acres": 67.64,
+        "area_hectares": 27.37,
+        "percentage": 9.39,
+        "polygon_count": 29
+      },
+      {
+        "class_name": "Built-up (Rural) (Village)",
+        "parent_category": "Built-up (Rural)",
+        "area_sq_meters": 70186.99,
+        "area_acres": 17.34,
+        "area_hectares": 7.02,
+        "percentage": 2.41,
+        "polygon_count": 19
+      },
+      {
+        "class_name": "Transportation (Road)",
+        "parent_category": "Transportation",
+        "area_sq_meters": 33359.43,
+        "area_acres": 8.24,
+        "area_hectares": 3.34,
+        "percentage": 1.14,
+        "polygon_count": 7
+      },
+      {
+        "class_name": "Pond",
+        "parent_category": "Pond",
+        "area_sq_meters": 17350.23,
+        "area_acres": 4.29,
+        "area_hectares": 1.74,
+        "percentage": 0.6,
+        "polygon_count": 40
+      },
+      {
+        "class_name": "Utilities",
+        "parent_category": "Utilities",
+        "area_sq_meters": 6011.11,
+        "area_acres": 1.49,
+        "area_hectares": 0.6,
+        "percentage": 0.21,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Open Well",
+        "parent_category": "Open Well",
+        "area_sq_meters": 282.91,
+        "area_acres": 0.07,
+        "area_hectares": 0.03,
+        "percentage": 0.01,
+        "polygon_count": 1
+      }
+    ]
+  },
+  "urban_development_zones": [
+    {
+      "zone_name": "Zone 1",
+      "description": "Central / High Valuation Zone",
+      "area_sq_meters": 401274.21,
+      "area_acres": 99.16,
+      "percentage": 13.77,
+      "bec_source_cost1": 4000000.0,
+      "bec_source_cost2": 3400000.0,
+      "bec_source_total_cost": 7400000.0
+    },
+    {
+      "zone_name": "Zone 2",
+      "description": "Moderate-High Valuation Zone",
+      "area_sq_meters": 130035.64,
+      "area_acres": 32.13,
+      "percentage": 4.46,
+      "bec_source_cost1": 3000000.0,
+      "bec_source_cost2": 4200000.0,
+      "bec_source_total_cost": 7200000.0
+    },
+    {
+      "zone_name": "Zone 3",
+      "description": "Favorable Affordability Corridor",
+      "area_sq_meters": 152284.31,
+      "area_acres": 37.63,
+      "percentage": 5.23,
+      "bec_source_cost1": 2500000.0,
+      "bec_source_cost2": 5500000.0,
+      "bec_source_total_cost": 8000000.0
+    },
+    {
+      "zone_name": "Zone 4",
+      "description": "Peripheral / Economic Extension Zone",
+      "area_sq_meters": 47888.95,
+      "area_acres": 11.83,
+      "percentage": 1.64,
+      "bec_source_cost1": 2200000.0,
+      "bec_source_cost2": 5400000.0,
+      "bec_source_total_cost": 7600000.0
+    },
+    {
+      "zone_name": "Unzoned Rural Area",
+      "description": "Outside delineated urban affordability study corridors",
+      "area_sq_meters": 2182880.84,
+      "area_acres": 539.4,
+      "percentage": 74.9,
+      "bec_source_cost1": null,
+      "bec_source_cost2": null,
+      "bec_source_total_cost": null
+    }
+  ],
+  "construction_suitability_zones": [
+    {
+      "suitability_class": "High Suitability (Rank 1 / Most Favourable)",
+      "ahp_weight": 4.0,
+      "area_sq_meters": 134318.39,
+      "area_acres": 33.19,
+      "percentage": 4.61,
+      "characteristics": "Pediplain, slope <3%, proximate to road corridors, outside flood & waterbody screening rings, non-prime agricultural or vacant scrub."
+    },
+    {
+      "suitability_class": "Moderate Suitability (Rank 2 / Favourable with Infrastructure)",
+      "ahp_weight": 3.0,
+      "area_sq_meters": 117056.15,
+      "area_acres": 28.93,
+      "percentage": 4.02,
+      "characteristics": "Slope 3-5%, acceptable soil texture, moderate road extension requirement, outside primary flood buffers."
+    },
+    {
+      "suitability_class": "Low / Marginal Suitability (Rank 3 / Constrained)",
+      "ahp_weight": 2.2,
+      "area_sq_meters": 44487.91,
+      "area_acres": 10.99,
+      "percentage": 1.53,
+      "characteristics": "Steeper slope (5-10%), higher utility extension distance, or proximity to drainage buffer rings."
+    },
+    {
+      "suitability_class": "Unsuitable / Strict Exclusion (Rank 0 / Prohibited)",
+      "ahp_weight": 0.0,
+      "area_sq_meters": 435619.88,
+      "area_acres": 107.64,
+      "percentage": 14.95,
+      "characteristics": "Water bodies, drainage channels, primary 1km flood risk buffer, active quarries/mines, protected forest, and slopes >15%."
+    }
+  ],
+  "road_accessibility": {
+    "total_corridor_area_sqm": 10918.54,
+    "total_corridor_acres": 2.7,
+    "coverage_percentage": 0.37,
+    "accessibility_level": "Moderate (Within 500m Corridor)",
+    "corridor_breakdown": [
+      {
+        "road_class": "State Highway",
+        "area_acres": 0.19
+      },
+      {
+        "road_class": "National Highway",
+        "area_acres": 2.5
+      }
+    ]
+  },
+  "water_bodies_and_drainage": {
+    "water_body_area_acres": 4.29,
+    "buffer_corridors": [
+      {
+        "buffer": "0.5 km Buffer",
+        "area_acres": 720.16
+      }
+    ]
+  },
+  "flood_prone_screening": {
+    "concentric_drainage_rings": [
+      {
+        "ring": "2.0 km Drainage Ring",
+        "area_acres": 230.47
+      },
+      {
+        "ring": "3.0 km Drainage Ring",
+        "area_acres": 426.52
+      },
+      {
+        "ring": "4.0 km Drainage Ring",
+        "area_acres": 63.17
+      }
+    ],
+    "warning": "DRAINAGE BUFFER PROXY ONLY (1km - 5km). 2D hydrodynamic flood depth model not present in dataset."
+  },
+  "slope_and_elevation": {
+    "slope_classes": [
+      {
+        "slope_class": "Classified Slope",
+        "area_acres": 720.15,
+        "pct": 100.0
+      }
+    ],
+    "elevation_contours": {
+      "min_elevation_m": 580.0,
+      "max_elevation_m": 580.0,
+      "contours_sampled": 1
+    }
+  },
+  "soil_and_geomorphology": {
+    "soil_series": [
+      "SIRUR",
+      "LOKAPUR",
+      "BASARIKATTI",
+      "BHAIRAPUR",
+      "BINJALAWADAGI",
+      "RAICHUR",
+      "HABITATION MASK",
+      "GUNDWAD"
+    ],
+    "landforms": [
+      "PD",
+      "PPE",
+      "PPS",
+      "V",
+      "PPM"
+    ],
+    "geotechnical_note": "Pedological soil classification only; geotechnical safe bearing capacity (SBC) requires site borehole investigation."
+  },
+  "environmental_constraints": {
+    "total_constrained_acres": 111.93,
+    "percentage_constrained": 15.5,
+    "constraints_list": [
+      "Water body protection buffer corridors: 4.29 acres",
+      "Quarry / brick kiln excavation hazards: 0.0 acres",
+      "Forest conservation zones: 0.0 acres"
+    ]
+  },
+  "land_availability": {
+    "status_breakdown": [
+      {
+        "category": "Vacant / Wasteland (Scrub/Stony)",
+        "acres": 67.64,
+        "status": "Potentially Available for Development Screening (Subject to Title/Environmental Clearance)"
+      },
+      {
+        "category": "Agricultural Land (Crop/Plantation/Fallow)",
+        "acres": 620.45,
+        "status": "Protected Agricultural Land (Section 95 DC Conversion Mandatory under KLR Act)"
+      },
+      {
+        "category": "Built-up Settlements",
+        "acres": 17.34,
+        "status": "Existing Settlement / Infill Only"
+      },
+      {
+        "category": "Water Bodies & Riparian Buffers",
+        "acres": 4.29,
+        "status": "Strict Environmental Exclusion Zone (Non-buildable)"
+      }
+    ],
+    "legal_disclaimer": "No land is classified as legally available for sale or open construction without verified title ownership, Encumbrance Certificate (EC), and statutory revenue approvals."
+  },
+  "suitability_assessment": {
+    "residential_suitability": {
+      "estimated_suitable_acres": 31.48,
+      "percentage_of_village": 4.4,
+      "recommended_zones": "High & Moderate AHP Suitability zones on gentle slope (<3%), adjacent to existing rural settlements and road network.",
+      "key_criteria": "Gentle topography, road accessibility, outside 1km drainage risk ring, non-prime agricultural or vacant scrub parcels."
+    },
+    "commercial_suitability": {
+      "estimated_suitable_acres": 0.94,
+      "percentage_of_village": 0.1,
+      "recommended_zones": "Corridor frontages along State Highways and Major District Roads (MDRs) and rural settlement junctions.",
+      "key_criteria": "Direct transport accessibility, public road frontage, commercial node proximity."
+    },
+    "industrial_suitability": {
+      "estimated_suitable_acres": 34.29,
+      "percentage_of_village": 4.8,
+      "recommended_zones": "Peripheral wasteland/scrub parcels with road access, segregated from dense residential settlements and water bodies.",
+      "key_criteria": "Flat terrain, heavy transport connectivity, minimum 500m separation from residential zones, zero waterbody overlap."
+    },
+    "construction_restrictions": {
+      "restricted_acres": 111.93,
+      "percentage_of_village": 15.5,
+      "restricted_features": [
+        "Perennial and seasonal water bodies, streams, canals, and tanks (Strict NGT / High Court Buffer Zone)",
+        "Drainage proximity buffer rings (1km high-risk screening corridor)",
+        "Active quarrying, stone crushing, and brick kiln excavation hazard areas",
+        "Slopes exceeding 10% susceptible to soil erosion and civil foundation instability",
+        "Protected forest plantation boundaries (Forest Conservation Act 1980)"
+      ]
+    },
+    "areas_requiring_investigation": {
+      "investigation_acres": 620.45,
+      "reasons": [
+        "Active agricultural land requiring statutory Section 95 DC Conversion under Karnataka Land Revenue Act 1964.",
+        "Expansive clay (Black Cotton Soil) series requiring Standard Penetration Tests (SPT) and engineered pile/raft foundations.",
+        "Drainage screening proximity requiring localized stormwater flood level verification (HFL gauge records)."
+      ]
+    },
+    "suitability_reasons_summary": "Village 'Agasanakoppa' demonstrates 8.6% favourable terrain (AHP High + Moderate) characterized by PD, PPE, PPS, V, PPM landforms and nearly level slopes. Restricted areas comprise 111.93 acres primarily around drainage buffers and active quarries."
+  },
+  "cost_analysis": {
+    "village_land_area": {
+      "sq_meters": 2914363.94,
+      "acres": 720.16,
+      "hectares": 291.44,
+      "sq_km": 2.91
+    },
+    "zone_breakdown": [
+      {
+        "zone_name": "Zone 1",
+        "description": "Central / High Valuation Zone",
+        "area_sq_meters": 401274.21,
+        "area_acres": 99.16,
+        "percentage": 13.77,
+        "bec_source_cost1": 4000000.0,
+        "bec_source_cost2": 3400000.0,
+        "bec_source_total_cost": 7400000.0
+      },
+      {
+        "zone_name": "Zone 2",
+        "description": "Moderate-High Valuation Zone",
+        "area_sq_meters": 130035.64,
+        "area_acres": 32.13,
+        "percentage": 4.46,
+        "bec_source_cost1": 3000000.0,
+        "bec_source_cost2": 4200000.0,
+        "bec_source_total_cost": 7200000.0
+      },
+      {
+        "zone_name": "Zone 3",
+        "description": "Favorable Affordability Corridor",
+        "area_sq_meters": 152284.31,
+        "area_acres": 37.63,
+        "percentage": 5.23,
+        "bec_source_cost1": 2500000.0,
+        "bec_source_cost2": 5500000.0,
+        "bec_source_total_cost": 8000000.0
+      },
+      {
+        "zone_name": "Zone 4",
+        "description": "Peripheral / Economic Extension Zone",
+        "area_sq_meters": 47888.95,
+        "area_acres": 11.83,
+        "percentage": 1.64,
+        "bec_source_cost1": 2200000.0,
+        "bec_source_cost2": 5400000.0,
+        "bec_source_total_cost": 7600000.0
+      },
+      {
+        "zone_name": "Unzoned Rural Area",
+        "description": "Outside delineated urban affordability study corridors",
+        "area_sq_meters": 2182880.84,
+        "area_acres": 539.4,
+        "percentage": 74.9,
+        "bec_source_cost1": null,
+        "bec_source_cost2": null,
+        "bec_source_total_cost": null
+      }
+    ],
+    "cost_calculation_model": {
+      "formula": "Total Estimated Cost = (Land Area in Acres \u00d7 User Land Price per Acre) + (Land Area in Acres \u00d7 User Development Cost per Acre) + (Land Area in Acres \u00d7 User Infrastructure Cost per Acre)",
+      "formula_sqm": "Total Estimated Cost = (Land Area in m\u00b2 \u00d7 User Land Price per m\u00b2) + (Land Area in m\u00b2 \u00d7 User Development Cost per m\u00b2) + (Land Area in m\u00b2 \u00d7 User Infrastructure Cost per m\u00b2)",
+      "user_customizable_fields": [
+        "land_price_rate",
+        "dev_cost_rate",
+        "infra_cost_rate",
+        "unit_selection (acre vs sqm)"
+      ],
+      "default_assumptions": {
+        "unit": "per_acre",
+        "land_price_rate": 1500000.0,
+        "dev_cost_rate": 800000.0,
+        "infra_cost_rate": 500000.0,
+        "suitability_surcharge_percent": 5.0
+      },
+      "calculated_baseline_estimates": {
+        "estimated_land_acquisition_cost": 1080232518.88,
+        "estimated_development_cost": 576124010.07,
+        "estimated_infrastructure_cost": 360077506.29,
+        "estimated_total_cost": 2016434035.25,
+        "currency": "INR (Indian Rupees)"
+      },
+      "data_provenance_and_rules": {
+        "source_verification": "Calculated dynamically using exact GIS polygon area from KGIS cadastral boundary.",
+        "missing_data_notice": "Sub-Registrar Guidance Values (Govt stamps & registration rates) are not included in the GIS shapefiles. All unit rates are user-entered assumptions.",
+        "legal_warning": "Under no circumstances does this calculation imply land is legally for sale or that guidance values are officially verified."
+      }
+    }
+  },
+  "available_village_layers": [
+    {
+      "id": "boundary",
+      "name": "Village Boundary",
+      "enabled": true
+    },
+    {
+      "id": "lulc",
+      "name": "Land Use / Land Cover (LULC)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zones",
+      "name": "Urban Development Zones",
+      "enabled": true
+    },
+    {
+      "id": "suitability",
+      "name": "Construction Suitability (AHP)",
+      "enabled": true
+    },
+    {
+      "id": "roads",
+      "name": "Road Proximity & Corridors",
+      "enabled": true
+    },
+    {
+      "id": "waterbodies",
+      "name": "Water Bodies & Buffers",
+      "enabled": true
+    },
+    {
+      "id": "flood_risk",
+      "name": "Drainage / Flood Risk Rings",
+      "enabled": false
+    },
+    {
+      "id": "slope",
+      "name": "Slope Classification",
+      "enabled": false
+    },
+    {
+      "id": "soil",
+      "name": "Soil Series",
+      "enabled": false
+    },
+    {
+      "id": "geomorphology",
+      "name": "Geomorphology & Landforms",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,3017 @@
+[
+  {
+    "vlgcode": "26,1,1,2,598424",
+    "vlgname": "kalahalli,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,1,1,2,598409",
+    "vlgname": "hipparagi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,1,2,598436",
+    "vlgname": "jamakhandi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,1,2,598435",
+    "vlgname": "kumbarahalla,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,1,2,598433",
+    "vlgname": "alagura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,1,2,598438",
+    "vlgname": "hunnura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,1,2,598437",
+    "vlgname": "kadapatti,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,1,2,598430",
+    "vlgname": "hanchinala,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,1,2,598439",
+    "vlgname": "ramateertha,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,1,2,598425",
+    "vlgname": "shiraguppi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,1,2,598426",
+    "vlgname": "maigura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,1,2,598429",
+    "vlgname": "alabala,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,1,2,598427",
+    "vlgname": "muttura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,1,2,598428",
+    "vlgname": "kankanavadi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,1,2,598431",
+    "vlgname": "kadakola,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,1,2,598432",
+    "vlgname": "sanala,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,1,2,598434",
+    "vlgname": "kunchanura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,1,2,598440",
+    "vlgname": "jakanura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,1,2,598442",
+    "vlgname": "linganura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,1,2,598441",
+    "vlgname": "chinagundi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,1,2,598448",
+    "vlgname": "gani,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,1,1,2,598449",
+    "vlgname": "budni,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,1,1,2,598447",
+    "vlgname": "konnura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,1,1,2,598446",
+    "vlgname": "mareguddi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,1,1,2,598444",
+    "vlgname": "hulyala,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,1,1,2,598443",
+    "vlgname": "hunasheekatti,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,1,1,2,598445",
+    "vlgname": "siddapura,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,2,1,2,598457",
+    "vlgname": "savalagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,2,1,2,598463",
+    "vlgname": "takkalaki,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,2,1,2,598453",
+    "vlgname": "gote,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,2,1,2,598452",
+    "vlgname": "kajibeelagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,2,1,2,598454",
+    "vlgname": "kalabeelagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,2,1,2,598455",
+    "vlgname": "gadyala,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,2,1,2,598466",
+    "vlgname": "hirepadasalagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,2,1,2,598467",
+    "vlgname": "naganura,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,2,1,2,598472",
+    "vlgname": "bidari,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,2,1,2,598471",
+    "vlgname": "janavada,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,2,1,2,598456",
+    "vlgname": "kannolli,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,2,1,2,598451",
+    "vlgname": "kuragoda,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,2,1,2,598459",
+    "vlgname": "shurapali,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,2,1,2,598458",
+    "vlgname": "tubachi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,2,1,2,598468",
+    "vlgname": "chikkalaki,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,2,1,2,598465",
+    "vlgname": "todalabagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,2,1,2,598464",
+    "vlgname": "adihudi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,2,1,2,598469",
+    "vlgname": "chikkapadasalagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,2,1,2,598462",
+    "vlgname": "takkoda,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,1,2,598461",
+    "vlgname": "jambagi b k,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,1,2,598460",
+    "vlgname": "jambagi k d,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,1,2,598450",
+    "vlgname": "tungala,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,1,2,598470",
+    "vlgname": "kavatagi,savalagi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,2,2,598499",
+    "vlgname": "beelagi,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,2,2,598487",
+    "vlgname": "nagarala,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,2,2,598495",
+    "vlgname": "kontikalla,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,2,2,598488",
+    "vlgname": "siddapura,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,2,2,598489",
+    "vlgname": "teggi,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,2,2,598493",
+    "vlgname": "inam hanchinala,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,2,2,598494",
+    "vlgname": "ballura,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,2,2,598491",
+    "vlgname": "giriganva,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,2,2,598492",
+    "vlgname": "gudadinna,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,2,2,598490",
+    "vlgname": "badagi,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,2,2,598482",
+    "vlgname": "budihala s g,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,2,2,598481",
+    "vlgname": "gulabala,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,2,2,598480",
+    "vlgname": "yadahalli,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,2,2,598483",
+    "vlgname": "bisanala,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,2,2,598474",
+    "vlgname": "galagali,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,2,2,598475",
+    "vlgname": "rabakavi,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,2,2,598476",
+    "vlgname": "chavadapura,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,2,2,598479",
+    "vlgname": "mundaganure,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,2,2,598478",
+    "vlgname": "kolura,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,1,2,2,598477",
+    "vlgname": "chikkahanchinala,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,1,2,2,598473",
+    "vlgname": "amalajhari,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,1,2,2,598496",
+    "vlgname": "sonna,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,1,2,2,598497",
+    "vlgname": "davaleshvara,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,1,2,2,598498",
+    "vlgname": "garadadinni,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,1,2,2,598500",
+    "vlgname": "korti,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,1,2,2,598502",
+    "vlgname": "badagandi,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,1,2,2,598504",
+    "vlgname": "rolli,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,1,2,2,598501",
+    "vlgname": "govinadinni,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,1,2,2,598503",
+    "vlgname": "takkalaki,beelagi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,2,2,2,598534",
+    "vlgname": "tummaramatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,2,2,2,598542",
+    "vlgname": "kadapatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,2,2,2,598533",
+    "vlgname": "tolamatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,2,2,2,598519",
+    "vlgname": "mannikeri,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,2,2,2,598532",
+    "vlgname": "herakal,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,2,2,2,598543",
+    "vlgname": "yalligutti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,2,2,2,598529",
+    "vlgname": "honnihala,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,2,2,2,598531",
+    "vlgname": "yatnatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,2,2,2,598530",
+    "vlgname": "badaradinni,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,2,2,2,598528",
+    "vlgname": "kandagal,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,2,2,2,598524",
+    "vlgname": "beerakabbi,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,2,2,2,598523",
+    "vlgname": "hadarihala,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,2,2,2,598520",
+    "vlgname": "girisagara,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,2,2,2,598521",
+    "vlgname": "muttaladinni,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,2,2,2,598522",
+    "vlgname": "koppa s r,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,2,2,2,598518",
+    "vlgname": "sunaga,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,2,2,2,598541",
+    "vlgname": "anagavadi,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,2,2,2,598537",
+    "vlgname": "kundaragi,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,2,2,2,598517",
+    "vlgname": "janamatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,2,2,598515",
+    "vlgname": "arakeri,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,2,2,598538",
+    "vlgname": "bavalatti,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,2,2,598539",
+    "vlgname": "kovalli,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,2,2,598540",
+    "vlgname": "budihala s ech,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,2,2,2,598510",
+    "vlgname": "chikkalagundi,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,2,2,2,598511",
+    "vlgname": "koppa s k,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,2,2,2,598512",
+    "vlgname": "kataraki,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,2,2,2,598514",
+    "vlgname": "shiraguppi,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,2,2,2,598513",
+    "vlgname": "lingapura s k,anagavadi,bilagi,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,3,2,598572",
+    "vlgname": "mudhola,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,3,2,598571",
+    "vlgname": "jhanjarakoppa,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,3,2,598564",
+    "vlgname": "mirji,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,3,2,598563",
+    "vlgname": "mallapura p j,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,3,2,598565",
+    "vlgname": "ontagodi,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,3,2,598566",
+    "vlgname": "channala,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,3,2,598568",
+    "vlgname": "uttura,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,3,2,598567",
+    "vlgname": "ranjanagi,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,3,2,598570",
+    "vlgname": "rugi,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,3,2,598569",
+    "vlgname": "jalibera,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,3,2,598574",
+    "vlgname": "mantura,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,3,2,598573",
+    "vlgname": "budni p  em,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,3,2,598576",
+    "vlgname": "melligeri,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,3,2,598575",
+    "vlgname": "kishori,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,3,2,598577",
+    "vlgname": "halagali,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,3,2,598555",
+    "vlgname": "soraganva,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,3,2,598554",
+    "vlgname": "malapura,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,3,2,598552",
+    "vlgname": "kulali,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,3,2,598551",
+    "vlgname": "mugalakhoda,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,1,3,2,598550",
+    "vlgname": "belagali,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,1,3,2,598557",
+    "vlgname": "nagarala,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,1,3,2,598558",
+    "vlgname": "akkimaradi,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,1,3,2,598553",
+    "vlgname": "shirola,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,1,3,2,598556",
+    "vlgname": "malali,mudhola,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,2,3,2,598602",
+    "vlgname": "hebbala,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,2,3,2,598596",
+    "vlgname": "muddapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,2,3,2,598601",
+    "vlgname": "timmapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,2,3,2,598615",
+    "vlgname": "lokapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,2,3,2,598609",
+    "vlgname": "naganapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,2,3,2,598614",
+    "vlgname": "lakshanatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,2,3,2,598618",
+    "vlgname": "varchagal,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,2,3,2,598619",
+    "vlgname": "palkimanya,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,2,3,2,598617",
+    "vlgname": "jadara aralikatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,2,3,2,598620",
+    "vlgname": "byadara aralikatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,2,3,2,598616",
+    "vlgname": "jyalikatti b k,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,2,3,2,598621",
+    "vlgname": "jyalikatti k d,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,2,3,2,598608",
+    "vlgname": "chowdapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,2,3,2,598612",
+    "vlgname": "hosakote,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,2,3,2,598613",
+    "vlgname": "mallapura p l,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,2,3,2,598611",
+    "vlgname": "dadanatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,2,3,2,598610",
+    "vlgname": "kanasageri,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,2,3,2,598598",
+    "vlgname": "ningapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,2,3,2,598599",
+    "vlgname": "halaki,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,3,2,598600",
+    "vlgname": "bommanabudni,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,3,2,598588",
+    "vlgname": "alagundi b k,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,3,2,598589",
+    "vlgname": "budni b k,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,3,2,598584",
+    "vlgname": "yadahalli,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,2,3,2,598587",
+    "vlgname": "vajjaramatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,2,3,2,598586",
+    "vlgname": "marikatti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,2,3,2,598580",
+    "vlgname": "chichakhandi b k,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,2,3,2,598579",
+    "vlgname": "gulagala jambagi,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,2,3,2,598604",
+    "vlgname": "chikkura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,2,3,2,598603",
+    "vlgname": "chitrabhanukoti,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,2,3,2,598605",
+    "vlgname": "bhantanura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,2,3,2,598607",
+    "vlgname": "badnura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,2,3,2,598606",
+    "vlgname": "junnura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,2,3,2,598582",
+    "vlgname": "jeeragala,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,2,3,2,598581",
+    "vlgname": "chichakhandi k d,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,2,3,2,598597",
+    "vlgname": "petlura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,2,3,2,598595",
+    "vlgname": "kasaba jambagi,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,2,3,2,598578",
+    "vlgname": "metagud,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,2,3,2,598594",
+    "vlgname": "jambagi k d,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,2,3,2,598592",
+    "vlgname": "bidari,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "40,2,3,2,598591",
+    "vlgname": "budni k d,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "41,2,3,2,598590",
+    "vlgname": "machakanura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "42,2,3,2,598585",
+    "vlgname": "baragi,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "43,2,3,2,598583",
+    "vlgname": "ingalagi,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "44,2,3,2,598593",
+    "vlgname": "antapura,lokapura,mudhol,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,4,2,598750",
+    "vlgname": "badami,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,4,2,598760",
+    "vlgname": "neeralagi,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,4,2,598759",
+    "vlgname": "jakanura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,4,2,598763",
+    "vlgname": "khyada,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,4,2,598762",
+    "vlgname": "kataraki,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,4,2,598761",
+    "vlgname": "taminala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,4,2,598756",
+    "vlgname": "chulachagudda,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,4,2,598751",
+    "vlgname": "nagarala s b,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,4,2,598755",
+    "vlgname": "chikkanasabi,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,4,2,598754",
+    "vlgname": "hirenasabi,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,4,2,598766",
+    "vlgname": "belura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,4,2,598767",
+    "vlgname": "jalihala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,4,2,598765",
+    "vlgname": "danakashirura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,4,2,598764",
+    "vlgname": "manneeri,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,4,2,598753",
+    "vlgname": "hosura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,4,2,598768",
+    "vlgname": "guddadamallapura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,4,2,598770",
+    "vlgname": "nasagunni,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,4,2,598769",
+    "vlgname": "anantagiri,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,4,2,598739",
+    "vlgname": "nandikeshvara,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,1,4,2,598747",
+    "vlgname": "nelavagi,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,1,4,2,598740",
+    "vlgname": "b n jalihala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,1,4,2,598742",
+    "vlgname": "pattadakalla,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,1,4,2,598741",
+    "vlgname": "bachinagudda,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,1,4,2,598737",
+    "vlgname": "kutakanakeri,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,1,4,2,598738",
+    "vlgname": "kendura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,1,4,2,598748",
+    "vlgname": "adagalla,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,1,4,2,598734",
+    "vlgname": "hiremuchchalagudda,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,1,4,2,598735",
+    "vlgname": "chikkamuchchalagudda,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,1,4,2,598745",
+    "vlgname": "mangalura,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,1,4,2,598744",
+    "vlgname": "shirabadagi,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,1,4,2,598743",
+    "vlgname": "gonala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,1,4,2,598746",
+    "vlgname": "govanaki,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,1,4,2,598752",
+    "vlgname": "navilahole,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,1,4,2,598757",
+    "vlgname": "yaragoppa s b,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,1,4,2,598749",
+    "vlgname": "kabbalageri,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,1,4,2,598758",
+    "vlgname": "budihala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,1,4,2,598736",
+    "vlgname": "bedarabudihala,badami,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,2,4,2,598652",
+    "vlgname": "kerura,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,2,4,2,598638",
+    "vlgname": "kainakatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,2,4,2,598639",
+    "vlgname": "sheeparamatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,2,4,2,598640",
+    "vlgname": "jangavada,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,2,4,2,598637",
+    "vlgname": "hosakoti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,2,4,2,598642",
+    "vlgname": "havalakoda,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,2,4,2,598641",
+    "vlgname": "bellikhindi,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,2,4,2,598624",
+    "vlgname": "yandigeri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,2,4,2,598655",
+    "vlgname": "hanamaneri e,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,2,4,2,598622",
+    "vlgname": "kadarakoppa,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,2,4,2,598653",
+    "vlgname": "saganura,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,2,4,2,598643",
+    "vlgname": "fakeerabudihala,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,2,4,2,598623",
+    "vlgname": "hanamaneri sa,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,2,4,2,598648",
+    "vlgname": "yankanchi,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,2,4,2,598650",
+    "vlgname": "manenagara,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,2,4,2,598649",
+    "vlgname": "gubberakoppa,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,2,4,2,598657",
+    "vlgname": "hullikeri e,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,2,4,2,598658",
+    "vlgname": "halakurki,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,2,4,2,598630",
+    "vlgname": "suleekeri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,4,2,598644",
+    "vlgname": "narenura,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,4,2,598645",
+    "vlgname": "malagi,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,4,2,598646",
+    "vlgname": "yaragoppi,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,4,2,598636",
+    "vlgname": "anavala,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,2,4,2,598635",
+    "vlgname": "kalabandakeri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,2,4,2,598654",
+    "vlgname": "chinchalakatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,2,4,2,598629",
+    "vlgname": "kagalagomba,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,2,4,2,598628",
+    "vlgname": "kerakalamatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,2,4,2,598631",
+    "vlgname": "hulageri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,2,4,2,598634",
+    "vlgname": "jalageri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,2,4,2,598632",
+    "vlgname": "bandageri,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,2,4,2,598626",
+    "vlgname": "neerabudihala,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,2,4,2,598627",
+    "vlgname": "ganganabudihala,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,2,4,2,598625",
+    "vlgname": "karadigudda s a,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,2,4,2,598651",
+    "vlgname": "mattikatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,2,4,2,598656",
+    "vlgname": "kadapatti,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,2,4,2,598647",
+    "vlgname": "agasanakoppa,kerura,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,4,4,2,598721",
+    "vlgname": "kulageri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,4,4,2,598716",
+    "vlgname": "lakhamapura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,4,4,2,598717",
+    "vlgname": "belavalakoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,4,4,2,598730",
+    "vlgname": "kittali,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,4,4,2,598729",
+    "vlgname": "kalasa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,4,4,2,598727",
+    "vlgname": "govanakoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,4,4,2,598700",
+    "vlgname": "ugalavata,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,4,4,2,598699",
+    "vlgname": "halageri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,4,4,2,598701",
+    "vlgname": "mushtigeri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,4,4,2,598702",
+    "vlgname": "karadigudda s n,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,4,4,2,598703",
+    "vlgname": "neelagunda,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,4,4,2,598732",
+    "vlgname": "hebballi,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,4,4,2,598731",
+    "vlgname": "sulla,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,4,4,2,598698",
+    "vlgname": "haligeri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,4,4,2,598697",
+    "vlgname": "ra timmapura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,4,4,2,598696",
+    "vlgname": "neeralakeri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,4,4,2,598715",
+    "vlgname": "mallapura s l,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,4,4,2,598704",
+    "vlgname": "mamatageri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,4,4,2,598707",
+    "vlgname": "tappasakatti,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,4,4,2,598706",
+    "vlgname": "kallapura s k,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,4,4,2,598705",
+    "vlgname": "hanamasagara,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,4,4,2,598712",
+    "vlgname": "somanakoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,4,4,2,598710",
+    "vlgname": "chirlakoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,4,4,2,598724",
+    "vlgname": "alura s k,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,4,4,2,598726",
+    "vlgname": "beeranura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,4,4,2,598711",
+    "vlgname": "khanapura s k,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,4,4,2,598719",
+    "vlgname": "timmapura s n,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,4,4,2,598725",
+    "vlgname": "talakavada,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,4,4,2,598723",
+    "vlgname": "haganura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,4,4,2,598722",
+    "vlgname": "karlakoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,4,4,2,598720",
+    "vlgname": "narasapura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,4,4,2,598718",
+    "vlgname": "bankaneri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,4,4,2,598728",
+    "vlgname": "vadavatti,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,4,4,2,598708",
+    "vlgname": "kakanura,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,4,4,2,598709",
+    "vlgname": "chimmanakatti,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,4,4,2,598733",
+    "vlgname": "mumaraddikoppa,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,4,4,2,598714",
+    "vlgname": "muttalageri,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,4,4,2,598713",
+    "vlgname": "aladakatti,kulageri,badami,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,5,2,598844",
+    "vlgname": "bagalakota,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,5,2,598845",
+    "vlgname": "mallapura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,5,2,598852",
+    "vlgname": "bodanayaka,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,5,2,598851",
+    "vlgname": "sangapura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,5,2,598846",
+    "vlgname": "kirasura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,5,2,598847",
+    "vlgname": "bhagavati,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,5,2,598850",
+    "vlgname": "hallura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,5,2,598853",
+    "vlgname": "bevura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,5,2,598856",
+    "vlgname": "bhairamatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,5,2,598854",
+    "vlgname": "chavadapura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,5,2,598855",
+    "vlgname": "ingalagi,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,5,2,598857",
+    "vlgname": "benakatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,5,2,598865",
+    "vlgname": "shirura,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,5,2,598864",
+    "vlgname": "neeralakeri,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,5,2,598862",
+    "vlgname": "muchakhandi,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,5,2,598860",
+    "vlgname": "bevinamatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,5,2,598859",
+    "vlgname": "honnakatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,5,2,598858",
+    "vlgname": "mannikatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,5,2,598861",
+    "vlgname": "sheegikeri,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "69,1,5,2,598849",
+    "vlgname": "madapalajeevi,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "70,1,5,2,598848",
+    "vlgname": "kadlimatti,bagalakota,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,5,2,598774",
+    "vlgname": "kaladagi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,5,2,598773",
+    "vlgname": "ankalagi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,5,2,598771",
+    "vlgname": "udagatti,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,5,2,598772",
+    "vlgname": "sharadala,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,2,5,2,598776",
+    "vlgname": "hiresanshi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,2,5,2,598777",
+    "vlgname": "chikkasanshi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,2,5,2,598778",
+    "vlgname": "devanala,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,2,5,2,598779",
+    "vlgname": "sokanadagi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,2,5,2,598780",
+    "vlgname": "chabbi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,2,5,2,598781",
+    "vlgname": "yadahalli,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,2,5,2,598782",
+    "vlgname": "anadinni,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,2,5,2,598783",
+    "vlgname": "bannidinni,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,2,5,2,598786",
+    "vlgname": "kesanura,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,2,5,2,598784",
+    "vlgname": "honaralli,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,2,5,2,598785",
+    "vlgname": "sorakoppa,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,2,5,2,598787",
+    "vlgname": "nakkaragundi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,2,5,2,598788",
+    "vlgname": "sindagi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,2,5,2,598789",
+    "vlgname": "kadampura,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,2,5,2,598793",
+    "vlgname": "salagundi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,2,5,2,598795",
+    "vlgname": "muranala,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "40,2,5,2,598794",
+    "vlgname": "veerapura,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "41,2,5,2,598796",
+    "vlgname": "gaddanakeri,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "42,2,5,2,598797",
+    "vlgname": "seemikeri,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "43,2,5,2,598798",
+    "vlgname": "tulasigeri,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "44,2,5,2,598801",
+    "vlgname": "chikkashillikeri,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "45,2,5,2,598802",
+    "vlgname": "hireshillikeri,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "46,2,5,2,598800",
+    "vlgname": "kalasakoppa,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "47,2,5,2,598775",
+    "vlgname": "govindakopa,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "48,2,5,2,598799",
+    "vlgname": "khajjidone,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "72,2,5,2,598792",
+    "vlgname": "andamuranala,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "74,2,5,2,598791",
+    "vlgname": "sidnala,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "75,2,5,2,598790",
+    "vlgname": "yankanchi,kaladagi,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "49,3,5,2,598818",
+    "vlgname": "seetimani,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "50,3,5,2,598829",
+    "vlgname": "manahalli,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "51,3,5,2,598830",
+    "vlgname": "hosura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "52,3,5,2,598831",
+    "vlgname": "nagasampagi,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "53,3,5,2,598837",
+    "vlgname": "bommanagi,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "54,3,5,2,598832",
+    "vlgname": "nagarala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "55,3,5,2,598836",
+    "vlgname": "domanala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "56,3,5,2,598838",
+    "vlgname": "chikkamyageri,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "57,3,5,2,598834",
+    "vlgname": "mankane,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "58,3,5,2,598840",
+    "vlgname": "hiremyagera,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "59,3,5,2,598839",
+    "vlgname": "handaragalla,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "60,3,5,2,598833",
+    "vlgname": "nayanegali,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "61,3,5,2,598835",
+    "vlgname": "sutagundara,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "62,3,5,2,598841",
+    "vlgname": "mudavinakopa,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "63,3,5,2,598842",
+    "vlgname": "chitaginakoppa,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "64,3,5,2,598843",
+    "vlgname": "devalapura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "65,3,5,2,598819",
+    "vlgname": "rampura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "66,3,5,2,598820",
+    "vlgname": "timmapura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "67,3,5,2,598828",
+    "vlgname": "bil kerura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "68,3,5,2,598827",
+    "vlgname": "achanura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "71,3,5,2,598826",
+    "vlgname": "lavaleshvara,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "73,3,5,2,598825",
+    "vlgname": "mugalolli,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "76,3,5,2,598824",
+    "vlgname": "sangondi,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "77,3,5,2,598821",
+    "vlgname": "jadramakunti,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "78,3,5,2,598823",
+    "vlgname": "bennura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "79,3,5,2,598822",
+    "vlgname": "shiraguppi,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "80,3,5,2,598804",
+    "vlgname": "talagihala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "81,3,5,2,598805",
+    "vlgname": "ilala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "82,3,5,2,598807",
+    "vlgname": "chikkahodlura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "83,3,5,2,598806",
+    "vlgname": "hirehodlura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "84,3,5,2,598808",
+    "vlgname": "chikkamuramati,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "85,3,5,2,598809",
+    "vlgname": "hiremurama,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "86,3,5,2,598810",
+    "vlgname": "muttatti,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "87,3,5,2,598813",
+    "vlgname": "chikkagulabala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "88,3,5,2,598811",
+    "vlgname": "hiregulabala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "89,3,5,2,598814",
+    "vlgname": "mastihala,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "90,3,5,2,598815",
+    "vlgname": "alura,seetimani,bagalkote,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,1,6,2,598882",
+    "vlgname": "kalligudda,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,1,6,2,599027",
+    "vlgname": "ameenagada,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,1,6,2,598884",
+    "vlgname": "aihole,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,1,6,2,598883",
+    "vlgname": "nimbalagundi,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,1,6,2,599026",
+    "vlgname": "kamatagi,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,1,6,2,598868",
+    "vlgname": "kadivalakallapura,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,1,6,2,598869",
+    "vlgname": "yaranaykanala,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,1,6,2,598870",
+    "vlgname": "surulikalla,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,1,6,2,598867",
+    "vlgname": "basarikatti,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,1,6,2,598877",
+    "vlgname": "heeremagi,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,1,6,2,598878",
+    "vlgname": "madapura,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,1,6,2,598875",
+    "vlgname": "budihala inam,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,1,6,2,598888",
+    "vlgname": "sulebhavi,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,1,6,2,598887",
+    "vlgname": "rakkasagi,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,1,6,2,598873",
+    "vlgname": "muganura,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,1,6,2,598871",
+    "vlgname": "basavanala,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,1,6,2,598874",
+    "vlgname": "budihala s kh,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,1,6,2,598872",
+    "vlgname": "amblikoppa,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,1,6,2,598879",
+    "vlgname": "ramathala,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,1,6,2,598880",
+    "vlgname": "huvinahalli,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,1,6,2,598881",
+    "vlgname": "mullura,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,1,6,2,598876",
+    "vlgname": "bevinala,ameenagada,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,2,6,2,598908",
+    "vlgname": "ganjeehala,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,2,6,2,598906",
+    "vlgname": "hiremalaganvi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,2,6,2,598907",
+    "vlgname": "chikkamalaganvi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,2,6,2,598939",
+    "vlgname": "veerapura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,2,6,2,598938",
+    "vlgname": "chikkabadavadagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,2,6,2,598941",
+    "vlgname": "hirebadavadagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,2,6,2,598923",
+    "vlgname": "medinapura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,2,6,2,598931",
+    "vlgname": "bevinamatti,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,2,6,2,598932",
+    "vlgname": "hireyaranakeri,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,2,6,2,598903",
+    "vlgname": "chikkamagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,2,6,2,598904",
+    "vlgname": "khairavadagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,2,6,2,598905",
+    "vlgname": "papathanala,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,2,6,2,598940",
+    "vlgname": "bannihatti,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,2,6,2,598933",
+    "vlgname": "chikkayaranakeri,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,2,6,2,598934",
+    "vlgname": "honnarahalli,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,2,6,2,598924",
+    "vlgname": "hadagali,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,2,6,2,598922",
+    "vlgname": "belagalla,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,2,6,2,598927",
+    "vlgname": "chittaragi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,2,6,2,598926",
+    "vlgname": "timmapura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,2,6,2,598925",
+    "vlgname": "kirasura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,2,6,2,598920",
+    "vlgname": "iddalagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,2,6,2,598921",
+    "vlgname": "bisanalakoppa,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,2,6,2,598936",
+    "vlgname": "yadahalli,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,2,6,2,598935",
+    "vlgname": "nagura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,2,6,2,598937",
+    "vlgname": "chittavadagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,2,6,2,598910",
+    "vlgname": "huvanura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,2,6,2,598909",
+    "vlgname": "nandanura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,2,6,2,598911",
+    "vlgname": "varagodadinni,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,2,6,2,598919",
+    "vlgname": "khajagalla,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,2,6,2,598912",
+    "vlgname": "kengalakadapatti,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,2,6,2,598918",
+    "vlgname": "sangama,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,2,6,2,598917",
+    "vlgname": "chavadakamaladinni,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,2,6,2,598916",
+    "vlgname": "valakaladinni,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,2,6,2,598915",
+    "vlgname": "bisaladinni,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,3,10,2,598403",
+    "vlgname": "teradala,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,3,10,2,598402",
+    "vlgname": "kallatti,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,3,10,2,598420",
+    "vlgname": "golabhanvi,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,3,10,2,598419",
+    "vlgname": "kalatippi,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,3,10,2,598404",
+    "vlgname": "tamadaddi,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,3,10,2,598405",
+    "vlgname": "halingali,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,3,10,2,598417",
+    "vlgname": "hanagandi,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,3,10,2,598421",
+    "vlgname": "yaragatti,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,3,10,2,598418",
+    "vlgname": "sasalatti,teradala,teradala,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,2,6,2,598914",
+    "vlgname": "turadagi,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,2,6,2,598913",
+    "vlgname": "katagura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,2,6,2,598942",
+    "vlgname": "hunagunda,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,2,6,2,598929",
+    "vlgname": "hulaginala,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,2,6,2,598930",
+    "vlgname": "kallagonala,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "40,2,6,2,598928",
+    "vlgname": "gangura,hunagunda,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,4,6,2,598976",
+    "vlgname": "binjavadagi,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,4,6,2,598977",
+    "vlgname": "ghattiganura,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,4,6,2,598959",
+    "vlgname": "vadeyaragonala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,4,6,2,598963",
+    "vlgname": "lolasara,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,4,6,2,598960",
+    "vlgname": "kamaladinni,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,4,6,2,598953",
+    "vlgname": "indavara,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,4,6,2,598974",
+    "vlgname": "ramavadagi,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,4,6,2,598973",
+    "vlgname": "hagedala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,4,6,2,598972",
+    "vlgname": "bekamaladinni,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,4,6,2,598975",
+    "vlgname": "amaravati,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,4,6,2,598957",
+    "vlgname": "dasabala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,4,6,2,598958",
+    "vlgname": "kesarapenti,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,4,6,2,598943",
+    "vlgname": "kamadatta,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,4,6,2,598961",
+    "vlgname": "kadivalinam,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,4,6,2,598971",
+    "vlgname": "revadihala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,4,6,2,598970",
+    "vlgname": "chintakamaladinni,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,4,6,2,598962",
+    "vlgname": "jalakamaladinni,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,4,6,2,598964",
+    "vlgname": "manmathanala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,4,6,2,598946",
+    "vlgname": "dhannura,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,4,6,2,598944",
+    "vlgname": "adihala,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,4,6,2,598945",
+    "vlgname": "emmetti,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,4,6,2,598947",
+    "vlgname": "hullalli,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,4,6,2,598948",
+    "vlgname": "koppa s m,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,4,6,2,598952",
+    "vlgname": "anapakatti,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,4,6,2,598951",
+    "vlgname": "kowjaganura,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "40,4,6,2,598949",
+    "vlgname": "marola,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "41,4,6,2,598950",
+    "vlgname": "havaragi,karadi,hungund,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,3,7,2,598668",
+    "vlgname": "haradolli gu,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,3,7,2,598675",
+    "vlgname": "parvati,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,3,7,2,598676",
+    "vlgname": "khanapura s p,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,3,7,2,598677",
+    "vlgname": "muradi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,3,7,2,598685",
+    "vlgname": "hanapura s p,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,3,7,2,598674",
+    "vlgname": "padanakatti,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,3,7,2,598671",
+    "vlgname": "haladura,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,3,7,2,598672",
+    "vlgname": "allura s p,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,3,7,2,598669",
+    "vlgname": "budanagada,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,3,7,2,598670",
+    "vlgname": "injinavari,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,3,7,2,598690",
+    "vlgname": "layadagundi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,3,7,2,598688",
+    "vlgname": "kotnalli,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,3,7,2,598689",
+    "vlgname": "kataginahalli,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,3,7,2,598673",
+    "vlgname": "asangi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,3,7,2,598694",
+    "vlgname": "mangalagudda,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,3,7,2,598693",
+    "vlgname": "chimmalagi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,3,7,2,598695",
+    "vlgname": "katapura,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,3,7,2,598683",
+    "vlgname": "hansanura,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,3,7,2,598679",
+    "vlgname": "teggi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,3,7,2,598678",
+    "vlgname": "togunasi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,3,7,2,598664",
+    "vlgname": "keludi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,3,7,2,598680",
+    "vlgname": "hirebudihala,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,3,7,2,598666",
+    "vlgname": "timmasagara,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,3,7,2,598665",
+    "vlgname": "lingapura,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,3,7,2,598667",
+    "vlgname": "kotikalla,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,3,7,2,598662",
+    "vlgname": "hangaragi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,3,7,2,598663",
+    "vlgname": "khajibudihala,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,3,7,2,598682",
+    "vlgname": "konkanakoppa,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,3,7,2,598659",
+    "vlgname": "jammanakatti,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,3,7,2,598660",
+    "vlgname": "hulasageri,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,3,7,2,598681",
+    "vlgname": "lakkasakoppa,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,3,7,2,598661",
+    "vlgname": "katageri,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,3,7,2,598692",
+    "vlgname": "nagarala s p,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,3,7,2,598691",
+    "vlgname": "sabbalahunasi,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,3,7,2,598687",
+    "vlgname": "hullikeri s p,guledagudda,guledagudda,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,3,8,2,599022",
+    "vlgname": "guggalamari,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,3,8,2,599014",
+    "vlgname": "gonala s b,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,3,8,2,599013",
+    "vlgname": "hanamanala s t,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,3,8,2,599028",
+    "vlgname": "gudura s b,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,3,8,2,599009",
+    "vlgname": "ilakalla,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,3,8,2,598991",
+    "vlgname": "chikkadapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,3,8,2,598994",
+    "vlgname": "hireadapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,3,8,2,598986",
+    "vlgname": "chatnihala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,3,8,2,598998",
+    "vlgname": "chinnapura s t,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,3,8,2,598997",
+    "vlgname": "kesarabhavi,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,3,8,2,598985",
+    "vlgname": "hirehunakunti,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,3,8,2,599002",
+    "vlgname": "krushnapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,3,8,2,598995",
+    "vlgname": "hireshinganagutti,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,3,8,2,598990",
+    "vlgname": "gadisunkapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,3,8,2,599001",
+    "vlgname": "chikkashinganagutti,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,3,8,2,599020",
+    "vlgname": "chikkakodagali,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,3,8,2,599021",
+    "vlgname": "hirekodagali,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "18,3,8,2,598987",
+    "vlgname": "malagihala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "19,3,8,2,599025",
+    "vlgname": "somalapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,3,8,2,599003",
+    "vlgname": "gonala s kh,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,3,8,2,599004",
+    "vlgname": "kandagalla,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,3,8,2,599024",
+    "vlgname": "maratageri,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,3,8,2,599016",
+    "vlgname": "balakundi,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,3,8,2,599015",
+    "vlgname": "hireupanala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,3,8,2,599018",
+    "vlgname": "sankalapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,3,8,2,598996",
+    "vlgname": "tumba,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,3,8,2,598989",
+    "vlgname": "jambaladinni,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,3,8,2,599006",
+    "vlgname": "vajjala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,3,8,2,599011",
+    "vlgname": "hireotageri,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "30,3,8,2,599005",
+    "vlgname": "chikkotageri,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,3,8,2,599023",
+    "vlgname": "gonala s t,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,3,8,2,599010",
+    "vlgname": "gorabala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,3,8,2,599008",
+    "vlgname": "tondihala,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "34,3,8,2,598999",
+    "vlgname": "herura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,3,8,2,599007",
+    "vlgname": "ingalagi,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,3,8,2,599000",
+    "vlgname": "gopasani,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,3,8,2,598992",
+    "vlgname": "nandavadagi,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,3,8,2,598993",
+    "vlgname": "harinapura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,3,8,2,",
+    "vlgname": "cha,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "40,3,8,2,598988",
+    "vlgname": "nidasanura,ilakalla,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,1,9,2,598547",
+    "vlgname": "kesarakoppa,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "28,1,9,2,598546",
+    "vlgname": "bisanala,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "29,1,9,2,598548",
+    "vlgname": "budni p  d,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,1,9,2,598561",
+    "vlgname": "marapura,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "32,1,9,2,598560",
+    "vlgname": "sanganatti,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "33,1,9,2,598545",
+    "vlgname": "madabhavi,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "1,4,8,2,598969",
+    "vlgname": "konnura,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,4,8,2,598968",
+    "vlgname": "palathi,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,4,8,2,598982",
+    "vlgname": "benakanadoni,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,4,8,2,598978",
+    "vlgname": "hemavadagi,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "15,4,8,2,598955",
+    "vlgname": "amaravadagi,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "16,4,8,2,598954",
+    "vlgname": "islampura,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,4,8,2,598956",
+    "vlgname": "chinnapura s kh,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,4,8,2,598981",
+    "vlgname": "budihala s kh,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,4,8,2,598979",
+    "vlgname": "turamari,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,4,8,2,598980",
+    "vlgname": "tarivala,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,4,8,2,598966",
+    "vlgname": "kodihala,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,4,8,2,598984",
+    "vlgname": "kambalihala,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "35,4,8,2,598965",
+    "vlgname": "pochapura,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,4,8,2,598983",
+    "vlgname": "chamalapura,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "42,4,8,2,598967",
+    "vlgname": "karadi,karadi,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "2,1,8,2,598886",
+    "vlgname": "kunibenchi,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "3,1,8,2,598901",
+    "vlgname": "vadageri,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "4,1,8,2,598902",
+    "vlgname": "ilala,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,1,8,2,598900",
+    "vlgname": "dammura,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "6,1,8,2,599012",
+    "vlgname": "gudura s ch,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,1,8,2,598898",
+    "vlgname": "muradi,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "8,1,8,2,598899",
+    "vlgname": "ganadala,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,1,8,2,598897",
+    "vlgname": "chikanala,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "21,1,8,2,598896",
+    "vlgname": "bheemanagada,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,1,8,2,598895",
+    "vlgname": "upanala  s ch,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,1,8,2,598889",
+    "vlgname": "gorjanala,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,1,8,2,598891",
+    "vlgname": "kelura,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "31,1,8,2,598890",
+    "vlgname": "tallikeri,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "36,1,8,2,598892",
+    "vlgname": "cheelapura,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "37,1,8,2,598885",
+    "vlgname": "kyadigeri,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "38,1,8,2,598893",
+    "vlgname": "benakanavari,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "39,1,8,2,598894",
+    "vlgname": "shiddanakolla,ameenagada,ilkal,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "5,3,9,2,598423",
+    "vlgname": "navalagi,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "7,3,9,2,598412",
+    "vlgname": "yallatti,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "9,3,9,2,598411",
+    "vlgname": "bandigani,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "10,3,9,2,598416",
+    "vlgname": "rabakavi,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "11,3,9,2,598414",
+    "vlgname": "banahatti,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "12,3,9,2,598415",
+    "vlgname": "hosura,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "13,3,9,2,598407",
+    "vlgname": "asangi,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "14,3,9,2,598406",
+    "vlgname": "madanamatti,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "17,3,9,2,598413",
+    "vlgname": "jagadala,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "20,3,9,2,598422",
+    "vlgname": "chimmada,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "22,3,9,2,598408",
+    "vlgname": "kulahalli,teradala,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "23,1,9,2,598559",
+    "vlgname": "nandaganva,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "24,1,9,2,598562",
+    "vlgname": "davaleshvara,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "25,1,9,2,598549",
+    "vlgname": "mahalingapura,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "26,1,9,2,598544",
+    "vlgname": "saidapura,mudhola,rabakavi banahatti,bagalkote",
+    "vlgnamekn": ""
+  },
+  {
+    "vlgcode": "27,1,1,2,598410",
+    "vlgname": "madarakhandi,jamakhandi,jamakhandi,bagalkote",
+    "vlgnamekn": ""
+  }
+]

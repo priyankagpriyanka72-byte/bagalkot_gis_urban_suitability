@@ -1,0 +1,207 @@
+{
+  "last_updated": "2026-11-26 12:08:09",
+  "total_scenarios": 3,
+  "scenarios": {
+    "flood_10yr": {
+      "id": "flood_10yr",
+      "name": "Imported Flood Scenario (flood_10yr)",
+      "return_period_years": 50,
+      "peak_discharge_cusecs": 100000,
+      "hazard_class": "High",
+      "typical_depth_range_m": "1.0 m to 3.0 m",
+      "color": "#1d4ed8",
+      "fill_color": "#1d4ed8",
+      "fill_opacity": 0.5,
+      "source": "Administrator Imported Hydraulic Model",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "IMP-flood_10yr-1",
+          "properties": {
+            "depth_max_m": 1.2,
+            "velocity_avg_mps": 0.5,
+            "scenario_id": "flood_10yr",
+            "import_date": "2026-11-26"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  75.69,
+                  16.19
+                ],
+                [
+                  75.71,
+                  16.19
+                ],
+                [
+                  75.71,
+                  16.2
+                ],
+                [
+                  75.69,
+                  16.2
+                ],
+                [
+                  75.69,
+                  16.19
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "flood_25yr": {
+      "id": "flood_25yr",
+      "name": "1-in-25-Year Return Period Flood Scenario (Q = 85,000 cusecs)",
+      "return_period_years": 25,
+      "peak_discharge_cusecs": 85000,
+      "peak_discharge_cumecs": 2407,
+      "annual_exceedance_probability_pct": 4.0,
+      "description": "Intermediate design flood inundation. Overtops natural levees and inundates lower terraces of Old Bagalkot and agricultural fringes.",
+      "typical_depth_range_m": "1.0 m to 2.8 m",
+      "hazard_class": "High Risk",
+      "color": "#0284c7",
+      "fill_color": "#0284c7",
+      "fill_opacity": 0.5,
+      "source": "Hydraulic Modeling Calibrated to CWC / WRD 2019 Flood Event",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "FL-25YR-01",
+          "properties": {
+            "scenario": "1-in-25-Year",
+            "depth_range": "1.0m - 2.8m",
+            "hazard_level": "High",
+            "reach": "Ghataprabha River Central Corridor",
+            "velocity_mps": 1.45
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  75.674,
+                  16.179
+                ],
+                [
+                  75.69,
+                  16.182
+                ],
+                [
+                  75.703,
+                  16.185
+                ],
+                [
+                  75.718,
+                  16.19
+                ],
+                [
+                  75.728,
+                  16.197
+                ],
+                [
+                  75.725,
+                  16.202
+                ],
+                [
+                  75.711,
+                  16.196
+                ],
+                [
+                  75.695,
+                  16.191
+                ],
+                [
+                  75.679,
+                  16.186
+                ],
+                [
+                  75.674,
+                  16.179
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "flood_50yr": {
+      "id": "flood_50yr",
+      "name": "1-in-50-Year Return Period Flood Scenario (Q = 140,000 cusecs / HFL 589m MSL)",
+      "return_period_years": 50,
+      "peak_discharge_cusecs": 140000,
+      "peak_discharge_cumecs": 3964,
+      "annual_exceedance_probability_pct": 2.0,
+      "description": "Major catastrophic flood envelope. Corresponds to 2005 benchmark deluge and Almatti Dam backwater reservoir submergence envelope (589m MSL contour).",
+      "typical_depth_range_m": "1.8 m to 4.5 m",
+      "hazard_class": "Extreme Risk / Submergence Zone",
+      "color": "#1d4ed8",
+      "fill_color": "#1d4ed8",
+      "fill_opacity": 0.55,
+      "source": "Karnataka Water Resources Dept (KBJNL UKP Backwater Study & 2005 HFL Benchmark)",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "FL-50YR-01",
+          "properties": {
+            "scenario": "1-in-50-Year",
+            "depth_range": "1.8m - 4.5m",
+            "hazard_level": "Extreme",
+            "reach": "Ghataprabha River Valley & Almatti Backwater Submergence Envelope",
+            "velocity_mps": 2.1
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  75.668,
+                  16.175
+                ],
+                [
+                  75.686,
+                  16.179
+                ],
+                [
+                  75.701,
+                  16.183
+                ],
+                [
+                  75.719,
+                  16.189
+                ],
+                [
+                  75.734,
+                  16.198
+                ],
+                [
+                  75.731,
+                  16.206
+                ],
+                [
+                  75.713,
+                  16.2
+                ],
+                [
+                  75.696,
+                  16.195
+                ],
+                [
+                  75.678,
+                  16.19
+                ],
+                [
+                  75.668,
+                  16.175
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

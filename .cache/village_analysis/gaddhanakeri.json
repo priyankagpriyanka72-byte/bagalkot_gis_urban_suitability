@@ -1,0 +1,824 @@
+{
+  "found": true,
+  "village_name": "Gaddhanakeri",
+  "taluk": "Bagalkot",
+  "bhoomi_code": "0205020041",
+  "census_code": "",
+  "lgd_code": "598796",
+  "hobli_id": 431,
+  "dataset_source": "bagalkot_villages",
+  "full_coverage": true,
+  "centroid": {
+    "lat": 16.16734,
+    "lon": 75.625656
+  },
+  "bbox": [
+    [
+      16.144685,
+      75.60721
+    ],
+    [
+      16.197386,
+      75.644099
+    ]
+  ],
+  "area": {
+    "sq_meters": 14768708.94,
+    "acres": 3649.43,
+    "hectares": 1476.87,
+    "sq_km": 14.77
+  },
+  "land_use_and_land_cover": {
+    "total_features": 1014,
+    "functional_summary": {
+      "residential_acres": 1304.66,
+      "commercial_acres": 0.0,
+      "industrial_acres": 97.5,
+      "agricultural_acres": 928.96,
+      "public_use_acres": 245.17,
+      "vacant_wasteland_acres": 640.99,
+      "waterbodies_acres": 15.4,
+      "transportation_acres": 261.13,
+      "forest_acres": 0.0,
+      "quarry_mining_acres": 137.2
+    },
+    "classes_breakdown": [
+      {
+        "class_name": "Built-up (Urban) (Vacant Land)",
+        "parent_category": "Built-up (Urban)",
+        "area_sq_meters": 4327290.31,
+        "area_acres": 1069.3,
+        "area_hectares": 432.73,
+        "percentage": 29.3,
+        "polygon_count": 660
+      },
+      {
+        "class_name": "Crop land",
+        "parent_category": "Crop land",
+        "area_sq_meters": 3013191.41,
+        "area_acres": 744.58,
+        "area_hectares": 301.32,
+        "percentage": 20.4,
+        "polygon_count": 38
+      },
+      {
+        "class_name": "Scrub land (Scrub land-Open)",
+        "parent_category": "Scrub land",
+        "area_sq_meters": 2536621.95,
+        "area_acres": 626.81,
+        "area_hectares": 253.66,
+        "percentage": 17.18,
+        "polygon_count": 43
+      },
+      {
+        "class_name": "Transportation (Road)",
+        "parent_category": "Transportation",
+        "area_sq_meters": 1056735.77,
+        "area_acres": 261.13,
+        "area_hectares": 105.67,
+        "percentage": 7.16,
+        "polygon_count": 33
+      },
+      {
+        "class_name": "Educational (University)",
+        "parent_category": "Educational",
+        "area_sq_meters": 863436.87,
+        "area_acres": 213.36,
+        "area_hectares": 86.34,
+        "percentage": 5.85,
+        "polygon_count": 25
+      },
+      {
+        "class_name": "Quarry / Brick Kilns",
+        "parent_category": "Quarry / Brick Kilns",
+        "area_sq_meters": 555217.44,
+        "area_acres": 137.2,
+        "area_hectares": 55.52,
+        "percentage": 3.76,
+        "polygon_count": 31
+      },
+      {
+        "class_name": "Built-up (Rural) (Village)",
+        "parent_category": "Built-up (Rural)",
+        "area_sq_meters": 551856.5,
+        "area_acres": 136.37,
+        "area_hectares": 55.19,
+        "percentage": 3.74,
+        "polygon_count": 33
+      },
+      {
+        "class_name": "Plantation",
+        "parent_category": "Plantation",
+        "area_sq_meters": 410199.44,
+        "area_acres": 101.36,
+        "area_hectares": 41.02,
+        "percentage": 2.78,
+        "polygon_count": 24
+      },
+      {
+        "class_name": "Industrial",
+        "parent_category": "Industrial",
+        "area_sq_meters": 394578.2,
+        "area_acres": 97.5,
+        "area_hectares": 39.46,
+        "percentage": 2.67,
+        "polygon_count": 35
+      },
+      {
+        "class_name": "Fallow land",
+        "parent_category": "Fallow land",
+        "area_sq_meters": 324535.25,
+        "area_acres": 80.19,
+        "area_hectares": 32.45,
+        "percentage": 2.2,
+        "polygon_count": 12
+      },
+      {
+        "class_name": "Built-up (Rural) (Vacant Land)",
+        "parent_category": "Built-up (Rural)",
+        "area_sq_meters": 309488.05,
+        "area_acres": 76.48,
+        "area_hectares": 30.95,
+        "percentage": 2.1,
+        "polygon_count": 13
+      },
+      {
+        "class_name": "Built-up (Urban) (Built-up Urban)",
+        "parent_category": "Built-up (Urban)",
+        "area_sq_meters": 91117.23,
+        "area_acres": 22.52,
+        "area_hectares": 9.11,
+        "percentage": 0.62,
+        "polygon_count": 13
+      },
+      {
+        "class_name": "Recreational",
+        "parent_category": "Recreational",
+        "area_sq_meters": 66621.29,
+        "area_acres": 16.46,
+        "area_hectares": 6.66,
+        "percentage": 0.45,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Forest Scrub",
+        "parent_category": "Forest Scrub",
+        "area_sq_meters": 57370.78,
+        "area_acres": 14.18,
+        "area_hectares": 5.74,
+        "percentage": 0.39,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Pond",
+        "parent_category": "Pond",
+        "area_sq_meters": 34218.72,
+        "area_acres": 8.46,
+        "area_hectares": 3.42,
+        "percentage": 0.23,
+        "polygon_count": 31
+      },
+      {
+        "class_name": "Recreational (Stadium)",
+        "parent_category": "Recreational",
+        "area_sq_meters": 32168.32,
+        "area_acres": 7.95,
+        "area_hectares": 3.22,
+        "percentage": 0.22,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Educational (School / Colleges)",
+        "parent_category": "Educational",
+        "area_sq_meters": 20088.7,
+        "area_acres": 4.96,
+        "area_hectares": 2.01,
+        "percentage": 0.14,
+        "polygon_count": 2
+      },
+      {
+        "class_name": "Canal",
+        "parent_category": "Canal",
+        "area_sq_meters": 12863.18,
+        "area_acres": 3.18,
+        "area_hectares": 1.29,
+        "percentage": 0.09,
+        "polygon_count": 2
+      },
+      {
+        "class_name": "Stream (Storm Water Drain)",
+        "parent_category": "Stream",
+        "area_sq_meters": 10967.64,
+        "area_acres": 2.71,
+        "area_hectares": 1.1,
+        "percentage": 0.07,
+        "polygon_count": 8
+      },
+      {
+        "class_name": "Forest plantation",
+        "parent_category": "Forest plantation",
+        "area_sq_meters": 10506.6,
+        "area_acres": 2.6,
+        "area_hectares": 1.05,
+        "percentage": 0.07,
+        "polygon_count": 2
+      },
+      {
+        "class_name": "Stream",
+        "parent_category": "Stream",
+        "area_sq_meters": 4278.87,
+        "area_acres": 1.06,
+        "area_hectares": 0.43,
+        "percentage": 0.03,
+        "polygon_count": 2
+      },
+      {
+        "class_name": "Religious (Temple / Mosque / Church / Gurudwar)",
+        "parent_category": "Religious",
+        "area_sq_meters": 4276.7,
+        "area_acres": 1.06,
+        "area_hectares": 0.43,
+        "percentage": 0.03,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Utilities",
+        "parent_category": "Utilities",
+        "area_sq_meters": 4009.82,
+        "area_acres": 0.99,
+        "area_hectares": 0.4,
+        "percentage": 0.03,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Utilities (Petrol Pump)",
+        "parent_category": "Utilities",
+        "area_sq_meters": 1547.82,
+        "area_acres": 0.38,
+        "area_hectares": 0.15,
+        "percentage": 0.01,
+        "polygon_count": 1
+      },
+      {
+        "class_name": "Poultry Farm (Plantation)",
+        "parent_category": "Poultry Farm",
+        "area_sq_meters": 918.26,
+        "area_acres": 0.23,
+        "area_hectares": 0.09,
+        "percentage": 0.01,
+        "polygon_count": 1
+      }
+    ]
+  },
+  "urban_development_zones": [
+    {
+      "zone_name": "Zone 1",
+      "description": "Central / High Valuation Zone",
+      "area_sq_meters": 804017.53,
+      "area_acres": 198.68,
+      "percentage": 5.44,
+      "bec_source_cost1": 4000000.0,
+      "bec_source_cost2": 3400000.0,
+      "bec_source_total_cost": 7400000.0
+    },
+    {
+      "zone_name": "Zone 2",
+      "description": "Moderate-High Valuation Zone",
+      "area_sq_meters": 1163961.71,
+      "area_acres": 287.62,
+      "percentage": 7.88,
+      "bec_source_cost1": 3000000.0,
+      "bec_source_cost2": 4200000.0,
+      "bec_source_total_cost": 7200000.0
+    },
+    {
+      "zone_name": "Zone 3",
+      "description": "Favorable Affordability Corridor",
+      "area_sq_meters": 1740528.06,
+      "area_acres": 430.09,
+      "percentage": 11.79,
+      "bec_source_cost1": 2500000.0,
+      "bec_source_cost2": 5500000.0,
+      "bec_source_total_cost": 8000000.0
+    },
+    {
+      "zone_name": "Zone 4",
+      "description": "Peripheral / Economic Extension Zone",
+      "area_sq_meters": 4307773.04,
+      "area_acres": 1064.47,
+      "percentage": 29.17,
+      "bec_source_cost1": 2200000.0,
+      "bec_source_cost2": 5400000.0,
+      "bec_source_total_cost": 7600000.0
+    },
+    {
+      "zone_name": "Unzoned Rural Area",
+      "description": "Outside delineated urban affordability study corridors",
+      "area_sq_meters": 6752428.6,
+      "area_acres": 1668.56,
+      "percentage": 45.72,
+      "bec_source_cost1": null,
+      "bec_source_cost2": null,
+      "bec_source_total_cost": null
+    }
+  ],
+  "construction_suitability_zones": [
+    {
+      "suitability_class": "High Suitability (Rank 1 / Most Favourable)",
+      "ahp_weight": 4.0,
+      "area_sq_meters": 7235319.87,
+      "area_acres": 1787.89,
+      "percentage": 48.99,
+      "characteristics": "Pediplain, slope <3%, proximate to road corridors, outside flood & waterbody screening rings, non-prime agricultural or vacant scrub."
+    },
+    {
+      "suitability_class": "Moderate Suitability (Rank 2 / Favourable with Infrastructure)",
+      "ahp_weight": 3.0,
+      "area_sq_meters": 1768312.49,
+      "area_acres": 436.96,
+      "percentage": 11.97,
+      "characteristics": "Slope 3-5%, acceptable soil texture, moderate road extension requirement, outside primary flood buffers."
+    },
+    {
+      "suitability_class": "Low / Marginal Suitability (Rank 3 / Constrained)",
+      "ahp_weight": 2.2,
+      "area_sq_meters": 779326.1,
+      "area_acres": 192.58,
+      "percentage": 5.28,
+      "characteristics": "Steeper slope (5-10%), higher utility extension distance, or proximity to drainage buffer rings."
+    },
+    {
+      "suitability_class": "Unsuitable / Strict Exclusion (Rank 0 / Prohibited)",
+      "ahp_weight": 0.0,
+      "area_sq_meters": 4787.24,
+      "area_acres": 1.18,
+      "percentage": 0.03,
+      "characteristics": "Water bodies, drainage channels, primary 1km flood risk buffer, active quarries/mines, protected forest, and slopes >15%."
+    }
+  ],
+  "road_accessibility": {
+    "total_corridor_area_sqm": 17316.7,
+    "total_corridor_acres": 4.28,
+    "coverage_percentage": 0.12,
+    "accessibility_level": "Moderate (Within 500m Corridor)",
+    "corridor_breakdown": [
+      {
+        "road_class": "National Highway",
+        "area_acres": 4.28
+      }
+    ]
+  },
+  "water_bodies_and_drainage": {
+    "water_body_area_acres": 15.4,
+    "buffer_corridors": [
+      {
+        "buffer": "0.5 km Buffer",
+        "area_acres": 2218.51
+      },
+      {
+        "buffer": "2.0 km Buffer",
+        "area_acres": 1430.92
+      }
+    ]
+  },
+  "flood_prone_screening": {
+    "concentric_drainage_rings": [
+      {
+        "ring": "1.0 km Drainage Ring",
+        "area_acres": 1694.84
+      },
+      {
+        "ring": "2.0 km Drainage Ring",
+        "area_acres": 1402.64
+      },
+      {
+        "ring": "3.0 km Drainage Ring",
+        "area_acres": 551.95
+      }
+    ],
+    "warning": "DRAINAGE BUFFER PROXY ONLY (1km - 5km). 2D hydrodynamic flood depth model not present in dataset."
+  },
+  "slope_and_elevation": {
+    "slope_classes": [
+      {
+        "slope_class": "Classified Slope",
+        "area_acres": 3649.43,
+        "pct": 100.0
+      }
+    ],
+    "elevation_contours": {
+      "min_elevation_m": 580.0,
+      "max_elevation_m": 580.0,
+      "contours_sampled": 6
+    }
+  },
+  "soil_and_geomorphology": {
+    "soil_series": [
+      "VAJRAMATTI",
+      "GADDANKERI",
+      "YADVAD",
+      "MATAKATTI",
+      "ROCK OUTCROPS",
+      "BUDRUKH",
+      "LOKAPUR",
+      "RAICHUR",
+      "KIRSUR",
+      "HABITATION MASK"
+    ],
+    "landforms": [
+      "SH",
+      "LR",
+      "PPS",
+      "PD",
+      "V"
+    ],
+    "geotechnical_note": "Pedological soil classification only; geotechnical safe bearing capacity (SBC) requires site borehole investigation."
+  },
+  "environmental_constraints": {
+    "total_constrained_acres": 153.78,
+    "percentage_constrained": 4.2,
+    "constraints_list": [
+      "Water body protection buffer corridors: 15.4 acres",
+      "Quarry / brick kiln excavation hazards: 137.2 acres",
+      "Forest conservation zones: 0.0 acres"
+    ]
+  },
+  "land_availability": {
+    "status_breakdown": [
+      {
+        "category": "Vacant / Wasteland (Scrub/Stony)",
+        "acres": 640.99,
+        "status": "Potentially Available for Development Screening (Subject to Title/Environmental Clearance)"
+      },
+      {
+        "category": "Agricultural Land (Crop/Plantation/Fallow)",
+        "acres": 928.96,
+        "status": "Protected Agricultural Land (Section 95 DC Conversion Mandatory under KLR Act)"
+      },
+      {
+        "category": "Built-up Settlements",
+        "acres": 1304.66,
+        "status": "Existing Settlement / Infill Only"
+      },
+      {
+        "category": "Water Bodies & Riparian Buffers",
+        "acres": 15.4,
+        "status": "Strict Environmental Exclusion Zone (Non-buildable)"
+      }
+    ],
+    "legal_disclaimer": "No land is classified as legally available for sale or open construction without verified title ownership, Encumbrance Certificate (EC), and statutory revenue approvals."
+  },
+  "suitability_assessment": {
+    "residential_suitability": {
+      "estimated_suitable_acres": 1247.52,
+      "percentage_of_village": 34.2,
+      "recommended_zones": "High & Moderate AHP Suitability zones on gentle slope (<3%), adjacent to existing rural settlements and road network.",
+      "key_criteria": "Gentle topography, road accessibility, outside 1km drainage risk ring, non-prime agricultural or vacant scrub parcels."
+    },
+    "commercial_suitability": {
+      "estimated_suitable_acres": 1.5,
+      "percentage_of_village": 0.0,
+      "recommended_zones": "Corridor frontages along State Highways and Major District Roads (MDRs) and rural settlement junctions.",
+      "key_criteria": "Direct transport accessibility, public road frontage, commercial node proximity."
+    },
+    "industrial_suitability": {
+      "estimated_suitable_acres": 365.64,
+      "percentage_of_village": 10.0,
+      "recommended_zones": "Peripheral wasteland/scrub parcels with road access, segregated from dense residential settlements and water bodies.",
+      "key_criteria": "Flat terrain, heavy transport connectivity, minimum 500m separation from residential zones, zero waterbody overlap."
+    },
+    "construction_restrictions": {
+      "restricted_acres": 153.78,
+      "percentage_of_village": 4.2,
+      "restricted_features": [
+        "Perennial and seasonal water bodies, streams, canals, and tanks (Strict NGT / High Court Buffer Zone)",
+        "Drainage proximity buffer rings (1km high-risk screening corridor)",
+        "Active quarrying, stone crushing, and brick kiln excavation hazard areas",
+        "Slopes exceeding 10% susceptible to soil erosion and civil foundation instability",
+        "Protected forest plantation boundaries (Forest Conservation Act 1980)"
+      ]
+    },
+    "areas_requiring_investigation": {
+      "investigation_acres": 928.96,
+      "reasons": [
+        "Active agricultural land requiring statutory Section 95 DC Conversion under Karnataka Land Revenue Act 1964.",
+        "Expansive clay (Black Cotton Soil) series requiring Standard Penetration Tests (SPT) and engineered pile/raft foundations.",
+        "Drainage screening proximity requiring localized stormwater flood level verification (HFL gauge records)."
+      ]
+    },
+    "suitability_reasons_summary": "Village 'Gaddhanakeri' demonstrates 61.0% favourable terrain (AHP High + Moderate) characterized by SH, LR, PPS, PD, V landforms and nearly level slopes. Restricted areas comprise 153.78 acres primarily around drainage buffers and active quarries."
+  },
+  "cost_analysis": {
+    "village_land_area": {
+      "sq_meters": 14768708.94,
+      "acres": 3649.43,
+      "hectares": 1476.87,
+      "sq_km": 14.77
+    },
+    "zone_breakdown": [
+      {
+        "zone_name": "Zone 1",
+        "description": "Central / High Valuation Zone",
+        "area_sq_meters": 804017.53,
+        "area_acres": 198.68,
+        "percentage": 5.44,
+        "bec_source_cost1": 4000000.0,
+        "bec_source_cost2": 3400000.0,
+        "bec_source_total_cost": 7400000.0
+      },
+      {
+        "zone_name": "Zone 2",
+        "description": "Moderate-High Valuation Zone",
+        "area_sq_meters": 1163961.71,
+        "area_acres": 287.62,
+        "percentage": 7.88,
+        "bec_source_cost1": 3000000.0,
+        "bec_source_cost2": 4200000.0,
+        "bec_source_total_cost": 7200000.0
+      },
+      {
+        "zone_name": "Zone 3",
+        "description": "Favorable Affordability Corridor",
+        "area_sq_meters": 1740528.06,
+        "area_acres": 430.09,
+        "percentage": 11.79,
+        "bec_source_cost1": 2500000.0,
+        "bec_source_cost2": 5500000.0,
+        "bec_source_total_cost": 8000000.0
+      },
+      {
+        "zone_name": "Zone 4",
+        "description": "Peripheral / Economic Extension Zone",
+        "area_sq_meters": 4307773.04,
+        "area_acres": 1064.47,
+        "percentage": 29.17,
+        "bec_source_cost1": 2200000.0,
+        "bec_source_cost2": 5400000.0,
+        "bec_source_total_cost": 7600000.0
+      },
+      {
+        "zone_name": "Unzoned Rural Area",
+        "description": "Outside delineated urban affordability study corridors",
+        "area_sq_meters": 6752428.6,
+        "area_acres": 1668.56,
+        "percentage": 45.72,
+        "bec_source_cost1": null,
+        "bec_source_cost2": null,
+        "bec_source_total_cost": null
+      }
+    ],
+    "cost_calculation_model": {
+      "formula": "Total Estimated Cost = (Land Area in Acres \u00d7 User Land Price per Acre) + (Land Area in Acres \u00d7 User Development Cost per Acre) + (Land Area in Acres \u00d7 User Infrastructure Cost per Acre)",
+      "formula_sqm": "Total Estimated Cost = (Land Area in m\u00b2 \u00d7 User Land Price per m\u00b2) + (Land Area in m\u00b2 \u00d7 User Development Cost per m\u00b2) + (Land Area in m\u00b2 \u00d7 User Infrastructure Cost per m\u00b2)",
+      "user_customizable_fields": [
+        "land_price_rate",
+        "dev_cost_rate",
+        "infra_cost_rate",
+        "unit_selection (acre vs sqm)"
+      ],
+      "default_assumptions": {
+        "unit": "per_acre",
+        "land_price_rate": 1500000.0,
+        "dev_cost_rate": 800000.0,
+        "infra_cost_rate": 500000.0,
+        "suitability_surcharge_percent": 5.0
+      },
+      "calculated_baseline_estimates": {
+        "estimated_land_acquisition_cost": 5474141183.85,
+        "estimated_development_cost": 2919541964.72,
+        "estimated_infrastructure_cost": 1824713727.95,
+        "estimated_total_cost": 10218396876.53,
+        "currency": "INR (Indian Rupees)"
+      },
+      "data_provenance_and_rules": {
+        "source_verification": "Calculated dynamically using exact GIS polygon area from KGIS cadastral boundary.",
+        "missing_data_notice": "Sub-Registrar Guidance Values (Govt stamps & registration rates) are not included in the GIS shapefiles. All unit rates are user-entered assumptions.",
+        "legal_warning": "Under no circumstances does this calculation imply land is legally for sale or that guidance values are officially verified."
+      }
+    }
+  },
+  "environmental_properties": {
+    "found": true,
+    "target_type": "village",
+    "village_name": "Gaddhanakeri",
+    "taluk": "Bagalkot",
+    "bhoomi_code": "0205020041",
+    "rainfall": {
+      "status": "Available",
+      "average_annual_rainfall_mm": 543.4,
+      "long_term_annual_average_rainfall_mm": 543.4,
+      "normal_annual_rainfall_mm": 543.4,
+      "monitored_annual_rainfall_mm": 360.0,
+      "monitored_year": "2023",
+      "long_term_rainfall_period": "1991\u20132020 (30-Year Climatological Normal Standard)",
+      "monitored_period": "2023 Monitored Annual Isohyet",
+      "rainfall_data_period": "Long-term Normal (1991\u20132020 Standard) & Monitored Annual Isohyet (2023)",
+      "unit": "millimetres (mm)",
+      "explanation": "Average annual precipitation for this area is 543.4 mm (30-year IMD Climatological Normal). During the 2023 monitoring year, this isohyetal sector received 360.0 mm. Bagalkote falls under the Northern Dry Zone (semi-arid agro-climatic zone) with primary rainfall from South-West Monsoon (June\u2013September) and secondary convective showers.",
+      "source": "India Meteorological Department (IMD) / Karnataka State Natural Disaster Monitoring Centre (KSNDMC)",
+      "long_term_source": "India Meteorological Department (IMD) Climatological Normals & KSNDMC",
+      "monitored_source": "Karnataka State Natural Disaster Monitoring Centre (KSNDMC) & Bagalkote District Rainfall Isohyet GIS Map",
+      "isohyet_zone": "360 mm Isohyet",
+      "rainfall_zone": "Northern Dry Zone (Semi-Arid Agro-Climatic Zone of Karnataka)",
+      "climatological_distinction_note": "Distinction: Reflects long-term 30-year climatological normal (543.4 mm) and verified annual hydrological isohyetal monitoring (360.0 mm). This represents a permanent climatological baseline, distinct from transient daily weather forecasts."
+    },
+    "soil": {
+      "status": "Available",
+      "soil_type": "Shallow Skeletal / Gravelly Soil (Entisols)",
+      "soil_classification": "Shallow Skeletal / Gravelly Soil (Entisols)",
+      "soil_category": "Shallow Skeletal Soil (Entisols)",
+      "soil_order": "Entisols",
+      "soil_series": "VAJRAMATTI",
+      "soil_texture": "Clayey over loamy",
+      "soil_great_group": "UstiFluvents",
+      "description": "Young, shallow soil with weak horizon development belonging to the VAJRAMATTI Series (Clayey over loamy texture). Common on pediments and upland ridges; well-drained, suitable for building foundations but low agricultural moisture retention.",
+      "engineering_implications": "Good load-bearing and foundation characteristics.",
+      "unit": "USDA Soil Taxonomy / Indian Soil Survey Classification",
+      "explanation": "Young, shallow soil with weak horizon development belonging to the VAJRAMATTI Series (Clayey over loamy texture). Common on pediments and upland ridges; well-drained, suitable for building foundations but low agricultural moisture retention.",
+      "source": "National Bureau of Soil Survey & Land Use Planning (NBSS&LUP) / KSRSAC",
+      "data_period": "1:50,000 Soil Resource Mapping of Karnataka (NBSS&LUP Sheet 47P/48M)"
+    },
+    "slope": {
+      "status": "Available",
+      "average_slope_deg": 2.86,
+      "average_slope_degrees": 2.86,
+      "slope_pct": 5.01,
+      "average_slope_percent": 5.01,
+      "slope_category": "Moderate Slope",
+      "terrain_classification": "Moderate Slope (5% - 10% slope)",
+      "development_suitability": "Suitable for terraced urban development and natural gravity drainage",
+      "unit": "degrees (\u00b0) and percentage (%)",
+      "explanation": "Moderate Slope (2.86\u00b0 / 5.01%). Moderate Slope (5% - 10% slope). Suitable for terraced urban development and natural gravity drainage.",
+      "source": "NASA SRTM 30m DEM / CartoDEM Terrain Slope Derivation (Horn's Algorithm)",
+      "data_period": "SRTM Topographic Model (30m Spatial Resolution)"
+    },
+    "elevation": {
+      "status": "Available",
+      "min_elevation_m": 519.0,
+      "max_elevation_m": 638.0,
+      "mean_elevation_m": 545.3,
+      "elevation_range_m": 119.0,
+      "unit": "metres (m) MSL",
+      "explanation": "Topographic relief spans 119.0 m across this selected area. Calculated from 4,208 raster elevation grid points. Mean altitude is 545.3 m above Mean Sea Level.",
+      "source": "NASA Shuttle Radar Topography Mission (SRTM) 1-Arc-Second (~30m) Global DEM",
+      "data_period": "SRTM Version 3.0 / NASADEM (Global Topographic Survey)"
+    },
+    "land_information": {
+      "village_name": "Gaddhanakeri",
+      "taluk": "Bagalkot",
+      "area_acres": 3649.43,
+      "area_hectares": 1476.87,
+      "area_sq_meters": 14768708.94,
+      "perimeter_meters": 17691.19,
+      "formatted_area": "3,649.4 Acres (1,476.9 Hectares / 14,768,709 m\u00b2)",
+      "vegetation_coverage": "Composite Rural Agro-Canopy & Village Settlement Footprint",
+      "vegetation_classification": "Rural Agro-Ecosystem",
+      "source": "Government of Karnataka Revenue Department / K-GIS Village Boundaries",
+      "data_period": "Official Cadastral Survey Boundary"
+    },
+    "additional_environmental_properties": {
+      "groundwater": {
+        "classification": "Moderate",
+        "potential": "Moderate",
+        "landform_unit": "Dissected Plateau / Pediplain",
+        "estimated_yield": "50 to 150 LPM (Litres per Minute)",
+        "explanation": "Moderate groundwater potential in weathered granitic-gneiss / Kaladgi limestone fracture zones.",
+        "source": "Central Ground Water Board (CGWB) & KSRSAC Geomorphological Hydrogeology Mapping",
+        "data_period": "National Groundwater Resource Assessment"
+      },
+      "groundwater_potential": {
+        "classification": "Moderate",
+        "potential": "Moderate",
+        "landform_unit": "Dissected Plateau / Pediplain",
+        "estimated_yield": "50 to 150 LPM (Litres per Minute)",
+        "explanation": "Moderate groundwater potential in weathered granitic-gneiss / Kaladgi limestone fracture zones.",
+        "source": "Central Ground Water Board (CGWB) & KSRSAC Geomorphological Hydrogeology Mapping",
+        "data_period": "National Groundwater Resource Assessment"
+      },
+      "waterbody_proximity": {
+        "distance_category": "500 m - 2.0 km (Secondary Buffer Zone)",
+        "nearest_waterbody_category": "500 m - 2.0 km (Secondary Buffer Zone)",
+        "proximity_tier": "Intermediate Proximity",
+        "flood_risk_level": "Moderate Flood Buffer (1.0 km - 2.0 km)",
+        "stream_drainage_order": "Natural Drainage Channel / Canal Distributary",
+        "explanation": "Within intermediate catchment of primary water bodies and main distributary canals.",
+        "source": "Karnataka Irrigation Department / KSRSAC Waterbody Layer",
+        "data_period": "2026 Verified GIS Layer"
+      },
+      "drainage_and_waterbody_proximity": {
+        "distance_category": "500 m - 2.0 km (Secondary Buffer Zone)",
+        "nearest_waterbody_category": "500 m - 2.0 km (Secondary Buffer Zone)",
+        "proximity_tier": "Intermediate Proximity",
+        "flood_risk_level": "Moderate Flood Buffer (1.0 km - 2.0 km)",
+        "stream_drainage_order": "Natural Drainage Channel / Canal Distributary",
+        "explanation": "Within intermediate catchment of primary water bodies and main distributary canals.",
+        "source": "Karnataka Irrigation Department / KSRSAC Waterbody Layer",
+        "data_period": "2026 Verified GIS Layer"
+      },
+      "flood_risk": {
+        "risk_level": "Moderate Flood Buffer (1.0 km - 2.0 km)",
+        "flood_risk_level": "Moderate Flood Buffer (1.0 km - 2.0 km)",
+        "explanation": "Moderate flood vulnerability; subject to seasonal high-water drainage backwash during monsoon dam discharges.",
+        "source": "Basaveshwar Engineering College Civil Engineering Flood Inundation Study",
+        "data_period": "2026 Hydraulic Drainage Assessment"
+      },
+      "drainage": {
+        "basin": "Ghataprabha River Basin (Krishna Sub-Basin K-3)",
+        "major_river_basin": "Krishna River Basin",
+        "sub_basin": "Ghataprabha River Sub-Basin",
+        "command_area": "Ghataprabha Irrigation Project Command Area",
+        "drainage_density": "Moderate dendritic to sub-dendritic drainage pattern",
+        "explanation": "Primary natural surface drainage flows northward into the Ghataprabha River basin.",
+        "source": "K-GIS Watershed Delineation / Central Water Commission (CWC)",
+        "data_period": "Hydrological Basins of Karnataka"
+      },
+      "drainage_basin": {
+        "basin": "Ghataprabha River Basin (Krishna Sub-Basin K-3)",
+        "major_river_basin": "Krishna River Basin",
+        "sub_basin": "Ghataprabha River Sub-Basin",
+        "command_area": "Ghataprabha Irrigation Project Command Area",
+        "drainage_density": "Moderate dendritic to sub-dendritic drainage pattern",
+        "explanation": "Primary natural surface drainage flows northward into the Ghataprabha River basin.",
+        "source": "K-GIS Watershed Delineation / Central Water Commission (CWC)",
+        "data_period": "Hydrological Basins of Karnataka"
+      }
+    }
+  },
+  "available_village_layers": [
+    {
+      "id": "boundary",
+      "name": "Village Boundary",
+      "enabled": true
+    },
+    {
+      "id": "lulc",
+      "name": "Land Use / Land Cover (LULC)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zones",
+      "name": "All Urban Zones (Composite)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zone1",
+      "name": "Zone 1 (High Valuation / Central)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zone2",
+      "name": "Zone 2 (Moderate-High Valuation)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zone3",
+      "name": "Zone 3 (Favorable Affordability)",
+      "enabled": true
+    },
+    {
+      "id": "urban_zone4",
+      "name": "Zone 4 (Peripheral / Economic)",
+      "enabled": true
+    },
+    {
+      "id": "soil",
+      "name": "Soil Classification Map",
+      "enabled": false
+    },
+    {
+      "id": "slope",
+      "name": "Slope Classification Map",
+      "enabled": false
+    },
+    {
+      "id": "contour_589m",
+      "name": "Elevation Contours",
+      "enabled": false
+    },
+    {
+      "id": "rainfall",
+      "name": "Rainfall Isohyets",
+      "enabled": false
+    },
+    {
+      "id": "suitability",
+      "name": "Construction Suitability (AHP)",
+      "enabled": false
+    },
+    {
+      "id": "roads",
+      "name": "Road Proximity & Corridors",
+      "enabled": false
+    },
+    {
+      "id": "waterbodies",
+      "name": "Water Bodies & Buffers",
+      "enabled": false
+    },
+    {
+      "id": "flood_risk",
+      "name": "Drainage / Flood Risk Rings",
+      "enabled": false
+    }
+  ]
+}

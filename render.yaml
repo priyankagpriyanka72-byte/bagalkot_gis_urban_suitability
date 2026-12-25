@@ -10,3 +10,9 @@ services:
         value: "False"
       - key: PORT
         value: "10000"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "4"
+      - key: GUNICORN_TIMEOUT
+        value: "120"

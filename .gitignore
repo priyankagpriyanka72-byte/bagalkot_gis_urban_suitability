@@ -4,5 +4,8 @@ __pycache__/
 .venv/
 cloudflared.exe
 *.log
-.cache/*.geojson
+bagalkot_gis_cloud_package.zip
 !data/
+!data/**
+!.cache/
+!.cache/**

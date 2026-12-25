@@ -1,0 +1,3070 @@
+
+<style>
+
+    #map {
+        /* min-height: 660px;
+         max-height: 720px;*/
+        /* width: 80%;*/
+        /*  height: 100vh;*/
+        height: 720px;
+    }
+
+    .mapheight {
+        /* min-height: 660px;
+         max-height: 720px;*/
+        /* height: 100vh;*/
+        height: 720px;
+    }
+
+    .leaflet-grab {
+        cursor: auto;
+    }
+
+    .leaflet-dragging .leaflet-grab {
+        cursor: move;
+    }
+
+    .locateBtn {
+        position: absolute;
+        top: 28em;
+        margin-left: 68%;
+        padding: 10px;
+        z-index: 400;
+        border: none;
+        background: none;
+    }
+
+    /*#DivVlgsearch {
+        position: relative;
+        z-index: 1;*/
+    /* height: 300px;*/
+    /*overflow-y: scroll;
+    }*/
+
+    .sidebar {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        /*  background-color: #111;*/
+        overflow-x: hidden;
+        transition: 0.5s;
+        padding-top: 60px;
+    }
+
+    .Sryno {
+        min-width: 100px;
+        font-size: small;
+        color: yellow;
+    }
+
+    .hissno {
+        min-width: 100px;
+        font-size: larger;
+        font-weight: bold;
+        /* color: red;*/
+        color: white;
+    }
+
+    .propno {
+        min-width: 100px;
+        font-size: small;
+        /*color: white;*/
+        color: red;
+    }
+
+    .sidebar a {
+        padding: 4px 4px 4px 32px;
+        text-decoration: none;
+        font-size: 10px;
+        color: #818181;
+        /*  display: block;*/
+        transition: 0.3s;
+    }
+
+        .sidebar a:hover {
+            color: #f1f1f1;
+        }
+
+    .sidebar .closebtn {
+        position: relative;
+        top: 0;
+        font-size: 36px;
+        margin-left: 32%;
+    }
+
+    .openbtn {
+        font-size: 20px;
+        cursor: pointer;
+        background-color: #111;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+    }
+
+        .openbtn:hover {
+            background-color: #444;
+        }
+
+    .listButton {
+        position: absolute;
+        top: 20px;
+        margin-left: 5em;
+        padding: 10px;
+        z-index: 400;
+        border: none;
+        background: none;
+    }
+
+    .BtnSelectProp {
+        border-radius: 8px;
+    }
+
+    .mapinfo {
+        margin-bottom: -4px
+    }
+
+    .leaflet-popup-content {
+        min-width: 350px
+    }
+    /* .leaflet-popup {
+         min-width: 80%
+     }*/
+
+    .DivLiveinfo {
+        width: 20%;
+        height: 20%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0.8; /* for demo purpose  */
+    }
+
+    .stack-top {
+        z-index: 9;
+        margin: 80%; /* for demo purpose  */
+    }
+
+    .container {
+        /*   width: 200px;
+         height: 200px;*/
+        position: relative;
+        /* margin: 20px;*/
+    }
+
+    .Mapbox {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        /*opacity: 0.8;*/ /* for demo purpose  */
+    }
+
+    .legenddiv {
+        border-radius: 5px;
+        background-color: black;
+        max-width: 180px;
+        border: inset;
+        /*opacity: 30%;*/
+    }
+
+    .vlgsrch {
+        /* margin-right: -3em;*/
+        max-width: 400px;
+    }
+
+    .legendbox {
+        width: 18px;
+        height: 18px;
+        float: left;
+        margin: 0 8px 0 0;
+        opacity: 0.7;
+    }
+
+    .select2-container {
+        max-width: 350px
+    }
+
+    .leaflet-clickable {
+        cursor: crosshair !important;
+    }
+    /* Change cursor when over entire map */
+    .leaflet-container {
+        cursor: help !important;
+    }
+
+    /* .leaflet-right {
+         margin-right:1em;
+     }
+    */
+
+    #image-overlay {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000; /* Adjust z-index to make sure the image is visible */
+    }
+    /* Media query for mobile devices */
+    @media (max-width: 768px) {
+        #image-overlay {
+            display: none; /* Hide the image overlay for mobile devices */
+        }
+
+        #divmobheading {
+            display: block; /* Hide the image overlay for mobile devices */
+        }
+
+        .divclsbtnsrch {
+            margin-left: 80%
+        }
+
+        #DivVlgsearch {
+            max-width: 325px;
+            /* max-height:650px*/
+        }
+
+        .autocomplete-input {
+            width: 325px;
+        }
+
+        #divvlgsrchwindow {
+            width: 325px;
+        }
+        /* #autocomplete-input:focus + .tooltip {
+             display: none;
+         }*/
+        /*#textInput:focus + #autocomplete-input[data-original-title] + .tooltip {
+             display: none;
+         }*/
+        /* #map {
+             height: 680px
+         }*/
+    }
+
+    @media (min-width: 769px) {
+        #divmobheading {
+            display: none; /* Hide the image overlay for mobile devices */
+        }
+
+        #image-overlay {
+            display: block; /* Hide the image overlay for desktop screens */
+        }
+
+        #autocomplete-input {
+            width: 400px;
+        }
+        /*  #map{
+             height:720px
+         }*/
+        /* #autocomplete-input[data-placement="right"] {
+
+         }*/
+        /* Styling for data-placement="bottom" */
+        .divclsbtnsrch {
+            margin-left: 94%
+        }
+    }
+
+    .custom-note {
+        font-size: 10px;
+        color: white;
+        background: transparent; /* Make background transparent */
+        text-shadow: 0.3px 0 0 black; /* Shadow only to the right */
+        /*text-shadow: 0.2px 0.2px 0 white, -0.2px -0.2px 0 white, -0.2px 0.2px 0 white, 0.2px -0.2px 0 white; /* Minimal white border */
+        padding: 5px;
+        border-top: 1px solid #ddd;
+    }
+</style>
+
+<link href="/BhoomiMaps/Scripts/Lib/leaflet.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/leaflet.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/leaflet.contextmenu.js"></script>
+<link href="/BhoomiMaps/Scripts/Lib/leaflet.contextmenu.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/turf.min.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/L.Geoserver.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/proj4.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/proj4leaflet.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/L.LatLng.UTM.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/leaflet.label.js"></script>
+<link href="/BhoomiMaps/Scripts/Lib/leaflet.label.css" rel="stylesheet" />
+<link href="/BhoomiMaps/Scripts/Lib/leaflet-text-icon.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/leaflet-text-icon.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/Control.Geocoder.js"></script>
+<link href="/BhoomiMaps/Scripts/Lib/Control.Geocoder.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/easy-button.js"></script>
+<link href="/BhoomiMaps/Scripts/Lib/easy-button.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/src/Leaflet.draw.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/Leaflet.Draw.Event.js"></script>
+<link rel="stylesheet" href="/BhoomiMaps/Scripts/Lib/src/leaflet.draw.css">
+<link href="/BhoomiMaps/Scripts/Lib/leaflet-sidebar.css" rel="stylesheet" />
+<script src="/BhoomiMaps/Scripts/Lib/leaflet-sidebar.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/Toolbar.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/Tooltip.js"></script>
+
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/GeometryUtil.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/LatLngUtil.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/LineUtil.Intersect.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/Polygon.Intersect.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/Polyline.Intersect.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/ext/TouchEvents.js"></script>
+
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/DrawToolbar.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Feature.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.SimpleShape.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Polyline.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Marker.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Circle.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.CircleMarker.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Polygon.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/draw/handler/Draw.Rectangle.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/spin.min.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/leaflet.spin.min.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/EditToolbar.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/EditToolbar.Edit.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/EditToolbar.Delete.js"></script>
+
+<script src="/BhoomiMaps/Scripts/Lib/src/Control.Draw.js"></script>
+
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.Poly.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.SimpleShape.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.Rectangle.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.Marker.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.CircleMarker.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/edit/handler/Edit.Circle.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/ContentToConvert.js"></script>
+<script src="/BhoomiMaps/Scripts/Lib/src/iconLayers.js"></script>
+<link href="/BhoomiMaps/Scripts/Lib/src/iconLayers.css" rel="stylesheet" />
+
+
+<div class="row">
+
+    <div id="main" class="container">
+
+        <!--<div id="sidebar" class="leaflet-sidebar collapsed">-->
+        <!-- Nav tabs -->
+        <!--<div class="leaflet-sidebar-tabs">
+        <ul role="tablist">-->
+        <!-- top aligned tabs -->
+        <!--<li><a href="#home" role="tab"><i class="fa fa-bars"></i></a></li>
+        <li class="disabled"><a href="#messages" role="tab"><i class="fa fa-envelope"></i></a></li>
+        <li><a href="#profile" role="tab"><i class="fa fa-user"></i></a></li>
+    </ul>
+
+    <ul role="tablist">-->
+        <!-- bottom aligned tabs -->
+        <!--<li><a href="#settings" role="tab"><i class="fa fa-gear"></i></a></li>
+        </ul>
+    </div>-->
+        <!-- Tab panes -->
+        <!--<div class="leaflet-sidebar-content">
+            <div class="leaflet-sidebar-pane" id="home">
+                <h1 class="leaflet-sidebar-header">
+                    sidebar-v2
+                    <div class="leaflet-sidebar-close"><i class="fa fa-caret-left"></i></div>
+                </h1>
+                <p>A responsive sidebar for mapping libraries</p>
+            </div>
+
+            <div class="leaflet-sidebar-pane" id="messages">
+                <h1 class="leaflet-sidebar-header">Messages<div class="leaflet-sidebar-close"><i class="fa fa-caret-left"></i></div></h1>
+            </div>
+
+            <div class="leaflet-sidebar-pane" id="profile">
+                <h1 class="leaflet-sidebar-header">Profile<div class="leaflet-sidebar-close"><i class="fa fa-caret-left"></i></div></h1>
+            </div>
+        </div>
+    </div>-->
+        <hidden id="btnviewMainflitrvndwStst" value="0"></hidden>
+        <div class="Mapbox" id="map"></div>
+        <div id="image-overlay">
+            <img id="BhmLogo" src="/BhoomiMaps/Scripts/Lib/images/BhmMaps.png" alt="Image Overlay" />
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<div class="modal fade" id="InfoPreviewmodal" tabindex="-1" role="dialog" aria-labelledby="DataViewModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="min-width:65%">
+        <div class="modal-content">
+
+            <div class="modal-body">
+                <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading" role="tab" id="headingFour">
+                        </div>
+                        <div class="panel-body">
+
+                            <div class="embed-responsive embed-responsive-16by9">
+                                <iframe id="Webiframe" class="embed-responsive-item" src="" allowfullscreen></iframe>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-md-12">
+                        
+
+                        <a class="btn formClosebtn dropShadowClass " style="margin-top: 0px;" href="#" aria-expanded="false" aria-controls="collapseExample" id="btnClosepdf" data-dismiss="modal">
+                            <i class="fa fa-times-circle" aria-hidden="true" style="font-size:24px"></i>
+                        </a>&nbsp;&nbsp;
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <br />
+</div>
+
+
+
+<div class="modal fade" id="MdlSizeinfor" tabindex="-1" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="exampleModalLabel2">Features information/ವೈಶಿಷ್ಟ್ಯ ಮಾಹಿತಿ</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <hidden id="hdnpolyunits" value="0"> </hidden>
+                <div class="row g-2">
+                    <div class="col mb-0">
+                        <label class="form-label" for="txtFetureType">feature Type/ವೈಶಿಷ್ಟ್ಯದ ಪ್ರಕಾರ</label>
+                        <input type="text" class="form-control" id="txtFetureType">
+                    </div>
+                    <div class="col mb-0">
+                        <label id="lblFetureExtent" class="form-label">Extent in Mts/ಮೀಟರ್‌ನಲ್ಲಿ ವಿಸ್ತಾರ</label>
+                        <input id="txtFetureExtent" type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row g-2">
+                    <div class="col mb-0">
+                        <label class="form-label" for="ddlunitconvert">Unit Converter/ಘಟಕ ಪರಿವರ್ತಕ</label>
+                        <select name="ddlunitconvert" class="form-control classWatercolor fontstandard" id="ddlunitconvert" onchange="FnUnitConverter()">
+                            <option value="0">Select</option>
+
+
+                        </select>
+                    </div>
+                    <div class="col mb-0">
+                        <label for="TxtFeturArea" class="form-label">Area/<br />ಅಳತೆ</label>
+                        <input id="TxtFeturArea" type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+    <!--<div class="modal fade" id="MdlSurveyDocViewer" tabindex="-1" aria-hidden="true" >
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Survey Document for selected Survey No/ಸರ್ವೆ ದಾಖಲೆಗಳು</h6>-->
+                    
+                    
+                    <!--<label style="float:right;color:red;font-size:small;">Click Esc button or click on map to close the window</label>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div id="divMdlSurveyDocView">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>-->
+
+<div class="modal fade" id="MdlSurveyDocViewer" tabindex="-1" role="dialog" aria-labelledby="MdlSurveyDocViewer" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle"><storng>Survey Document for selected Survey No/ಸರ್ವೆ ದಾಖಲೆಗಳು </storng><span id="lbl_ackno"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="row">
+                        <div id="divMdlSurveyDocView">
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+    <script>
+    var rghtmnu = [];
+    var GeoSever = 'http://192.168.0.163:8080/geoserver';
+    var BaseUrl = '../Bhoomimaps/'
+    var map = L.map('map', {
+        zoomControl: false,
+        contextmenu: true,
+        contextmenuWidth: 220,
+
+    });
+    map.attributionControl.setPrefix('Bhoomi Monitoring Cell')
+    var DistLyr = new L.FeatureGroup();
+    var TlkLyr = new L.FeatureGroup();
+    var HoblLyr = new L.FeatureGroup();
+    var VlgLyr = new L.FeatureGroup();
+    var SurveyBoundLyr = new L.FeatureGroup();
+    var HissaBoundLyr = new L.FeatureGroup();
+    var locationgroup = new L.FeatureGroup();
+    var DrawnPointPolys = new L.FeatureGroup();
+    var PropertyLayer = new L.FeatureGroup();
+    var PropHissaLayer = new L.FeatureGroup();
+    var PropertyLayer = new L.FeatureGroup();
+    var SelectedPolygroup = new L.FeatureGroup();
+    var DrawControler; var preventMapClick = false;
+
+
+
+
+
+
+
+    // raw buffer boundry box drawn by mujeeb
+    var karnatakaBoundary = {
+        "type": "Polygon",
+        "coordinates": [            [
+                [77.2998, 18.6358], [77.7502, 18.3023], [77.6623, 15.9930], [77.2338, 15.8345], [77.2558, 15.0509], [76.9702, 14.6367], [77.5744, 14.3495], [78.3435, 13.8274],
+                [78.7060, 13.1971], [78.4478, 12.8118], [77.9919, 12.6939], [77.6898, 12.5492], [77.7008, 12.2702], [77.8601, 12.1574], [77.6513, 11.8458], [77.0745, 11.6360],
+                [76.5966, 11.5284], [76.1901, 11.7436], [75.7781, 11.9318], [75.3771, 12.2648], [75.0585, 12.5920], [74.8498, 12.6939], [74.5532, 13.5285], [74.0368, 14.8173],
+                [74.2126, 15.3053], [74.1412, 15.5595], [74.0313, 15.7182], [74.2950, 16.0774], [74.1851, 16.5256], [74.2950, 16.6625], [74.8992, 17.0357], [75.1245, 17.1040],
+                [75.4156, 17.2667], [75.6079, 17.5340], [76.1022, 17.5131], [77.2998, 18.6358]
+            ]
+        ]
+    };
+
+    var karnatakaPolygon = turf.polygon(karnatakaBoundary.coordinates);
+    // 10 km buffer around Karnataka's boundary
+    var bufferedPolygonView = turf.buffer(karnatakaPolygon, 150, { units: 'kilometers' });
+    var bufferedPolygonSearch = turf.buffer(karnatakaPolygon, 1, { units: 'kilometers' });
+    var bufferedBoundsView = L.geoJSON(bufferedPolygonView).getBounds();
+    var bufferedBoundsSearch = L.geoJSON(bufferedPolygonSearch).getBounds();
+  /*  map.setMaxBounds(bufferedBounds);*/
+
+    var LegendSearchVlg = L.control({ position: "topleft", bubblingMouseEvents: false });
+    LegendSearchVlg.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "vlgsrch");
+        div.innerHTML += ' <div id="DivVlgsearch" > </div > ';
+
+        //div.innerHTML += '<lable style="color:white;"> Ex: Village,Hobli,Taluk,District </lable>';
+        //div.innerHTML += '<input type="text" id="autocomplete-input" placeholder="Start typing...">';
+        //div.innerHTML += ' <div id="autocomplete-results"></div>';
+        //div.innerHTML += '<select id="slctvlg2" style="display: none;">   </select>';
+        //div.innerHTML += ' <select  id="slctvlg2" hidden onchange="FnStartsVlgSearch(this);" class="js-example-basic-single" name="state"><option value="-1">Please wait..</option>   </select > ';
+        return div;
+    };
+    LegendSearchVlg.addTo(map);
+    //var LegendMapHead = L.control({ position: "topright", bubblingMouseEvents: false });
+    //LegendMapHead.onAdd = function (map) {
+    //    var div = L.DomUtil.create("div", "");
+    //    div.innerHTML += ' <div id="DivMapHead" style="margin-right:-1em;margin-bottom:-1em;margin-top:-2em;pading-top:1em" > </div > ';
+
+    //    return div;
+    //};
+    //LegendMapHead.addTo(map);
+
+    var sidebar = L.control.sidebar({
+        autopan: false,       // whether to maintain the centered map point when opening the sidebar
+        closeButton: true,    // whether t add a close button to the panes
+        container: 'sidebar', // the DOM container or #ID of a predefined sidebar container that should be used
+        position: 'left',     // left or right
+    })  //.addTo(map);
+
+
+    var customNote = L.control({ position: 'bottomright' });
+
+    customNote.onAdd = function (map) {
+        var div = L.DomUtil.create('div', 'custom-note');
+        div.innerHTML = `
+                <b>Note:</b>This information is only for viewing purpose and not for legal purpose.<br>
+                <b>ಸೂಚನೆ:</b>ಈ ಮಾಹಿತಿಯು ವೀಕ್ಷಣೆಯ ಉದ್ದೇಶಕ್ಕಾಗಿ ಮಾತ್ರವೇ ಹೊರತು ಕಾನೂನು ಉದ್ದೇಶಕ್ಕಾಗಿ ಅಲ್ಲ.`;
+        return div;
+    };
+
+    customNote.addTo(map);
+
+    var LegendMapUser = L.control({ position: "topright", bubblingMouseEvents: false });
+    LegendMapUser.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "");
+        div.innerHTML += ' <div id="Divlogeduser" style="margin-right:-1.5em;margin-bottom:-1em;margin-top:-2em;" > </div > ';
+
+        return div;
+    };
+    LegendMapUser.addTo(map);
+
+    var LegendDropdown = L.control({ position: "topleft", bubblingMouseEvents: false });
+    LegendDropdown.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "");
+
+        /*div.innerHTML += ' <div id="DivSideBarwindow" style="max-width:500px" class="row"> </div > ';*/
+        div.innerHTML += ' <div id="DivSideBarwindow"  class="row" style="max-height:90vh; overflow-y: auto;" > </div > ';
+
+        return div;
+    };
+    /*LegendDropdown.addTo(map);*/
+
+    var legenddistinfo = L.control({ position: "bottomright" });
+
+    legenddistinfo.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "legend legenddiv");
+
+        div.innerHTML += ' <label style="text-align:justify;color:white">Legends</label> <br/>';
+        div.innerHTML += '<span style="color: #edf584"><b>District : </b></span><span style="color: #edf584" id="spninfDist"></span><br>';
+        div.innerHTML += '<span style="color: #6298f0"><b>Taluk : </b></span><span  style="color: #6298f0" id="spninftaluk"></span><br>';
+        div.innerHTML += '<span style="color: #62f0d3"><b>Hobli : </b></span><span style="color: #62f0d3" id="spninfhobli"></span><br>';
+        div.innerHTML += '<span style="color: #f272f2"><b>Village : </b></span><span style="color: #f272f2" id="spninfvillage"></span><br>';
+        return div;
+    };
+
+    var html = "<div style='overflow:auto; max-height:320px'>";
+
+    html += "<h4>ನಕ್ಷೆಯನ್ನು ಬಳಸುವ ವಿಧಾನ /Procedure for Using Map </h4> <hr/>";
+    html += " <p class='mapinfo'> ಕೆಳಗಿನ ವಿಧಾನಗಳ ಮೂಲಕ ನೀವು ಸಮೀಕ್ಷೆ ಸಂಖ್ಯೆ ವಿವರಗಳನ್ನು ಪಡೆಯಬಹುದು / By Below Methods You can get Survey Number details  </p>";
+    html += " <p class='mapinfo'>1) ಗ್ರಾಮದ ಹೆಸರನ್ನು ಹುಡುಕುವ ಮೂಲಕ/ By Searching village name </p>";
+    html += " <p class='mapinfo'>2) ವಿಸ್ತೃತ ಹುಡುಕಾಟದಲ್ಲಿ ಗ್ರಾಮದ ಹೆಸರನ್ನು ಆಯ್ಕೆ ಮಾಡುವ ಮೂಲಕ/ By selecting village name in Advance Search </p>";
+    html += "<p class='mapinfo'>3) ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಈ ಪ್ರದೇಶಕ್ಕೆ ನಕ್ಷೆಯನ್ನು ಪಡೆಯಿರಿ  ಆಯ್ಕೆ ಮಾಡಿ /Right click and select Get Map for this Area </p>";
+/*    html += " <p class='mapinfo'>3) ನಕ್ಷೆಯಲ್ಲಿ ಡಬಲ್ ಕ್ಲಿಕ್ ಮಾಡುವ ಮೂಲಕ/ By Double Clicking on Map </p>";*/
+
+
+    var InfoPopup = L.popup().setContent(html);
+
+    var contextMenuItems=[{
+        text: 'Show coordinates',
+        callback: showCoordinates
+    }, {
+        text: 'Center map here',
+        callback: centerMap
+    }]
+
+    var vistorcout = L.control({ position: "bottomleft" });
+    vistorcout.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "");
+
+        div.innerHTML += ' <span id="visitorCounter" class="visitor-counter"  >🖥️🚶🏻⋮ 3819343  </span>';
+
+        return div;
+    };
+
+    $(document).ready(function () {
+
+        FnGetVillageSearch();
+        /* $('#slctvlg2').select2();*/
+        FnGetMapViewHeading();
+
+        FnGetLogeduserdetails();
+        legenddistinfo.addTo(map);
+        vistorcout.addTo(map);
+        setTimeout(function () { map.invalidateSize() }, 1000);
+
+        fnBindListOfVillages()
+         //stoped live location 
+        //Getlvlatlong();
+
+        LoadBaselayers();
+
+        FnGetInfoViewer()
+
+
+        setPlacementAttribute();
+
+        //map.on('dblclick', function (position) {
+        //    if (!bufferedBoundsSearch.contains(position.latlng)) {
+        //        // The clicked location is outside Karnataka,
+        //        Swal.fire({
+        //            title: "Please Search Within Karnataka State Boundary",
+
+        //        });
+        //    } else {
+        //        // The clicked location is within Karnataka
+        //        viewpointerPosition(position.latlng);
+        //    }
+        //});
+
+      /*  setPlacementAttribute();*/
+
+        var elmentDivVlgsearch = document.getElementById('DivVlgsearch');
+        elmentDivVlgsearch.addEventListener('dblclick', function (event) {
+            event.stopPropagation(); // Prevent propagation to the map
+
+        });
+        var elmentDivDivlogeduser = document.getElementById('Divlogeduser');
+        elmentDivDivlogeduser.addEventListener('dblclick', function (event) {
+            event.stopPropagation(); // Prevent propagation to the map
+
+        });
+        
+
+        elmentDivVlgsearch.addEventListener('mouseenter', function () {
+            toggleMapZoom(false);
+        });
+        elmentDivVlgsearch.addEventListener('mouseleave', function () {
+            toggleMapZoom(true);
+        });
+
+        //elmentDivVlgsearch.addEventListener('wheel', function (e) {
+        //    if (elmentDivVlgsearch.scrollHeight > elmentDivVlgsearch.clientHeight) {
+        //        // Prevent the default map scroll behavior
+        //        e.preventDefault();
+        //        e.stopPropagation();
+        //    }
+        //});
+
+        //updateContentHeight();
+
+        //// Call the function on window resize
+        //window.addEventListener('resize', updateContentHeight);
+        setTimeout(function () { map.spin(false); }, 3500);
+
+
+    });
+
+
+    function updateContentHeight() {
+        var mapHeight = document.getElementById('map').offsetHeight;
+        var contentDiv = document.getElementById('DivVlgsearch');
+        contentDiv.style.height = (mapHeight * 0.8) + 'px'; // Set content div height to 80% of map height
+    }
+
+
+    function toggleMapZoom(enabled) {
+
+        if (enabled) {
+            map.scrollWheelZoom.enable();
+            map.dragging.enable();
+            map.doubleClickZoom.enable();
+        } else {
+            map.scrollWheelZoom.disable();
+            map.dragging.disable();
+            map.doubleClickZoom.disable();
+        }
+
+    }
+
+    function showCoordinates(e) {
+        /*debugger*/
+        /*alert(e.latlng.lat)*/
+        var title = "Latitude/ಅಕ್ಷಾಂಶ :" + e.latlng.lat + "<br/> Longitude/ರೇಖಾಂಶ:" + e.latlng.lng;
+        const popup = L.popup()
+            .setLatLng(e.latlng)
+            .setContent(title)
+            .openOn(map);
+        //Swal.fire({
+        //    title: "Latitude/ಅಕ್ಷಾಂಶ :" + e.latlng.lat + ", Longitude/ರೇಖಾಂಶ:" + e.latlng.lng,
+
+        //});
+      /*  alert(e.latlng);*/
+    }
+
+    function SearchfrmContext(position) {
+        if (!bufferedBoundsSearch.contains(position.latlng)) {
+            // The clicked location is outside Karnataka,
+            //Swal.fire({
+            //    title: "Please Search Within Karnataka State Boundary",
+
+            //});
+            showToast("info", "Please Search Within Karnataka State Boundary");
+
+        } else {
+            // The clicked location is within Karnataka with 100km buffer
+            viewpointerPosition(position.latlng);
+        }
+
+    }
+    function HowtouseContext(position) {
+        InfoPopup.setLatLng(map.getCenter()).openOn(map);
+
+    }
+
+    function centerMap(e) {
+        map.panTo(e.latlng);
+    }
+
+    function LoadBaselayers() {
+
+        var baselat = 12.97979;
+        var baselong = 77.59072;
+
+        var Satellite = L.tileLayer('http://mt0.google.com/vt/lyrs=s&hl=en&x={x}&y={y}&z={z}', {
+            maxZoom: 22,
+            attribution: '&copy; <a href="https://www.google.com/maps">GoogleMaps</a> ',
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+
+        });
+
+        var Roadmap = L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            maxZoom: 22,
+            attribution: '&copy; <a href="https://www.google.com/maps">GoogleMaps</a>',
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+
+        });
+        var GoogleMaps = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            maxZoom: 22,
+            attribution: '&copy; <a href="https://www.google.com/maps">GoogleMaps</a> ',
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+
+        }).addTo(map);
+        //var Terrain = L.tileLayer('http://mt0.google.com/vt/lyrs=p&hl=en&x={x}&y={y}&z={z}', {
+        //    maxZoom: 22,
+        //    attribution: '&copy; <a href="https://www.google.com/maps">GoogleMaps</a>|&copy; <a href="#">Bhoomi Monitoring Cell</a> ',
+        //    subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+
+        //});
+        L.control.scale().addTo(map);
+
+        var baseLayers = {
+            "Satellite": Satellite,
+               "GoogleMaps": GoogleMaps,
+             "Roadmap": Roadmap,
+           /* "Terrain": Terrain*/
+        };
+        var overlays = {
+            "District/ಜಿಲ್ಲೆ": DistLyr,
+            "Taluk/ತಾಲೂಕು": TlkLyr,
+            "Hobli/ಹೋಬಳಿ": HoblLyr,
+            "Village/ಗ್ರಾಮ": VlgLyr,
+            "VillageSurvey/ಗ್ರಾಮಸರ್ವೆ": SurveyBoundLyr
+        };
+        L.control.layers(baseLayers, overlays, { position: 'bottomright' }).addTo(map);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        //var geocodelatlong = L.Control.geocoder({
+        //    geocoder: L.Control.Geocoder.Google(),
+        //    position: 'bottomright',
+        //    placeholder: "Search Area/PinCode",
+        //    geocodingQueryParams: {
+        //        region: 'IN' // Use the region parameter to restrict to India
+        //    }
+
+        //    /* collapsed: false,*/
+
+        //}).addTo(map);
+
+        //L.easyButton('<img src="' + BaseUrl + 'Scripts/Lib/images/info.jpg" title="How to Use Map/ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಬಳಸುವುದು" style="width:18px;margin-top:4px">', function (btn, map) {
+
+        //    InfoPopup.setLatLng(map.getCenter()).openOn(map);
+
+        //}, { position: 'topright' }).addTo(map);
+        var infoButton = L.easyButton(
+            '<img src="' + BaseUrl + 'Scripts/Lib/images/info.jpg" title="How to Use Map/ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಬಳಸುವುದು" style="width:18px;margin-top:4px">',
+            function (btn, map) {
+                InfoPopup.setLatLng(map.getCenter()).openOn(map);
+            },
+            { position: 'topright' }
+        ).addTo(map);
+
+        // Prevent map dragging when clicking the button
+        L.DomEvent.disableClickPropagation(infoButton.button);
+
+        L.easyButton('<img src="' + BaseUrl + 'Scripts/Lib/images/Locateme.gif" title="Locate Me on Map/ನಕ್ಷೆಯಲ್ಲಿ ನನ್ನನ್ನು ಪತ್ತೆ ಮಾಡಿ" style="width:18px">', function (btn,map) {
+            Getlvlatlong();
+        },{ position: 'topright' }).addTo(map);
+
+        map.addLayer(DrawnPointPolys);
+
+        map.addControl(new L.Control.Draw({
+            edit: {
+                featureGroup: DrawnPointPolys,
+                edit: false
+            },
+            draw: {
+
+                poly: {
+                    title: 'Draw Line/\u0CB0\u0CC7\u0C95\u0CC6\u0CAE\u0CC6\u0CB0\u0CCD\u0CA8\u0CC1 \u0C8E\u0CB3\u0CC6\u0CAA\u0CCD\u0CB3\u0CBF',
+                    allowIntersection: false,
+                    //shapeOptions: {
+                    //    color: '#6e57f3'
+                    //    /*, weight: 10*/
+                    //},  showLength: true,
+
+                },
+
+                polygon: {
+                    title: 'Draw Polygon/\u0CAC\u0CB9\u0CC1\u0CB9\u0CCD\u0CB0\u0CCD\u0C9C\u0CBE\u0C95\u0CC3\u0CA4\u0CBF\u0CA8\u0CCD\u0CA8\u0CC1 \u0CB0\u0C9A\u0CBF\u0CB8\u0CC2',
+                    allowIntersection: false, // Restricts shapes to simple polygons
+                    drawError: {
+                        color: '#b00404', // Color the shape will turn when intersects
+                        message: '<strong>Error!<strong> you can\'t draw that with Self Intersection!'
+                    },
+                    showArea: true,
+                    feet: false, nauticalMile: false, yards: false
+                    //shapeOptions: {
+                    //    color: '#f3ee57'
+
+                    //},
+
+                },
+                circle: false,
+                rectangle: false,
+                circlemarker: false,
+                marker: false
+
+            }
+            , position: 'bottomright'
+        }));
+
+        map.on(L.Draw.Event.CREATED, function (event) {
+
+            var layer = event.layer;
+            var type = event.layerType
+            var Tid = 0
+            var length = 0; var polyArea = 0; Latlong = 0;
+            if (type === 'polyline') {
+                var coords = layer.getLatLngs();
+                length = 0;
+                for (var i = 0; i < coords.length - 1; i++) {
+                    length += coords[i].distanceTo(coords[i + 1]);
+                }
+
+                Tid=1
+            }
+            if (type === 'polygon') {
+                polyArea = 0
+                polyArea = L.GeometryUtil.geodesicArea(layer.getLatLngs()[0]);
+                Tid = 2
+            }
+            if (type === 'marker') {
+                Latlong = layer._latlng
+                viewpointerPosition(Latlong);
+                Tid = 3
+            }
+            layer.layerType = type;
+            layer.length = length;
+            layer.polyArea = polyArea;
+            layer.Latlong = Latlong;
+            layer.Tid = Tid;
+
+            layer.on("click", function (e) { FnSelectDrawonmap(e, event.layer._leaflet_id); L.DomEvent.stopPropagation(e); })
+            DrawnPointPolys.addLayer(layer);
+        })
+
+        //L.easyButton('<img src="' + BaseUrl + 'Scripts/Lib/images/filter.gif" title="Search the Survey No/ಸರ್ವೆ ಸಂಖ್ಯೆಯನ್ನು ಹುಡುಕಿ" style="width:30px;margin-left: -6px;">', function (btn, map) {
+        //    /*  fnBindDistrict()*/
+        //    /*   $("#btnSyNserachvwr").click()*/
+        //    fnopensrmenu();
+        //    $("#btndropdownsearch").click()
+
+        //}, { position: 'topright' }).addTo(map);
+        //console.log("2SET19")
+        map.setView([baselat, baselong], 17);
+
+        map.setMaxBounds(bufferedBoundsView);
+
+        map.contextmenu.addItem({ text: 'Show coordinates/ನಿರ್ದೇಶಾಂಕಗಳು', callback: showCoordinates });
+        map.contextmenu.addItem({ text: 'Get Map for This Area /ಈ ಪ್ರದೇಶಕ್ಕೆ ನಕ್ಷೆಯನ್ನು ಪಡೆಯಿರಿ', callback: SearchfrmContext });
+        map.contextmenu.addItem({ text: 'Read how to use the map /ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಬಳಸುವುದು ಎಂಬುದನ್ನು ಓದಿ ', callback: HowtouseContext });
+       /* map.contextmenu.addItem({ text: 'Center map here/ನಕ್ಷೆಯನ್ನು ಇಲ್ಲಿ ಕೇಂದ್ರೀಕರಿಸಿ', callback: centerMap });*/
+
+    }
+
+    function Getlvlatlong() {
+        //debugger
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(viewPosition, LocationError);
+        } else {
+            x.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function viewPosition(position) {
+        debugger
+        try {
+            fncleardetails()
+            locationgroup.clearLayers();
+            const markerIcon = L.icon({
+
+                iconSize: [100, 100],
+                //iconAnchor: [10, 41],
+                //popupAnchor: [2, -40],
+                // specify the path here
+                /*    iconUrl: BaseUrl + "Scripts/Lib/images/pointer.gif",*/
+                iconUrl: BaseUrl + "Scripts/Lib/images/pointer.gif",
+
+                /*shadowUrl: "https://unpkg.com/leaflet@1.5.1/dist/images/marker-shadow.png"*/
+            });
+            L.marker(
+                [position.coords.latitude, position.coords.longitude],
+                {
+                    /*draggable: true, // Make the icon dragable*/
+                    title: "User Location/ಬಳಕೆದಾರರ ಸ್ಥಳ", // Add a title
+                    /* opacity: 0.5,*/
+                    icon: markerIcon // here assign the markerIcon var
+                } // Adjust the opacity
+            ).addTo(locationgroup);
+            map.addLayer(locationgroup);
+            //console.log("SET3")
+            map.setView([position.coords.latitude, position.coords.longitude], 17);
+            var UTM = toUTM(position.coords.latitude, position.coords.longitude);
+            Fn_DistOnLatLong(position.coords.latitude, position.coords.longitude, UTM)
+            Fn_TalukOnLatLong(position.coords.latitude, position.coords.longitude, UTM)
+            Fn_HobliOnLatLong(position.coords.latitude, position.coords.longitude, UTM)
+            Fn_VillageOnLatLong(position.coords.latitude, position.coords.longitude, UTM)
+            FnGetVlgSurveyBound()
+            setTimeout(map.spin(false), 1000)
+        }
+        catch {
+            Sweetalert("info", "Location access is disabled please enable the location access in browser.");
+            //alert("Location is Not enabled Please enable the Location")
+        }
+    }
+
+
+
+    function LocationError(error) {
+        //debugger
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+
+                Sweetalert("info", "Location access is disabled please enable the location access in browser.");
+               // alert("Location access is disabled please enable the location access in browser.")
+                break;
+            case error.POSITION_UNAVAILABLE:
+                Sweetalert("info", "Location information is unavailable.");
+               // alert("Location information is unavailable.")
+                break;
+            case error.TIMEOUT:
+                Sweetalert("info", "The request to get user location timed out.");
+               // alert("The request to get user location timed out.")
+                break;
+            case error.UNKNOWN_ERROR:
+                Sweetalert("info", "An unknown error occurred..");
+                //alert("An unknown error occurred.")
+                break;
+        }
+    }
+
+
+    function toUTM(lat, lon) {
+        var rUTM = [];
+        var ll = L.latLng(lat, lon);
+        var utm = ll.utm();
+        var OPoint = "POINT (" + utm.x + " " + utm.y + ")"
+        rUTM.push(utm);
+        rUTM.push(OPoint);
+        return rUTM;
+
+    }
+
+    function FnSelectDrawonmap(ev, layerid) {
+
+        $('#hdnpolyunits').val(0);
+        $('#TxtFeturArea').val('');
+        //var ddlunit = $('#ddlunitconvert').empty();
+        //ddlunit.empty();
+        $('#ddlunitconvert').empty()
+        var layerType = ev.target.layerType;
+        var length = ev.target.length;
+        var Tid = ev.target.Tid;
+        var polyArea = ev.target.polyArea;
+        $('#txtFetureType').val(layerType);
+        if (Tid == 1) {
+            $('#lblFetureExtent').text('Extent in Mts/ಮೀಟರ್‌ನಲ್ಲಿ ವಿಸ್ತಾರ');
+
+            let pl = length.toFixed(2);
+            $('#txtFetureExtent').val(pl);
+            $('#hdnpolyunits').val(pl);
+            $('#ddlunitconvert').append('<option value="2">Meters/ಮೀಟರ್ಗಳು</option>');
+            $('#ddlunitconvert').append('<option value="1">Feets/ಅಡಿಗಳು</option>');
+
+        }
+        if (Tid == 2) {
+            $('#lblFetureExtent').text('Extent in SqMts/ಚದರ ಮೀಟರ್‌ನಲ್ಲಿ ವಿಸ್ತಾರ');
+
+            let Pl = polyArea.toFixed(2);
+            $('#txtFetureExtent').val(Pl);
+            $('#hdnpolyunits').val(Pl);
+            $('#ddlunitconvert').append('<option value="4">Square Meters/ಚದರ ಮೀಟರ್ಗಳು</option>');
+            $('#ddlunitconvert').append('<option value="3">Square Feets/ಚದರ ಅಡಿಗಳು</option>');
+
+        }
+
+
+
+        $('#MdlSizeinfor').modal('show');
+    };
+
+    function FnUnitConverter() {
+
+        var ddlunit = $('#ddlunitconvert').val();
+        var Parea = $('#hdnpolyunits').val();
+        var result = 0;
+        if (ddlunit == 1) {
+            result = Parea * 3.28084;
+            $('#TxtFeturArea').val(result);
+        }
+       else if (ddlunit == 2) {
+           /* result = Parea * 3.28084;*/
+            $('#TxtFeturArea').val(Parea);
+        }
+        else if (ddlunit == 3) {
+            result = Parea * 10.7639;
+            $('#TxtFeturArea').val(result);
+        }
+        else  if (ddlunit == 4) {
+            /*  result = Parea * 10.7639;*/
+            $('#TxtFeturArea').val(Parea);
+        }
+        else {
+            $('#TxtFeturArea').val('');
+        }
+    }
+
+    function Fn_VillageOnLatLong(lat, long, UTM) {
+        map.spin(true, { radius: 40, color: '#ff0000' });
+        VlgLyr.clearLayers();
+        var fd = new FormData();
+        fd.append("Lat", lat);
+        fd.append("Long", long);
+        fd.append("pointx", UTM[0].x);
+        fd.append("pointy", UTM[0].y);
+        fd.append("Opoint", UTM[1]);
+        fd.append("Boundary", 'V');
+        $('#progress').show();
+        setTimeout(function () {
+
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetVlgOnLatLong',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                    //console.log("L4")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color: '#f272f2', fillColor: 'transparent' });
+                    VlgLyr.addLayer(multipolygonLayer);
+                    map.addLayer(VlgLyr);
+                    $('#spninfvillage').text(data[0].vlgname)
+
+                    var vlgcode = data[0].BhoVlg
+                    var lgdcode = data[0].vlglgdcode
+
+
+                    if (vlgcode == 0 || vlgcode == null || vlgcode == "") {
+                      /*  console.log(vlgcode)*/
+                        fnBindVlg(0,0,0,0)
+                    }
+                    else {
+
+                        //var vlg
+                        //try { vlg = Number(vlgcode) }
+                        //catch { vlg = vlgcode }
+                        /*  console.log(vlg)*/
+                        //fnBindVlg(0, 0, 0, parseInt(vlg, 10));
+                        vlg = vlgcode + '_' + lgdcode
+                        //console.log(vlg)
+                        fnBindVlg(0, 0, 0, vlg);
+
+                        currentVlgValue = vlg;
+                    }
+
+                    map.spin(false);
+                }
+                else {
+
+                    Sweetalert("warning", "Village Details Not available for this location OR Unable to Fetch Village Layer Please try Again");
+
+                   // alert("Village Details Not Avalible for this location OR Unable to Fetch Village Layer Please try Again")
+                    map.spin(false);
+                }
+                map.spin(false);
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function Fn_VillageOnCode(Dist, Tlk, hbl, vlg) {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+         VlgLyr.clearLayers();
+         var fd = new FormData();
+         fd.append("District", Dist);
+         fd.append("Taluk", Tlk);
+         fd.append("Hobli", hbl);
+         fd.append("Village", vlg);
+        $('#progress').show();
+        setTimeout(function () {
+
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetVlgOnBhoCode',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                    //console.log("C4")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color: '#f272f2', fillColor: 'transparent' });
+                    VlgLyr.addLayer(multipolygonLayer);
+                    map.addLayer(VlgLyr);
+                    //map.fitBounds(multipolygonLayer.getBounds())
+                    $('#spninfvillage').text(data[0].vlgname)
+                    map.spin(false);
+
+                }
+                else {
+
+                    Sweetalert("warning", "Village Details Not available for this location OR Unable to Fetch Village Layer Please try Again");
+                   // alert("Village Details Not Avalible for this location OR Unable to Fetch Village Layer Please try Again")
+                    map.spin(false);
+                }
+                map.spin(false);
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+
+            $("#progress").hide();
+        }, 10);
+
+    }
+
+    function Fn_HobliOnLatLong(lat, long, UTM) {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        HoblLyr.clearLayers();
+        var fd = new FormData();
+        fd.append("Lat", lat);
+        fd.append("Long", long);
+        fd.append("pointx", UTM[0].x);
+        fd.append("pointy", UTM[0].y);
+        fd.append("Opoint", UTM[1]);
+        fd.append("Boundary", 'H');
+        $('#progress').show();
+        setTimeout(function () {
+
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetHobliOnLatLong',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                   // console.log("L3")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color:'#62f0d3', fillColor: 'transparent' });
+                    HoblLyr.addLayer(multipolygonLayer);
+                    map.addLayer(HoblLyr);
+                    $('#spninfhobli').text(GeoJson.features[0].HobliName)
+                    map.spin(false);
+                    fnBindHobli(0, 0, Number(GeoJson.features[0].HobliCode))
+
+                }
+                else {
+
+                    Sweetalert("warning", "Hobli Details Not Avalible for this location OR Unable to Fetch Hobli Layer Please try Again");
+                    //alert("Hobli Details Not Avalible for this location OR Unable to Fetch Hobli Layer Please try Again")
+                    map.spin(false);
+                }
+                map.spin(false);
+            },
+            failure: function (msg) {
+                alert(msg);
+            }
+        });
+
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function Fn_HobliOnCode(Dist, Tlk, hbl) {
+
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        HoblLyr.clearLayers();
+        var fd = new FormData();
+        fd.append("District", Dist);
+        fd.append("Taluk", Tlk);
+        fd.append("Hobli", hbl);
+        $('#progress').show();
+        setTimeout(function () {
+
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetHobliOnBhoCode',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                   // console.log("C3")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color:'#62f0d3', fillColor: 'transparent' });
+                    HoblLyr.addLayer(multipolygonLayer);
+                    map.addLayer(HoblLyr);
+                   // map.fitBounds(multipolygonLayer.getBounds())
+                    $('#spninfhobli').text(GeoJson.features[0].HobliName)
+                    map.spin(false);
+                }
+                else {
+
+                    Sweetalert("warning", "Hobli Details Not Avalible for this location OR Unable to Fetch Hobli Layer Please try Again");
+                    //alert("Hobli Details Not Avalible for this location OR Unable to Fetch Hobli Layer Please try Again")
+
+                    map.spin(false);
+                }
+
+                map.spin(false);
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function Fn_TalukOnLatLong(lat, long, UTM) {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+          TlkLyr.clearLayers();
+          var fd = new FormData();
+          fd.append("Lat", lat);
+          fd.append("Long", long);
+          fd.append("pointx", UTM[0].x);
+          fd.append("pointy", UTM[0].y);
+          fd.append("Opoint", UTM[1]);
+          fd.append("Boundary", 'T');
+        $('#progress').show();
+        setTimeout(function () {
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetTalukOnLatLong',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                   // console.log("L2")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color:'#6298f0',fillColor: 'transparent' });
+                    TlkLyr.addLayer(multipolygonLayer);
+                    map.addLayer(TlkLyr);
+                    $('#spninftaluk').text(GeoJson.features[0].TalukName)
+                    /* console.log(GeoJson.features[0])*/
+
+                    fnBindTaluk(0, parseInt(GeoJson.features[0].TalukCode, 10));
+                    map.spin(false);
+
+
+                }
+                else {
+                    Sweetalert("warning", "Taluk Details Not Avalible for this location OR Unable to Fetch Taluk Layer Please try Again");
+                    //alert("Taluk Details Not Avalible for this location OR Unable to Fetch Taluk Layer Please try Again")
+                    map.spin(false);
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function Fn_TalukOnCode(Dist, Tlk) {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        TlkLyr.clearLayers();
+        var fd = new FormData();
+        fd.append("District", Dist);
+        fd.append("Taluk", Tlk);
+        $('#progress').show();
+        setTimeout(function () {
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetTalukOnBhoCode',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                    //console.log("C2")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color:'#6298f0',fillColor: 'transparent' });
+                    TlkLyr.addLayer(multipolygonLayer);
+                    map.addLayer(TlkLyr);
+                   // map.fitBounds(multipolygonLayer.getBounds())
+                    $('#spninftaluk').text(GeoJson.features[0].TalukName)
+                    map.spin(false);
+                }
+                else {
+
+                    Sweetalert("warning", "Taluk Details Not Avalible for this location OR Unable to Fetch Taluk Layer Please try Again");
+                    //alert("Taluk Details Not Avalible for this location OR Unable to Fetch Taluk Layer Please try Again")
+                    map.spin(false);
+
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function Fn_DistOnLatLong(lat, long, UTM) {
+        $('#spninfDist').text('')
+        $('#spninftaluk').text('')
+        $('#spninfhobli').text('')
+        $('#spninfvillage').text('')
+         map.spin(true, { radius: 40, color: '#ff0000' });
+          DistLyr.clearLayers();
+          var fd = new FormData();
+          fd.append("Lat", lat);
+          fd.append("Long", long);
+          fd.append("pointx", UTM[0].x);
+          fd.append("pointy", UTM[0].y);
+          fd.append("Opoint", UTM[1]);
+          fd.append("Boundary", 'D');
+        $('#progress').show();
+        setTimeout(function () {
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetDistOnLatLong',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" && result != "" && result.length > 7) {
+
+                    ///console.log("L1")
+
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+
+                    multipolygonLayer = L.geoJSON(GeoJson, { color: '#edf584',fillColor: 'transparent' });
+                    DistLyr.addLayer(multipolygonLayer);
+                    map.addLayer(DistLyr);
+                    $('#spninfDist').text(GeoJson.features[0].DistrictName)
+                    //console.log(GeoJson.features[0].DistrictCode)
+                    map.spin(false);
+                    fnBindDistrict(GeoJson.features[0].DistrictCode)
+
+                }
+                else {
+                    Sweetalert("warning", "District Details Not Avalible for this location OR Unable to Fetch District Layer Please try Again");
+                    //alert("District Details Not Avalible for this location OR Unable to Fetch District Layer Please try Again")
+                    map.spin(false);
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function Fn_DistOnCode(Dist) {
+        map.spin(true, { radius: 40, color: '#ff0000' });
+
+        $('#spninfDist').text('')
+        $('#spninftaluk').text('')
+        $('#spninfhobli').text('')
+        $('#spninfvillage').text('')
+        DistLyr.clearLayers();
+        var fd = new FormData();
+        fd.append("District", Dist);
+        $('#progress').show();
+        setTimeout(function () {
+
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetDistOnBhoCode',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                //console.log("district oul length")
+                //console.log(result.length)
+                if (result != "Nodata" && result != "" && result.length > 7) {
+                    //console.log("C1")
+                    var data = JSON.parse(result);
+                    var multipolygonLayer
+                    var GeoJson = JSON.parse(data[0].GeoJson);
+                    multipolygonLayer = L.geoJSON(GeoJson, { color: '#edf584',fillColor: 'transparent' });
+                    DistLyr.addLayer(multipolygonLayer);
+                    map.addLayer(DistLyr);
+                    //map.fitBounds(multipolygonLayer.getBounds())
+                    map.spin(false);
+                    $('#spninfDist').text(GeoJson.features[0].DistrictName)
+
+                }
+                else {
+
+                    Sweetalert("warning", "District Details Not Avalible for this location OR Unable to Fetch District LayerPlease try Again");
+                    //alert("District Details Not Avalible for this location OR Unable to Fetch District Layer Please try Again")
+                    map.spin(false);
+                }
+                map.spin(false);
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+
+        $("#progress").hide();
+    }, 10);
+        }
+
+    function viewpointerPosition(latlng) {
+      /*  $('#divDetailInfoOnSurveyNo').empty();*/
+        locationgroup.clearLayers();
+
+        const markerIcon = L.icon({
+            iconSize: [20, 20],
+            //iconAnchor: [10, 41],
+            //popupAnchor: [2, -40],
+            // specify the path here
+            iconUrl: BaseUrl + "Scripts/Lib/images/locatered.png",
+            /*shadowUrl: "https://unpkg.com/leaflet@1.5.1/dist/images/marker-shadow.png"*/
+        });
+        L.marker(
+            [latlng.lat, latlng.lng],            {
+                /*draggable: true, // Make the icon dragable*/
+                title: "Selected Location", // Add a title
+                /* opacity: 0.5,*/
+                icon: markerIcon // here assign the markerIcon var
+            } // Adjust the opacity
+        ).addTo(locationgroup)
+        map.addLayer(locationgroup);
+        var lat = parseFloat(latlng.lat).toFixed(7)
+        var long = parseFloat(latlng.lng).toFixed(7)
+       // console.log("SET4")
+        map.setView([lat, long], 17)
+        var UTM = toUTM(latlng.lat, latlng.lng);
+        //FnGetSrvyNoInfoViewer()
+        $('#divDetailInfoOnSurveyNo').empty();
+        Fn_DistOnLatLong(latlng.lat, latlng.lng, UTM)
+        Fn_TalukOnLatLong(latlng.lat, latlng.lng, UTM)
+        Fn_HobliOnLatLong(latlng.lat, latlng.lng, UTM)
+        Fn_VillageOnLatLong(latlng.lat, latlng.lng, UTM)
+        FnGetVlgSurveyBound()
+        fnopensrmenu()
+        sts = $("#btndropdownsearchStst").val();
+        if (sts == 0) {
+            $("#btndropdownsearch").click();
+        }
+      /*  Fn_FindPropertyOnLatLong(position.latlng.lat, position.latlng.lng, UTM)*/
+
+    }
+    </script>
+    <script>
+    function fnBindDistrict(Dist) {
+
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        $('#ddl_Taluk_M').empty();
+        $('#ddl_Hobli_M').empty();
+        $('#ddl_Village_M').empty();
+        $('#progress').show();
+        setTimeout(function () {
+        $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetDistrict',
+            data: {},
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result == "Blank" || result == "") {
+                    Sweetalert("warning", "District Boundary Not Loaded");
+                    /* alert("Unable to Get District Details Please Try Again or Contact Support Team");*/
+                    map.spin(false);
+                }
+                else if (result != "Blank" && result != "") {
+                    $('#ddl_Dist_M').empty();
+                    var data = JSON.parse(result);
+                    $('#ddl_Dist_M').append('<option value="0">Select District</option>');
+                    for (var i = 0; i < data.length; i++) {
+                        $('#ddl_Dist_M').append('<option value=' + data[i].DISTRICT_CODE + '>' + data[i].DistrictName + '</option>');
+                    }
+
+                    $("#ddl_Dist_M").find('option[value=' + Dist + ']').attr('selected', 'selected');
+                    map.spin(false);
+                }
+                else {
+                    map.spin(false);
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+
+            }
+        });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function fnBindTaluk(Dist ,Taluk)
+    {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        $('#ddl_Hobli_M').empty();
+        $('#ddl_Village_M').empty();
+        $('#progress').show();
+        setTimeout(function () {
+         $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetTaluk',
+             data: JSON.stringify({ "DistrictCode": $('#ddl_Dist_M').val() }),
+            contentType: "application/json;charset:utf-8",
+            cache: false,
+            success: function (result) {
+
+                if (result == "Blank" || result == "") {
+                    Sweetalert("warning", "Taluk Boundary Not Loaded Please Try Again");
+                    /* alert("Unable to Get taluk Details Please Try Again or Contact Support Team");*/
+                    map.spin(false);
+                }
+                else if (result != "Blank" && result != "") {
+                    $('#ddl_Taluk_M').empty();
+                    var data = JSON.parse(result);
+                    $('#ddl_Taluk_M').append('<option value="0">Select Taluk</option>');
+                    for (var i = 0; i < data.length; i++) {
+                        $('#ddl_Taluk_M').append('<option value=' + data[i].TALUKA_CODE + '>' + data[i].TalukName + '</option>');
+                    }
+
+                    $("#ddl_Taluk_M").find('option[value=' + Taluk + ']').attr('selected', 'selected');
+                    map.spin(false);
+                }
+                else {
+                    map.spin(false);
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+
+            }
+         });
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function fnBindHobli(Dist, Taluk, Hobli)
+    {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+
+        $('#ddl_Village_M').empty();
+        $('#progress').show();
+        setTimeout(function () {
+         $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetHobli',
+             data: JSON.stringify({ "DistrictCode": $('#ddl_Dist_M').val(), "TalukCode": $('#ddl_Taluk_M').val() }),
+            contentType: "application/json;charset:utf-8",
+            cache: false,
+             success: function (result) {
+
+                 if (result == "Blank" || result == "") {
+                     Sweetalert("warning", "Hobli List Not Loaded");
+                     /*   alert("Unable to Get hobli Details Please Try Again or Contact Support Team");*/
+                     map.spin(false);
+                 }
+                 else if (result != "Blank" || result != "") {
+
+
+                     $('#ddl_Hobli_M').empty();
+                     var data = JSON.parse(result);
+                     $('#ddl_Hobli_M').append('<option value="0">Select Hobli</option>');
+                     for (var i = 0; i < data.length; i++) {
+                         $('#ddl_Hobli_M').append('<option value=' + data[i].HOBLI_CODE + '>' + data[i].HobliName + '</option>');
+                     }
+                     $("#ddl_Hobli_M").find('option[value=' + Hobli + ']').attr('selected', 'selected');
+
+                     map.spin(false);
+                 }
+                 else {
+                     map.spin(false);
+                 }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+         });
+            $("#progress").hide();
+        }, 10);
+    }
+
+    function fnBindVlg(Dist, Taluk, Hobli, vlg)
+    {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        $('#progress').show();
+        setTimeout(function () {
+         $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetVillage',
+             data: JSON.stringify({ "DistrictCode": $('#ddl_Dist_M').val(), "TalukCode": $('#ddl_Taluk_M').val(), "HobliCode": $('#ddl_Hobli_M').val() }),
+            contentType: "application/json;charset:utf-8",
+            cache: false,
+             success: function (result) {
+                 //console.log(result)
+                 if (result == "Blank" || result == "") {
+                     //Sweetalert("warning", "Village List Not Loaded");
+                     Sweetalert("warning", "Village Details Not available for this Location");
+                     /*alert("Unable to Get village Details Please Try Again or Contact Support Team");*/
+                     map.spin(false);
+                 }
+                 else if (result != "Blank" && result != "") {
+                     $('#ddl_Village_M').empty();
+                     var data = JSON.parse(result);
+                     $('#ddl_Village_M').append('<option value="0">Select Village</option>');
+                     for (var i = 0; i < data.length; i++) {
+                         $('#ddl_Village_M').append('<option value=' + data[i].VILLAGE_CODE + '>' + data[i].VillageName + '</option>');
+                     }
+                     $("#ddl_Village_M").find('option[value=' + vlg + ']').attr('selected', 'selected');
+                     map.spin(false);
+                 }
+                 else {
+                     map.spin(false);
+                 }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+         });
+
+        $("#progress").hide();
+    }, 10);
+    }
+
+    function FnStartsVlgSearch(sel) {
+         debugger
+      /*  $('#progress').show();*/
+        fncleardetails();
+            /*   var selectedText = $(sel).find("option:selected").text();*/
+            //vlgname = selectedText.split(',')
+            //vlcode = sel.value.split(',')
+            var selectedText = sel;
+            vlcode = sel.split(',')
+            /*     alert(vlgname[0]);*/
+            $("#hdntxtlgdvlg").val(vlcode[4])
+
+            $("#ddl_Dist_M option").filter(function () {
+                return this.value == vlcode[3];
+            }).attr('selected', true);
+       /* $('#divDetailInfoOnSurveyNo').empty();*/
+            fnBindTaluk(vlcode[3], vlcode[2])
+            fnBindHobli(vlcode[3], vlcode[2], vlcode[1])
+             var vlgconcat = vlcode[0] + '_' + vlcode[4]
+             fnBindVlg(vlcode[3], vlcode[2], vlcode[1], vlgconcat)
+            Fn_DistOnCode(vlcode[3])
+            Fn_TalukOnCode(vlcode[3], vlcode[2])
+            Fn_HobliOnCode(vlcode[3], vlcode[2], vlcode[1])
+            Fn_VillageOnCode(vlcode[3], vlcode[2], vlcode[1], vlcode[0])
+        /*FnGetSrvyNoInfoViewer()*/
+        $('#divDetailInfoOnSurveyNo').empty();
+        FnGetVlgSurveyBound()
+        currentVlgValue = vlgconcat
+        var Msts = $("#btnviewMainflitrvndwStst").val();
+        if (Msts == 0) {
+            fnShowAdvanceWindow()
+        }
+
+           /* FnGetHissalayerBound()*/
+
+        }
+
+    function FnOnVlgChange(Dist, tlk, hbl, vlg) {
+
+
+        //console.log("current village" + currentVlgValue)
+        if (vlg == 0) {
+            // no value, ignore
+            return;
+        }
+
+        if (currentVlgValue === vlg ) {
+            // Same value, ignore
+            return;
+        }
+
+
+
+        console.log("new village" + vlg)
+
+       /* $('#divDetailInfoOnSurveyNo').empty();*/
+        fncleardetails();
+        Fn_DistOnCode(Dist)
+        Fn_TalukOnCode(Dist, tlk)
+        Fn_HobliOnCode(Dist, tlk, hbl)
+        var vlglst = vlg;
+        _vlglst = vlglst.split('_')
+        var bhmvlg = _vlglst[0]
+        var lgdvlg = _vlglst[1]
+        Fn_VillageOnCode(Dist, tlk, hbl, bhmvlg)
+        //FnGetSrvyNoInfoViewer()
+        $('#divDetailInfoOnSurveyNo').empty();
+        FnGetVlgSurveyBound()
+        //FnGetHissalayerBound();
+        currentVlgValue = vlg;
+
+    }
+
+    function FnOnSurveyGetSurnoc(Dist, Tlk, hbl, vlg, srvyno) {
+         map.spin(true, { radius: 40, color: '#ff0000' });
+        fnSubcleardetails();
+
+        var fd = new FormData();
+        fd.append("Dist", Dist);
+        fd.append("Taluk", Tlk);
+        fd.append("Hobli", hbl);
+        fd.append("Village", vlg);
+        fd.append("Surveyno", srvyno);
+        $('#progress').show();
+        setTimeout(function () {
+          $.ajax({
+            type: "POST",
+            async: false,
+            url: '/BhoomiMaps/Default/GetSurnoc',
+            data: fd,
+            cache: false,
+            processData: false, cache: false,
+            contentType: false,
+            success: function (result) {
+
+                if (result != "Nodata" &&  result != "") {
+
+                    $('#ddl_surnoc_M').empty();
+                    var data = JSON.parse(result);
+                    $('#ddl_surnoc_M').append('<option value="0">Select Surnoc</option>');
+                    for (var i = 0; i < data.length; i++) {
+                        $('#ddl_surnoc_M').append('<option value=\'' + data[i].surnoc + '\'>' + data[i].surnoc + '</option>');                   }
+                    map.spin(false);
+                }
+                else {
+                    //alert("Survey No Details Not Found Please Enter valid Survey No")
+                    Sweetalert("warning", "Surnoc Details not found for the entered/selected Survey Number");
+                    //alert("No Details not found for the entered/selected survey number")
+                    map.spin(false);
+                }
+
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+            $("#progress").hide();
+        }, 10);
+
+
+    }
+
+
+        function FnGetHissalayerBound() {
+             map.spin(true, { radius: 40, color: '#ff0000' });
+            HissaBoundLyr.clearLayers();
+
+            $('#progress').show();
+         setTimeout(function () {
+             $.ajax({
+                type: "POST",
+                async: false,
+                  url: '/BhoomiMaps/Default/FnGetVillageHisaaBoundary',
+                data: { },
+                contenttype: "application/json; charset=utf-8",
+                dataType: "json",
+                 cache: false,
+                success: function (result) {
+                    if (result != "Nodata" && result != "") {
+                        //debugger
+                        //var data = JSON.parse(result);
+                        var data = result;
+                        /*   polygonlist.clear();*/
+                        var baselat = 0;
+                        var baselong = 0;
+                        var Markerlat = 12.97979;
+                        var Markerlong = 77.59072;
+                        var olcount = 0;
+                        var Invalidcount = 0;
+                        HissaBoundLyr.clearLayers();
+                        var VlgwardCode;
+                        var VlgwardName;
+                        var SurveyNo;
+
+                        for (var i = 0; i < data.length; i++) {
+
+                            //var VlgwardCode;
+                            //var VlgwardName;
+                            //var SurveyNo;
+                            var Surnoc
+                            var hissa
+                            var source
+                            var layer;
+                            var Proptype;
+                            var AlotJobID;
+                            var listofpoint = [];
+                            for (var r = 0; r < data[i].Pointlist.length; r++) {
+
+                                var singlpoint = [];
+                                var item = L.utm({ x: data[i].Pointlist[r].Lat, y: data[i].Pointlist[r].Lng, zone: 43, southHemi: false });
+                                var outlatlon = item.latLng();
+                                var plat = outlatlon.lat;;
+                                var plong = outlatlon.lng;
+                                singlpoint.push(plat, plong)
+                                var baselat = plat;
+                                var baselong = plong;
+                                Markerlat = plat;
+                                Markerlong = plong;
+
+                                listofpoint.push(singlpoint)
+                            }
+
+                            VlgwardCode = data[i].VlgLgdCode;
+                            /*    VlgwardName = data[i].Village_Name;*/
+                            SurveyNo = data[i].SurveyNo;
+                            Surnoc = data[i].Surnoc;
+                            hissa = data[i].Hissa;
+                            //source = data[i].source;
+                            //layer = data[i].layer;
+                            //Proptype = data[i].Ptype;
+                            // /*debugger*/
+                            var polygon
+
+                            // /*debugger*/
+                            //if approved
+                            polygon = L.polygon(listofpoint, {
+                                color: 'white', fillColor: 'transparent'
+                            }).on("click", function (e) {
+                                FnGetSrvyNoInfoViewer()
+                                FnSelectSurveyNOonmap(e, '' + VlgwardCode + '', '' + SurveyNo + '')
+                            })
+                            //}).on("click", function (e) { FnSelectSurveyNOonmap(e, '' + VlgwardCode + '', '' + SurveyNo + ''); L.DomEvent.stopPropagation(e); });;
+
+                            polygon.Vlgcode = VlgwardCode;
+                            polygon.SurveyNo = SurveyNo;
+                            var objcenter = polygon.getBounds().getCenter();
+                            var center = JSON.stringify(objcenter);
+                            var polycenter = JSON.parse(center)
+                            polygon.clat = polycenter.lat;
+                            polygon.clng = polycenter.lng;
+                            var lat = polycenter.lat;;
+                            var long = polycenter.lng;
+                            //var icon = new L.TextIcon({ text: SurveyNo, color: 'Red' });
+                            var markhissa = new L.marker([lat, long], {
+                                icon: L.divIcon({
+                                    html: SurveyNo + "/" + Surnoc + "/" + hissa,
+                                    className: 'Hissno',
+                                })
+                            })
+
+                            markhissa.addTo(HissaBoundLyr)
+                            //L.marker([lat, long], { icon: icon }).addTo(Polygroup);
+                            HissaBoundLyr.addLayer(polygon);
+                        }
+                        map.addLayer(HissaBoundLyr);
+                        /*  map.setView([baselat, baselong], 16)*/
+                        map.spin(false);
+                    }
+                    else {
+                        map.spin(false);
+                    }
+
+
+            },
+            failure: function (msg) {
+                map.spin(false);
+                //Swal.fire({
+                //    title: msg,
+                //    timer: 1500
+                //});
+                showToast("error", msg);
+
+            }
+        });
+
+             $("#progress").hide();
+    }, 10);
+    }
+
+    function FnGetVlgSurveyBoundOnLGD() {
+
+         map.spin(true, { radius: 40, color: '#ff0000' });
+            SurveyBoundLyr.clearLayers();
+        PropertyLayer.clearLayers();
+        $('#progress').show();
+        setTimeout(function () {
+           $.ajax({
+                type: "POST",
+                async: false,
+                  url: '/BhoomiMaps/Default/GetVlgSurveyBoundaryonLGD',
+                data: { },
+                contenttype: "application/json; charset=utf-8",
+             /*   dataType: "json",*/
+                 cache: false,
+                success: function (result) {
+
+                    if (result != "Nodata" && result != "Urban" && result != "" ) {
+                        var data = JSON.parse(result);
+                        /*   polygonlist.clear();*/
+                        var baselat = 0;
+                        var baselong = 0;
+                        var Markerlat = 12.97979;
+                        var Markerlong = 77.59072;
+                        var olcount = 0;
+                        var Invalidcount = 0;
+                        SurveyBoundLyr.clearLayers();
+                        var VlgwardCode;
+                        var VlgwardName;
+                        var SurveyNo;
+
+                        for (var i = 0; i < data.length; i++) {
+
+                            //var VlgwardCode;
+                            //var VlgwardName;
+                            //var SurveyNo;
+                            var Surnoc
+                            var hissa
+                            var source
+                            var layer;
+                            var Proptype;
+                            var AlotJobID;
+                            var listofpoint = [];
+                            for (var r = 0; r < data[i].Pointlist.length; r++) {
+
+                                var singlpoint = [];
+                                var item = L.utm({ x: data[i].Pointlist[r].Lat, y: data[i].Pointlist[r].Lng, zone: 43, southHemi: false });
+                                var outlatlon = item.latLng();
+                                var plat = outlatlon.lat;;
+                                var plong = outlatlon.lng;
+                                singlpoint.push(plat, plong)
+                                var baselat = plat;
+                                var baselong = plong;
+                                Markerlat = plat;
+                                Markerlong = plong;
+
+                                listofpoint.push(singlpoint)
+                            }
+
+                            VlgwardCode = data[i].VlgLgdCode;
+                        /*    VlgwardName = data[i].Village_Name;*/
+                            SurveyNo = data[i].SurveyNo;
+                            //Surnoc = data[i].Surnoc;
+                            //hissa = data[i].hissa;
+                            //source = data[i].source;
+                            //layer = data[i].layer;
+                            //Proptype = data[i].Ptype;
+                           // /*debugger*/
+                            var polygon
+
+                            // /*debugger*/
+                            //if approved
+                            polygon = L.polygon(listofpoint, {
+                                color: 'white', fillColor: 'transparent'
+                            }).on("click", function (e) {
+                                FnGetSrvyNoInfoViewer()
+                                FnSelectSurveyNOonmap(e, '' + VlgwardCode + '', '' + SurveyNo + '')
+                            })
+                            //}).on("click", function (e) { FnSelectSurveyNOonmap(e, '' + VlgwardCode + '', '' + SurveyNo + ''); L.DomEvent.stopPropagation(e); });;
+
+                            polygon.Vlgcode = VlgwardCode;
+                            polygon.SurveyNo = SurveyNo;
+                            var objcenter = polygon.getBounds().getCenter();
+                            var center = JSON.stringify(objcenter);
+                            var polycenter = JSON.parse(center)
+                            polygon.clat = polycenter.lat;
+                            polygon.clng = polycenter.lng;
+                            var lat = polycenter.lat;;
+                            var long = polycenter.lng;
+                            //var icon = new L.TextIcon({ text: SurveyNo, color: 'Red' });
+                            var markhissa = new L.marker([lat, long], {
+                                icon: L.divIcon({
+                                    html: SurveyNo ,
+                                    className: 'Sryno',
+                                })
+                            })
+                            markhissa.addTo(SurveyBoundLyr)
+                            //L.marker([lat, long], { icon: icon }).addTo(Polygroup);
+                            SurveyBoundLyr.addLayer(polygon);
+                        }
+                        map.addLayer(SurveyBoundLyr);
+                        //console.log("SET5")
+                        map.setView([baselat, baselong], 17)
+
+                        setTimeout(function () {
+                            map.spin(false);
+                        }, 4000);
+                    }
+
+                    else if (result == "Urban")
+                    {
+                        //Swal.fire({
+                        //    /*  title: "Your current location or selected area is urban / Please select or search village for  RTC Information  ",*/
+                        //      title: "Your current location or selected area is urban / Please select or search village for  RTC Information  ",
+
+                        //});
+                        map.spin(false);
+                    }
+                    else {
+                    /*    alert("Village Survey Numbers Details Not Found")*/
+                       // Sweetalert("warning", "Village Survey Numbers Details Not Found");
+                        Sweetalert("warning", " Survey Numbers Boundary Not Avalible for this Village/Location");
+                        map.spin(false);
+                    }
+                    map.spin(false);
+                    toggleMapZoom(true)
+
+            },
+            failure: function (msg) {
+                map.spin(false);
+                //Swal.fire({
+                //    title: msg,
+                //    timer: 1500
+                //});
+                showToast("error", msg);
+
+            }
+            });
+        $("#progress").hide();
+    }, 10);
+
+    }
+
+     function FnGetVlgSurveyBound()
+        {
+          map.spin(true, { radius: 40, color: '#ff0000' });
+
+        SurveyBoundLyr.clearLayers();
+        PropertyLayer.clearLayers();
+        SelectedPolygroup.clearLayers();
+
+            var fd = new FormData();
+        $('#progress').show();
+            setTimeout(function () {
+
+            $.ajax({
+                type: "POST",
+                async: false,
+                  url: '/BhoomiMaps/Default/FnVlgSurveyNoData',
+                data: fd,
+                cache: false,
+                processData: false,
+                contentType: false,
+                success: function (result) {
+
+                    if (result != "Nodata" && result != "Exception" && result != "") {
+                        ///console.log("s5")
+                        var data = JSON.parse(result);
+
+                        /* var data = result;*/
+                        /*   polygonlist.clear();*/
+                        var baselat = 0;
+                        var baselong = 0;
+                        var Markerlat = 12.97979;
+                        var Markerlong = 77.59072;
+                        SurveyBoundLyr.clearLayers();
+
+                        for (var i = 0; i < data.length; i++) {
+
+                            var DistCode;
+                            var Talukcode;
+                            var Hoblicode;
+                            var VillageCode;
+                            var village;
+                            var vlgLGDCode;
+                            var SurveyNo;
+                            var Surnoc;
+                            var Hissa;
+                            DistCode = data[i].DistCode;
+                            Talukcode = data[i].TalukCode;
+                            Hoblicode = data[i].HobliCode;
+                            VillageCode = data[i].VlgCode;
+                            village = data[i].Vlg;
+                            vlgLGDCode = data[i].LGDVlgCode;
+                            SurveyNo = data[i].SurveyNo;
+                            Surnoc = data[i].Surnoc;
+                            Hissa = data[i].Hissa;
+                            var listofpoint = [];
+                            var listofpointpolygon = [];
+
+                            for (var r = 0; r < data[i].PolyPointlist.length; r++) {
+                                var listofpoint = [];
+                                //console.log("loop start polyges")
+                                //console.log(data[i].PolyPointlist[r])
+                                for (var p = 0; p < data[i].PolyPointlist[r].length; p++) {
+                                    //console.log("insid loop single polyges")
+                                    //console.log(data[i].PolyPointlist[r][p])
+
+                                    var singlpoint = [];
+                                    var item = L.utm({ x: data[i].PolyPointlist[r][p].Lat, y: data[i].PolyPointlist[r][p].Lng, zone: 43, southHemi: false });
+                                    var outlatlon = item.latLng();
+                                    var plat = outlatlon.lat;;
+                                    var plong = outlatlon.lng;
+                                    singlpoint.push(plat, plong)
+                                    baselat = plat;
+                                    baselong = plong;
+                                    Markerlat = plat;
+                                    Markerlong = plong;
+                                    listofpoint.push(singlpoint)
+                                }
+                                listofpointpolygon.push(listofpoint)
+
+
+                                var polygon = L.polygon(listofpoint);
+
+                                var objcenter = polygon.getBounds().getCenter();
+
+                                var center = JSON.stringify(objcenter);
+
+                                var polycenter = JSON.parse(center)
+                                var proppolygon;
+                                var markpropno;
+                                for (var p = 0; p < listofpointpolygon.length; p++) {
+
+                                    var lat = polycenter.lat;;
+                                    var long = polycenter.lng;
+
+                                    //var proppolyline = new L.Polyline(listofpointpolygon[p], {
+                                    //    color: 'Red',
+                                    //    weight: 0.5,
+                                    //    /* opacity: 0.5,*/
+                                    //    smoothFactor: 1
+                                    //});
+                                    proppolygon = new L.polygon(listofpoint, {
+                                        color: '#ffc107', fillColor: 'transparent'
+                                    }).on("click", function (e) {
+                                        FnGetSrvyNoInfoViewer()
+                                        FnSelectSurveyNoOnMap(e, '' + vlgLGDCode + '', '' + SurveyNo + '');
+                                        L.DomEvent.stopPropagation(e);
+                                    })
+                                    proppolygon.dist = DistCode;
+                                    proppolygon.talk = Talukcode;
+                                    proppolygon.hobli = Hoblicode;
+                                    proppolygon.Vlgcode = VillageCode;
+                                    proppolygon.VlgLgdcode = vlgLGDCode;
+                                    proppolygon.SurveyNo = SurveyNo;
+                                    proppolygon.Surnoc = Surnoc;
+                                    proppolygon.Hissa = Hissa;
+
+                                    var srvynumb = SurveyNo + "/" + Surnoc + "/" + Hissa
+                                    markpropno = new L.marker([lat, long], {
+                                        icon: L.divIcon({
+                                            /* html: SurveyNo,*/
+                                            html: srvynumb,
+                                            className: 'Sryno',
+                                        })
+                                    }).on("click", function (e) {
+                                        FnGetSrvyNoInfoViewer()
+                                        FnSelectSurveyNoOnMap(e, '' + vlgLGDCode + '', '' + SurveyNo + '');
+                                        L.DomEvent.stopPropagation(e);
+                                    })
+                                    markpropno.dist = DistCode;
+                                    markpropno.talk = Talukcode;
+                                    markpropno.hobli = Hoblicode;
+                                    markpropno.Vlgcode = VillageCode;
+                                    markpropno.VlgLgdcode = vlgLGDCode;
+                                    markpropno.SurveyNo = SurveyNo;
+                                    markpropno.Surnoc = Surnoc;
+                                    markpropno.Hissa = Hissa;
+
+                                }
+
+                                markpropno.addTo(SurveyBoundLyr)
+                                SurveyBoundLyr.addLayer(proppolygon);
+                            }
+
+                        }
+                        map.addLayer(SurveyBoundLyr);
+                        //console.log("SET2")
+                        //map.flyTo([baselat, baselong], 19);
+                        map.setView([baselat, baselong], 17)
+                        setTimeout(function () {
+                            map.spin(false);
+                        }, 4000);
+                    }
+                    else {
+
+                        Sweetalert("warning", "Village Survey Numbers Boundry Details Not Avalible for this location");
+                 /*       alert("Village Survey Numbers Details Not Found")*/
+                        map.spin(false);
+                    }
+                    toggleMapZoom(true)
+            },
+            failure: function (msg) {
+                alert(msg);
+                map.spin(false);
+            }
+        });
+                $("#progress").hide();
+            }, 10);
+
+        }
+
+
+    function FnSelectSurveyNoOnMap(ev, vlg, SurveyNo) {
+       /* console.log(ev)*/
+        /*alert(ev.target.Vlgcode + ev.Vlgcode + ev.target.SurveyNo + vlg + SurveyNo);*/
+
+
+        if ($('#ddl_Dist_M option:selected').val() == 0) {
+            //Swal.fire("Please Select District");
+            Sweetalert("warning", "Please Select District");
+            return false;
+        }
+
+        if ($('#ddl_Taluk_M option:selected').val() == 0) {
+           // Swal.fire("Please Select Taluk");
+            Sweetalert("warning", "Please Select Taluk");
+            return false;
+        }
+        if ($('#ddl_Hobli_M option:selected').val() == 0) {
+            //Swal.fire("Please Select Hobli");
+            Sweetalert("warning", "Please Select Hobli");
+
+            return false;
+        }
+
+        if ($('#ddl_Village_M option:selected').val() == 0) {
+           // Swal.fire("Please Select Village");
+            Sweetalert("warning", "Please Select Village");
+            return false;
+        }
+
+
+        else {
+
+            fncleardetails()
+            $('#txt_SrvyNo_M').val(ev.target.SurveyNo)
+            var dist = $("#ddl_Dist_M").val();
+            var taluk = $("#ddl_Taluk_M").val()
+            var hobli = $("#ddl_Hobli_M").val()
+            var vlg = $("#ddl_Village_M").val()
+            var vlglst = vlg;
+            _vlglst = vlglst.split('_')
+            var bhmvlg = _vlglst[0]
+            var lgdvlg = _vlglst[1]
+            var srvyno = ev.target.SurveyNo
+            /*console.log(ev.target)*/
+
+
+            FnloadSelectedSurveyNoDataMap(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.VlgLgdcode, ev.target.SurveyNo)
+           // FnOnSurveyGetSurnoc(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.SurveyNo)
+
+            GetMutStatusfrmMap(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.VlgLgdcode, ev.target.SurveyNo)
+            GetRCCMSDataFrmMap(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.VlgLgdcode, ev.target.SurveyNo,'All')
+            GetConversionLandDataFrmMap(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.VlgLgdcode, ev.target.SurveyNo)
+            fnmanulfliter()
+            FnOnSurveyGetSurnoc(ev.target.dist, ev.target.talk, ev.target.hobli, ev.target.Vlgcode, ev.target.SurveyNo)
+            setTimeout(function () {
+                $('#txt_SrvyNo_MRead').val(ev.target.SurveyNo);
+            }, 2000);
+            setTimeout(function () {
+                map.spin(false);
+            }, 2000);
+
+        }
+
+
+
+
+        }
+
+
+
+
+           function GetMutStatusfrmMap(distCode, talukCode, hobliCode, villageCode, LgdVlgCode, SrveyNo) {
+
+            //var table = $('#TblListMutationDetails').DataTable();
+            //table.clear().draw();
+            //table.destroy();
+
+            $('#divmutationdata').empty();
+
+            var MutDtlsParam =
+            {
+                Dist: distCode,
+                Taluk: talukCode,
+                Hobli: hobliCode,
+                Village: villageCode,
+                LgdVillage: LgdVlgCode,
+                ServeyNo: SrveyNo
+
+            }
+
+            var myData = JSON.stringify(MutDtlsParam);
+        $('#progress').show();
+        setTimeout(function () {
+
+            $.ajax({
+                type: "POST", async: false,
+                contentType: "application/json; charset=utf-8",
+                url: '/BhoomiMaps/Echawadi/GetActiveCasesofMutationStsonSrveyno',
+                data: '{paramObj: ' + myData + ' }',
+                dataType: "json",
+                success: function (res) {
+
+                    if (res != "Nodata" && res != "Failure" && res != "") {
+                    var obj = JSON.parse(res);
+                    //console.log(obj)
+
+                    for (var i = 0; i < obj.data.length; i++) {
+                        // console.log(i + "-" + obj.data[i].AcquisitionType);
+
+
+                        var strlength = obj.data[i].status;
+
+                        //var result = strlength.substring(0, 20);
+
+                        var result = strlength;
+
+                        var srnoleng = obj.data[i].SurveyNumbers;
+                        var surresult = srnoleng.substring(0, 20);
+                       //console.log(i + "-" + obj.data[i].TypeOfMut);
+                        if (obj.data[i].TypeOfMut == 21 || obj.data[i].TypeOfMut == 22) {
+
+                            var HtmlString = ' <div class="row mb-1" id="divmutsts' +i+'">' +
+
+                                '<div class="col-lg-12  order-0">' +
+                                '<div class="card">' +
+                                '<div class="d-flex align-items-end row">' +
+                                '<div class="col-sm-12">' +
+                                '<div class="card-body">' +
+                                '<h6 class="card-title text-primary"> M R ಸಂಖ್ಯೆ & ವರ್ಷ : &nbsp;' + obj.data[i].MRNumber + '</h6>' +
+                                '<p class="mb-2">' +
+                                ' <strong>' + obj.data[i].applicant + '  applied for ' + obj.data[i].TypeofTransaction + ' transaction on </strong>  ' + surresult + '....<a href="#" class="reg_no " " data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" data-modalid="' + obj.data[i].VillageCode + '" data-modalid1="' + obj.data[i].HobliCode + '" data-value="' + obj.data[i].year_code + '" data-id="' + obj.data[i].tran_no + '" title="Select">Read More</a>' +
+                                ' </p>' +
+                                '<p class="mb-2"> <strong> ಸ್ವಾಧೀನತೆ ರೀತಿ: </strong> ' + obj.data[i].AcquisitionType + '</p>' +
+                                '<a  " data-dist="' + obj.data[i].dist_code + '" " data-tlk="' + obj.data[i].taluk_code + '" data-vlg="' + obj.data[i].VillageCode + '" data-hbli="' + obj.data[i].HobliCode + '" data-yr="' + obj.data[i].year_code + '" data-trn="' + obj.data[i].tran_no + '" title="Select"  class="btn btn-sm btn-outline-primary reg_no">Status</a>' +
+                                '<a data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" " data-id5="' + obj.data[i].HobliCode + '" " data-id6="' + obj.data[i].VillageCode + '" " data-id7="' + obj.data[i].year_code + '" " data-id8="' + obj.data[i].tran_no + '" " data-id9="' + obj.data[i].TypeOfMut + '" " data-id10="' + obj.data[i].acqui_code + '" class="btn btn-sm btn-outline-primary GetForm12">Form-12</a>' +
+                                '<a data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" " data-id5="' + obj.data[i].HobliCode + '" " data-id6="' + obj.data[i].VillageCode + '" " data-id7="' + obj.data[i].year_code + '" " data-id8="' + obj.data[i].tran_no + '" " data-id9="' + obj.data[i].TypeOfMut + '" " data-id10="' + obj.data[i].acqui_code + '" class="btn btn-sm btn-outline-primary GetForm21">Form-21</a>' +
+
+                                '</div>' +
+                                '</div>' +
+                                ' </div>' +
+                                '</div>' +
+                                ' </div>' +
+                                '</div>'
+
+
+                            $('#divmutationdata').append(HtmlString);
+
+
+                        }
+                        else {
+
+
+                            var HtmlString = ' <div class="row mb-1" id="divmutsts' + i + '">' +
+
+                                '<div class="col-lg-12  order-0">' +
+                                '<div class="card">' +
+                                '<div class="d-flex align-items-end row">' +
+                                '<div class="col-sm-12">' +
+                                '<div class="card-body">' +
+                                '<h6 class="card-title text-primary"> M R ಸಂಖ್ಯೆ & ವರ್ಷ : &nbsp;' + obj.data[i].MRNumber + '</h6>' +
+                                '<p class="mb-2">' +
+                                ' <strong>' + obj.data[i].applicant + '  applied for ' + obj.data[i].TypeofTransaction + ' transaction on </strong>  ' + surresult + '....<a href="#" class="reg_no " " data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" data-modalid="' + obj.data[i].VillageCode + '" data-modalid1="' + obj.data[i].HobliCode + '" data-value="' + obj.data[i].year_code + '" data-id="' + obj.data[i].tran_no + '" title="Select">Read More</a>' +
+                                ' </p>' +
+                                '<p class="mb-2"> <strong> ಸ್ವಾಧೀನತೆ ರೀತಿ: </strong> ' + obj.data[i].AcquisitionType + '</p>' +
+                                '<a  data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" data-modalid="' + obj.data[i].VillageCode + '" data-modalid1="' + obj.data[i].HobliCode + '" data-value="' + obj.data[i].year_code + '" data-id="' + obj.data[i].tran_no + '" title="Select"  class="btn btn-sm btn-outline-primary reg_no">Status</a>' +
+                                '<a data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" " data-id5="' + obj.data[i].HobliCode + '" " data-id6="' + obj.data[i].VillageCode + '" " data-id7="' + obj.data[i].year_code + '" " data-id8="' + obj.data[i].tran_no + '" " data-id9="' + obj.data[i].TypeOfMut + '" " data-id10="' + obj.data[i].acqui_code + '" class="btn btn-sm btn-outline-primary GetForm12">Form-12</a>' +
+                                //'<a data-id3="' + obj.data[i].dist_code + '" " data-id4="' + obj.data[i].taluk_code + '" " data-id5="' + obj.data[i].HobliCode + '" " data-id6="' + obj.data[i].VillageCode + '" " data-id7="' + obj.data[i].year_code + '" " data-id8="' + obj.data[i].tran_no + '" " data-id9="' + obj.data[i].TypeOfMut + '" " data-id10="' + obj.data[i].acqui_code + '" class="btn btn-sm btn-outline-primary GetForm21">Form-21</a>' +
+
+                                '</div>' +
+                                '</div>' +
+                                ' </div>' +
+                                '</div>' +
+                                ' </div>' +
+                                '</div>'
+
+
+
+                            $('#divmutationdata').append(HtmlString);
+
+
+                        }
+                    }
+
+                    }
+                    else {
+                        var HtmlString = ' <div class=""><h6 class="card-title text-dark alert alert-secondary "> There are no on-going Mutations. </strong></h6> </div>'
+                        $('#divmutationdata').append(HtmlString);
+                    }
+
+                },
+                failure: function (err) {
+                    response = false;
+
+                },
+                error: function (err) {
+                    response = false;
+                }
+            });
+
+            $("#progress").hide();
+        }, 10);
+           /*setTimeout(scrollToDiv, 2000)*/
+        }
+
+    function GetRCCMSDataFrmMap(distCode, talukCode, hobliCode, villageCode, LgdVlgCode, SrveyNo,Searchtype) {
+
+
+         $('#divrccmsdata').empty();
+
+            var RCCMSSearchtype = Searchtype;
+            var MutDtlsParam = {
+                Dist: distCode,
+                Taluk: talukCode,
+                Hobli: hobliCode,
+                Village: villageCode,
+                LgdVillage: LgdVlgCode,
+                ServeyNo: SrveyNo,
+                RCCMSSearchtype: RCCMSSearchtype
+            }
+
+            var myData = JSON.stringify(MutDtlsParam);
+            var HtmlString_rccms = "";
+
+            //var table = $('#Tbl_RCCMS').DataTable();
+            //table.clear().draw();
+            //table.destroy();
+        $('#progress').show();
+        setTimeout(function () {
+
+            $.ajax({
+                type: "POST", async: false,
+                contentType: "application/json; charset=utf-8",
+               // url: "../Mutstatus/GetActiveRCCMS",
+                url: '/BhoomiMaps/Echawadi/GetActiveRCCMSSelectSurveyNo',
+                data: '{paramObj: ' + myData + ' }',
+                dataType: "json",
+                success: function (res) {
+
+                    if (res != "Nodata" && res != "Failure" && res != "") {
+                       // console.log(res)
+                        var obj = JSON.parse(res);
+                        //console.log(obj)
+
+                        for (var i = 0; i < obj.data.Table.length; i++) {
+
+
+                            let Sy_no = obj.data.Table[i].Survey_no;
+                            let surnoc = obj.data.Table[i].surnoc;
+                            let hissa_no = obj.data.Table[i].hissano;
+
+                            if (surnoc == null) {
+                                surnoc = '-'
+                            }
+                            if (hissa_no == null) {
+                                hissa_no = '-'
+                            }
+                            var surveyno = Sy_no + "/" + surnoc + "/" + hissa_no;
+
+                            let ownername = obj.data.Table[i].ownername
+                            if (ownername == null) {
+                                ownername = '-'
+                            }
+
+                            let Applicantname = obj.data.Table[i].Applicant
+                            if (Applicantname == null) {
+                                Applicantname = '-'
+                            }
+
+                            if (obj.data.Table[i].Case_Status == "Disposed") {
+
+                                var HtmlString_rccms = ' <button class="btn mb-1 GetRCCMSCaseDetails"  data-id="' + obj.data.Table[i].Ack_No + '" id="divrccmssts' + i + '">' +
+
+                                    '<div class="col-lg-12  order-0">' +
+                                    '<div class="card " style="font-size:small">' +
+                                    '<div class="d-flex align-items-end row">' +
+                                    '<div class="col-sm-12">' +
+                                    '<div class="card-body">' +
+                                    '<h6 class="card-title text-success ">  Case Number :</strong>&nbsp;' + obj.data.Table[i].Ack_No + '</h6>' +
+                                    '<small> <strong>Survey No.: </strong>' + surveyno + '</small>' +
+                                    '<small> <strong> Case ID.: </strong> ' + obj.data.Table[i].case_id + '</small>' +
+                                    '<p> <strong> Applicant Name: </strong> ' + Applicantname + '</p>' +
+                                    '<p class="text-success"> <strong> Case Status : </strong> ' + obj.data.Table[i].Case_Status + '</p>' +
+                                    '</div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</button>'
+
+
+                                $('#divrccmsdata').append(HtmlString_rccms);
+                            }
+
+                            if (obj.data.Table[i].Case_Status == "Rejected") {
+                                var HtmlString_rccms = ' <button class="btn  mb-1 GetRCCMSCaseDetails"  data-id="' + obj.data.Table[i].Ack_No + '" id="divrccmssts' + i + '">' +
+
+                                    '<div class="col-lg-12  order-0">' +
+                                    '<div class="card" style="font-size:small">' +
+                                    '<div class="d-flex align-items-end row">' +
+                                    '<div class="col-sm-12">' +
+                                    '<div class="card-body">' +
+                                    '<h6 class="card-title text-danger ">  Case Number :</strong>&nbsp;' + obj.data.Table[i].Ack_No + '</h6>' +
+                                    '<small> <strong>Survey No.: </strong>' + surveyno + '</small>' +
+                                    '<small> <strong> Case ID.: </strong> ' + obj.data.Table[i].case_id + '</small>' +
+                                    '<p> <strong> Applicant Name: </strong> ' + Applicantname + '</p>' +
+
+                                    '<p class="text-danger"> <strong> Case Status : </strong> ' + obj.data.Table[i].Case_Status + '</p>' +
+                                    '</div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</button>'
+
+
+                                $('#divrccmsdata').append(HtmlString_rccms);
+                            }
+
+
+                            if (obj.data.Table[i].Case_Status == "Pending") {
+                                var HtmlString_rccms = ' <button class="btn  mb-1 GetRCCMSCaseDetails"  data-id="' + obj.data.Table[i].Ack_No + '" id="divrccmssts' + i + '">' +
+
+                                    '<div class="col-lg-12  order-0">' +
+                                    '<div class="card " style="font-size:small">' +
+                                    '<div class="d-flex align-items-end row">' +
+                                    '<div class="col-sm-12">' +
+                                    '<div class="card-body">' +
+                                    '<h6 class="card-title text-warning">  Case Number :</strong>&nbsp;' + obj.data.Table[i].Ack_No + '</h6>' +
+                                    '<small> <strong>Survey No.: </strong>' + surveyno + '</small>' +
+                                    '<small> <strong> Case ID.: </strong> ' + obj.data.Table[i].case_id + '</small>' +
+                                    '<p> <strong> Applicant Name: </strong> ' + Applicantname + '</p>' +
+
+                                    '<p class="text-warning"> <strong> Case Status : </strong> ' + obj.data.Table[i].Case_Status + '</p>' +
+                                    '</div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</div>' +
+                                    ' </div>' +
+                                    '</button>'
+
+
+                                $('#divrccmsdata').append(HtmlString_rccms);
+                            }
+
+
+
+
+                        }
+                    }
+                    else {
+                        var HtmlString_rccms = ' <div class=""><h6 class="card-title text-dark alert alert-secondary"> There are no Revenue Court Cases. </strong></h6> </div>'
+                        $('#divrccmsdata').append(HtmlString_rccms);
+                    }
+
+                },
+                failure: function (err) {
+                    response = false;
+
+                },
+                error: function (err) {
+                    response = false;
+                }
+            });
+
+        $("#progress").hide();
+    }, 10);
+            /*setTimeout(scrollToDiv,2000)*/
+        }
+
+    function GetConversionLandDataFrmMap(distCode, talukCode, hobliCode, villageCode, LgdVlgCode, SrveyNo) {
+
+        $('#divLndConvdata').empty();
+
+            var MutDtlsParam = {
+                Dist: distCode,
+                Taluk: talukCode,
+                Hobli: hobliCode,
+                Village: villageCode,
+                LgdVillage: LgdVlgCode,
+                ServeyNo: SrveyNo
+            }
+
+
+
+            var myData = JSON.stringify(MutDtlsParam);
+            var HtmlString_rccms = "";
+
+
+            //var table = $('#Tbl_RCCMS').DataTable();
+            //table.clear().draw();
+            //table.destroy();
+        $('#progress').show();
+        setTimeout(function () {
+
+            $.ajax({
+                type: "POST", async: false,
+                contentType: "application/json; charset=utf-8",
+               // url: "../Mutstatus/GetActiveConversionLand",
+                 url: '/BhoomiMaps/Echawadi/GetActiveConversionLandSelectedSurveyNo',
+                data: '{paramObj: ' + myData + ' }',
+                dataType: "json",
+                success: function (res) {
+
+                    if (res != "Nodata" && res != "Failure" && res != "") {
+
+                    //console.log(res)
+                        var obj = JSON.parse(res);
+
+                    var k = 0;
+                    for (var i = 0; i < obj.data.Table.length; i++) {
+
+
+                        var HtmlString_lnd = ' <button class="btn mb-1 GetLndConvDetails"  data-id="' + obj.data.Table[i].REQ_AID  + '" id="divlndconvsts' + i + '">' +
+
+                            '<div class="col-lg-12  order-0">' +
+                            '<div class="card " style="font-size:small">' +
+                            '<div class="d-flex align-items-end row">' +
+                            '<div class="col-sm-12">' +
+                            '<div class="card-body">' +
+                            '<h6 class="card-title text-dark ">  Request Numbe :</strong>&nbsp;' + obj.data.Table[i].REQ_AID  + '</h6>' +
+                            '<small> <strong>Survey No.: </strong>' + obj.data.Table[i].SurveyNo + '</small>' +
+                            '<small> <strong> Purpose.: </strong> ' + obj.data.Table[i].Purpose + '</small>' +
+                            '<p> <strong> Applicant Name: </strong> ' + obj.data.Table[i].ApplicantName + '</p>' +
+                            '<p class="text-dark"> <strong> Case Status : </strong> ' + obj.data.Table[i].status + '</p>' +
+                            '</div>' +
+                            '</div>' +
+                            ' </div>' +
+                            '</div>' +
+                            ' </div>' +
+                            '</button>'
+
+
+                        $('#divLndConvdata').append(HtmlString_lnd);
+
+                        //k++;
+                        //HtmlString_ConversionLandRow = '<div class="col-xl-4 col-sm-6 col-12">  ' +
+                        //    '<div class="card " style="min-height: 280px;">    ' +
+                        //    '<div class="card-header">   ' +
+                        //    '<strong> Request Number :</strong>&nbsp;' + obj.data.Table[i].REQ_AID +
+                        //    '</div>   ' +
+                        //    '<div class="card-body">   ' +
+
+                        //    '<p class="card-text"> <strong> Applicant Name: </strong> ' + obj.data.Table[i].ApplicantName + '</p>' +
+                        //    '<p class="card-text"> <strong> Request Type: </strong> ' + obj.data.Table[i].RequestType + '</p>' +
+                        //    '<p class="card-text"> <strong> Purpose: </strong> ' + obj.data.Table[i].Purpose + '</p>' +
+                        //    '<p class="card-text" style="max-height: 20px;"> <strong>Sub Purpose: </strong>' + obj.data.Table[i].SubPurpose + '</p>' +
+                        //    '<p class="card-text"> <strong> Survey No. : </strong> ' + obj.data.Table[i].SurveyNo + '</p>' +
+                        //    '<p class="card-text"> <strong>Status : </strong> ' + obj.data.Table[i].status + '</p>' +
+
+                        //    ' </div>   ' +
+                        //    '<div class="card-footer text-muted">   ' +
+                        //    '<div class="btn-wrapper text-center">  ' +
+                        //    //'<button type="button"  class="GetVonversionLand btn btn-outline-info" data-id="' + obj.data.Table[i].REQ_AID + '">Transaction Details</button>' +
+                        //    '<a id="myAnchor" target="_blank" class="GetVonversionLand btn btn-outline-info" href="https://landrecords.karnataka.gov.in/service74/TrnReport/TransReport.aspx?aid='+ obj.data.Table[i].REQ_AID +'">Transaction Details </a></div>  ' +
+                        //    ' </div>   ' +
+                        //    ' </div>   ' +
+                        //    '  </div>  ';
+                        //$('#divLndConvdata').append(HtmlString_ConversionLandRow);
+
+                        //var html = "<tr><td><center>" + k + " </center></td> <td>" + obj.data[i].CaseNumber + "</td><td>" + obj.data[i].CourtName + "</td><td>" + obj.data[i].SurveyNo + "</td><td>" + obj.data[i].NatureOfCase + "</td></tr>";
+                        //$("#Tbl_RCCMS").append(html);
+
+                    }
+                }
+                    else {
+                        var HtmlString_rccms = ' <div class=""><h6 class="card-title text-dark alert alert-secondary "> There are no on-goining Land Convertion </strong></h6> </div>'
+                        $('#divLndConvdata').append(HtmlString_rccms);
+                }
+
+                },
+                failure: function (err) {
+                    response = false;
+
+                },
+                error: function (err) {
+                    response = false;
+                }
+            });
+            $("#progress").hide();
+        }, 10);
+            /*setTimeout(scrollToDiv, 2000)*/
+        }
+
+
+
+
+
+
+    const b64toBlob = (b64Data, contentType = '', sliceSize = 512) => {
+        const byteCharacters = atob(b64Data);
+        const byteArrays = [];
+
+        for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+            const slice = byteCharacters.slice(offset, offset + sliceSize);
+
+            const byteNumbers = new Array(slice.length);
+            for (let i = 0; i < slice.length; i++) {
+                byteNumbers[i] = slice.charCodeAt(i);
+            }
+
+            const byteArray = new Uint8Array(byteNumbers);
+            byteArrays.push(byteArray);
+        }
+
+        const Document = new Blob(byteArrays, { type: contentType });
+        return Document;
+    }
+
+    function fncleardetails() {
+
+
+
+        PropertyLayer.clearLayers();
+        $('#txt_SrvyNo_M').val('')
+        $('#txt_SrvyNo_MRead').val('')
+        $('#ddl_surnoc_M').empty();
+        $('#ddl_Hissa_M').empty();
+        $('#txtsrchinfovlg').val('')
+        $('#txtsrchinfoSrvyNo').val('')
+        $('#txtsrchinfoTotalArea').val('')
+        $('#btnviewRtcdata').attr('onclick', "")
+        $('#btnviewRtcdata').attr('disabled', 'disabled');
+        $('#btnviewRtcdata').hide();
+        $('#btnviewRtcFrm16').attr('onclick', "")
+        $('#btnviewRtcFrm16').attr('disabled', 'disabled');
+        $('#btnviewRtcFrm16').hide();
+        var table = $('#TblListownerDetails').DataTable();
+        table.clear().draw();
+        table.destroy();
+        $('#autocomplete-input').val('');
+
+      /*  fnBindDistrict(0)*/
+
+        }
+
+
+
+    function fnSubcleardetails() {
+
+
+        PropertyLayer.clearLayers();
+
+        sts = $("#btnRtcDataviewsearchStst").val();
+        if (sts == 1) {
+            $("#btnRtcDataviewsearch").click();
+        }
+        $('#txtsrchinfovlg').val('')
+        $('#txtsrchinfoSrvyNo').val('')
+        $('#txtsrchinfoTotalArea').val('')
+        $('#btnviewRtcdata').attr('onclick', "")
+        $('#btnviewRtcdata').attr('disabled', 'disabled');
+        $('#btnviewRtcdata').hide();
+        $('#btnviewRtcFrm16').attr('onclick', "")
+        $('#btnviewRtcFrm16').attr('disabled', 'disabled');
+        $('#btnviewRtcFrm16').hide();
+        var table = $('#TblListownerDetails').DataTable();
+        table.clear().draw();
+        table.destroy();
+        $('#autocomplete-input').val('');
+        /*  fnBindDistrict(0)*/
+
+    }
+
+
+    function setPlacementAttribute() {
+
+        /*   const button = document.getElementById("autocomplete-input");*/
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var wd = w * 101 / 100;
+        var ht = h * 98 / 100;
+        /*document.getElementById('map').style.width = wd;*/
+       // document.getElementById('map').style.height = ht;
+        //$('#map').style.width = w
+        //$('#map').style.height = h
+        map.invalidateSize();
+
+        if (w <= 768) {
+            var ht = h * 165 / 100;
+            document.getElementById('map').style.height = ht;
+        }
+
+        else {
+            document.getElementById('map').style.height = ht;
+        }
+        //if (w <= 768) { // Adjust breakpoint as needed
+
+
+
+        //   /* $('#autocomplete-input').attr("data-placement", "right");*/
+        //    $('#autocomplete-input').attr("data-bs-placement", "bottom");
+        //} else if (w >= 769) {
+        //    /*  $('#autocomplete-input').removeAttr("data-placement");*/
+        //    $('#autocomplete-input').attr("data-bs-placement", "right");
+        //   /* $('#autocomplete-input').removeAttr("data-toggle");*/
+
+        //}
+        }
+
+
+
+        function setPlacementAttribute_nw() {
+            const mapEl = document.getElementById('map');
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            // Default map height (98% of viewport)
+            let ht = h * 0.98;
+
+            // Adjust for small screens
+            if (w <= 768) {
+                ht = h * 1.65; // taller for mobile
+            }
+
+            // Apply height
+            mapEl.style.height = ht + "px";
+
+            // Force Leaflet to recalc
+            map.invalidateSize();
+
+            // Tooltip placement logic
+            const inputEl = document.getElementById("autocomplete-input");
+            if (inputEl) {
+                if (w <= 768) {
+                    inputEl.setAttribute("data-bs-placement", "bottom");
+                } else {
+                    inputEl.setAttribute("data-bs-placement", "right");
+                }
+            }
+        }
+
+
+    const DocFrmb64toBlob = (b64Data, contentType = '', sliceSize = 512) => {
+        const byteCharacters = atob(b64Data);
+        const byteArrays = [];
+
+        for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+            const slice = byteCharacters.slice(offset, offset + sliceSize);
+
+            const byteNumbers = new Array(slice.length);
+            for (let i = 0; i < slice.length; i++) {
+                byteNumbers[i] = slice.charCodeAt(i);
+            }
+
+            const byteArray = new Uint8Array(byteNumbers);
+            byteArrays.push(byteArray);
+        }
+
+        const Document = new Blob(byteArrays, { type: contentType });
+        return Document;
+    }
+
+
+    //function fnclsdocmdl() {
+    //    $('MdlSurveyDocViewer').hide()
+
+    //}
+
+    function fnclsdocmdl() {
+        // Get the Bootstrap modal instance
+        var modalEl = document.getElementById('MdlSurveyDocViewer');
+        //var modal = bootstrap.Modal.getInstance(modalEl);
+        modalEl.style.display="none;"
+
+        //// If modal instance exists, hide it
+        //if (modal) {
+        //    modal.hide();
+        //} else {
+        //    // If it's not yet initialized, create and hide
+        //    var newModal = new bootstrap.Modal(modalEl);
+        //    newModal.;
+        //}
+    }
+
+
+
+
+    </script>

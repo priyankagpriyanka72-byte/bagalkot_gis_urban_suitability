@@ -1,0 +1,551 @@
+﻿<!DOCTYPE html>
+<html>
+<head>    
+	<meta content="Department of Space, Indian Space Research Organisation (ISRO), National Remote Sensing Centre (NRSC), Indian Remote Sensing Satellites (IRS), Indian Earth Observation Visualisation, Resourcesat ,Cartosat, LISSIII, AWiFS, High Resolution Data, NRSC Data Centre (NDC), Free data, open data, data download, Spatial data, IRS, ISRO, NRSC, EO, data archive, bhuvan, NOEDA, NRSC Open EO Data Archive, Ortho, Elevation data, Thematic Services, Weather Services, Ocean Services, Collaboration, 2D, 3D, Pocket Bhuvan, Bhuvan, Visualisation, Geoportal, Map, Geospatial data, LISSIV, DEM, flood, hazard, drought, forest fire, India, Land Cover Map, Land Use Map, Remote Sensing Data, Digital Elevation Model, DEM, High Resolution Satellite Data, Geospatial Data Download, Free Maps, Flood Mapping India, Historical Flood Maps, Flood Inundation, Active Forest Fire, Flood Hazard Map, Flood Hazard Analysis, Free GIS Data, OGC web serivces, Open GIS Data, Free GIS Serivces India, Free GIS API, Archive data, crowd sourcing, add GIS data, online shapefile creation,Bhuvan GWIS Portal,Bhuvan Bhujal,Ground Water Prospects and Quality Information System,Ground water prospects,Geological parameters,Lithology (rock type),Geomorphology(landform),Geological structures (fractures/faults),Department of Drinking Water and Sanitation(erstwhile RGNDWM),Ministry of Drinking water Sanitation(MDWS),Accelerated Rural Water Supply Programme (ARWSP),National Rural Drinking Water Programme (NRDWP),Rajiv Gandhi National Drinking Water Mission Project,RGNDWM,Ground water prospects mapping" name="keywords" />
+	<meta name="description" content="Bhuvan GWIS Portal - Access GIS and remote sensing data from the National Remote Sensing Centre (NRSC), India. Explore geospatial resources for research and development.">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>ISRO's Geoportal | Gateway to Indian Earth Observation | 2D Viewer</title>  
+	<link rel="stylesheet" href="theme/default/style.css" type="text/css"/>
+	<link rel="stylesheet" href="css/style_gwis.css" type="text/css"/>
+	<link rel="stylesheet" href="css/jquery-ui.css" type="text/css"/>
+	<style type="text/css"> 
+	#login{position:relative; z-index:3000;left:5px;top:0px;width:240px}
+
+	#searchdiv{position:relative;}
+	#live{display:none;position:absolute;z-index:3000;left:50px; top:20px; width:200px;overflow:auto;height:200px;}
+	.badge-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff6a00, #ffcc00);
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    line-height: 1;
+    
+    /* Glow + blink */
+    animation: glowBlink 1.2s infinite alternate;
+}
+
+	/* Hover effect */
+.badge-btn:hover {
+    transform: scale(1.05);
+    color: #000;
+}
+	
+	</style>
+
+<script type="text/javascript">var bhuvanusername="empty";</script>
+
+</head>
+<body onLoad="init()">
+	
+	<div id="main">
+		
+		<div id="banner">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0"  height="60px">
+			<tr>
+				<td width="110px" height="60px" valign="top">
+					<img border=0  src="img/logo_bhuvan.png" style='float:right; padding-left:5px; vertical-align:middle'>
+				</td>  
+				<td height="60px" style="line-height:1; font-family: Georgia, 'Times New Roman', Serif, Arial, Helvetica, sans-serif; font-size: 22px; color: #15427B; font-size: 22px; color: darkgreen;"><center><b>Ministry of Drinking Water and Sanitation<br><span style="font-size: 16px; color: #15427B; text-align: center">Bhuvan - Bhujal (Ground Water Prospects and Quality Information System)</span><br><span style="font-size: 14px; color: #15427B; text-align: center">National Rural Drinking Water Program</span></center></td>
+				 <td width="280px" height="60px" valign="top">
+				 <a target='_blank' href="https://bhuvan.nrsc.gov.in/apps/gwis" class="badge-btn" 
+					style="float:right; margin-right:10px; line-height:1; padding:4px 10px;">
+					Explore New Bhuvan-Bhujal Portal
+				 </a>
+				 </td>
+				<td width="150px" height="60px" valign="top">
+				   
+					<img border=0  src="img/ashokalogo.png" style='float:right; padding-right:5px; vertical-align:middle'>
+				</td>
+				
+			</tr>
+		</table>
+		</div>
+		
+		<div id="bannerstrip">
+		<table width='100%' >
+			<tr bgcolor="#6495ED">
+				
+				<td width="240px">
+					<div id="login" style="float:left; display:none">
+						<div id="loggedindiv" style="float:left; padding-top:4px; vertical-align:middle; font-family: Arial; font-size: 12px; color: white;">
+							<b>
+							   &nbsp;&nbsp;Welcome User &nbsp;&nbsp;							</b>
+						</div> 
+						
+						<div   id="logindiv" style="float:left; padding-top:4px; vertical-align:middle; color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; font-size:12px" > 
+							<b>
+								 <a href="#" title="Way to portal login" alt="login" Onclick="load_video('#LoginFrame','apptools/login/loginFrame.php','Login','900','700');" style="font-family: Arial; font-size: 12px; color: white;">Login</a> 
+															</b>
+						</div>		
+				
+					</div>
+				</td>
+				
+				<td>
+					<div id="searchdiv">
+						<div  style="vertical-align:middle; width:300px; height:100%;font-color:white;"> 
+							<div id="titlediv" style="float:left;padding-top:4px;vertical-align:middle; width:50px; height:100%;font-family: Arial; font-size: 12px; color: white;">
+								<b>&nbsp;Search&nbsp;</b>
+							</div>					
+							<div>
+								<div style="padding-top:2px; padding-left:10px">											
+									<input  type="text" value="Enter City or Lat,Lon(ex:chennai or 13.2,80.3)" name='long' id='Val' style="color: Gray; font-size:12px;width:200px;" onkeyup="showResult(this.value)" onClick="remove1(this.id)">
+									<a href="#" style="cursor: hand; vertical-align:middle" onClick="Go()">
+									<img src="img/searchnew.png" width="18" height="15" border="0" /></a>									
+								</div>	
+							</div>
+						</div>
+						
+						<div id="live"></div>
+					</div>
+						
+				</td>
+				<td width="450px">					
+								<table cellpadding="0px" cellspacing="0px" border="0" style="float:right; padding-top:2px; vertical-align:middle; height:100%;font-family: Arial; font-size: 14px; color: white">
+								<tr>
+									
+
+				<td id="legendtd" style="display:none;">
+					<b><a href='#' title='Click to view the Legend' style="font-family: Arial; font-size: 12px; color: white" onclick='legend()'>Legend</a>&nbsp;</b>|
+				</td>
+									
+									<td><b>&nbsp;<a href="./docs/GW_Manual.pdf" title='Bhuvan-Bhujal Manual' style="font-family: Arial; font-size: 12px; color: white" target='_blank'>Manual</a> </b>|&nbsp;</td>
+									<td><b>&nbsp;<a href="./docs/Disclaimer_GWP_Maps.pdf" title='Bhuvan-Bhujal Disclaimer' style="font-family: Arial; font-size: 12px; color: white" target='_blank'>Disclaimer</a> </b>|&nbsp;</td>
+									
+									<td>
+										<b>
+										<ul id="toolsmenu">
+											<li style="cursor:pointer"> <u>Tools</u>&nbsp;|
+												<ul>
+													<li><a href="#" title="Shapefile,WMS Layer" style="cursor:pointer"  onClick="add()">Add Layer</a></li>
+													<li><a href="#" title="Online Shapefile Creation(Point,Polygon,Line)" onClick="services('apptools/Draw/newdraw.php',1)">Draw Tool</a></li>
+													<li ><a href="#" title='Area Measurement' id="polygon"  onClick="toggleControl(this)">Measure Area</a></li>
+													<li><a href="#" title='Distance Measurement'id="line" onClick="toggleControl(this)">Measure Length</a></li>													
+													<!-- 
+													<li><a href="#" title="Click to add Bhuvan WMS or External WMS Layers" onClick="loadwmsmgr('#wmslayerframe','apptools/wms/wmsmanager.php','WMS Manager', 500, 500)">WMS Manager</a>
+													</li>
+													-->
+												</ul>
+										 </li>
+										</ul></b>
+									</td>
+									<td><b>&nbsp;<a href="https://bhuvan-app1.nrsc.gov.in/2dresources/bhuvanstore.php" title='Bhuvan Store' style="font-family: Arial; font-size: 12px; color: white" target='_blank' >Store</a> </b>|&nbsp;</td>
+									
+									
+									<td><b><a href="https://bhuvan-app1.nrsc.gov.in/collaboration/" title='Bhuvan Collaborators' style="font-family: Arial; font-size: 12px; color: white" target='_blank'>Collaborators</a>&nbsp;</b>|
+									</td>	
+
+									<td><b>&nbsp;<a target="_blank" title='Home' href="https://bhuvan.nrsc.gov.in" style="font-family: Arial; font-size: 12px; color: white">Home</a>&nbsp;</b>
+									</td>	
+							
+							</tr>
+						</table>
+					
+		</td>
+		</tr>
+		</table>
+		</div>
+		
+		<div id="mapdiv">
+			<table height="100%" width="100%">
+			<tr> 
+			<td  id="LeftAreaTD" height="87%" style="vertical-align:top; width:300px;border-right:#26599A 2px solid" align="center">		
+			
+			<div  style='border:#456789 2px solid;width:300px'>
+
+			
+				
+				<p id="t2" class="heading"><b>Bhuvan - Bhujal</b></p>
+				<div id='gwi' class="content">
+					
+					
+<font style='font-family:Verdana; font-size:12px;'><label style='font-size: 1em; font-color: black;'><b>Select State</b></label> &nbsp;<select id='stateid' onchange='statechange(this.value)'><option value=''>Select</option><option value='AN_6.758_92.208_13.676_93.948_ANDAMAN &amp; NICOBAR_35_1_1'>ANDAMAN &amp; NICOBAR</option><option value='AP_12.624_76.761_19.91_84.74_ANDHRA PRADESH_28_1_1'>ANDHRA PRADESH</option><option value='AR_26.656_91.605_29.376_97.415_ARUNACHAL PRADESH_12_1_1'>ARUNACHAL PRADESH</option><option value='AS_24.135_89.701_27.977_96.021_ASSAM_18_1_1'>ASSAM</option><option value='BR_24.286_83.323_27.521_88.298_BIHAR_10_1_1'>BIHAR</option><option value='CH_17.782_80.246_24.105_84.396_CHHATTISGARH_22_1_1'>CHHATTISGARH</option><option value='DN_20.047_72.911_20.362_73.219_DADRA NAGAR HAVELI_26_1_1'>DADRA NAGAR HAVELI</option><option value='DD_20.366_70.868_20.772_72.904_DAMAN &amp; DIU_25_1_1'>DAMAN &amp; DIU</option><option value='DL_28.404_76.84_28.883_77.345_DELHI_07_1_1'>DELHI</option><option value='GA_14.9_73.676_15.801_74.336_GOA_30_1_1'>GOA</option><option value='GJ_20.121_68.148_24.714_74.477_GUJARAT_24_0_0'>GUJARAT</option><option value='HR_27.653_74.475_30.929_77.593_HARYANA_06_1_1'>HARYANA</option><option value='HP_30.377_75.595_33.266_79.012_HIMACHAL PRADESH_02_1_1'>HIMACHAL PRADESH</option><option value='JK_32.28_73.799_35.23_79.603_JAMMU &amp; KASHMIR_01_1_1'>JAMMU &amp; KASHMIR</option><option value='JH_21.97_83.33_25.349_87.962_JHARKHAND_20_1_1'>JHARKHAND</option><option value='KA_11.592_74.054_18.45_78.588_KARNATAKA_29_1_1'>KARNATAKA</option><option value='KL_8.289_74.862_12.795_77.413_KERALA_32_1_1'>KERALA</option><option value='MP_21.073_74.031_26.871_82.816_MADHYA PRADESH_23_1_1'>MADHYA PRADESH</option><option value='MH_15.606_72.643_22.027_80.898_MAHARASHTRA_27_1_1'>MAHARASHTRA</option><option value='MN_23.843_92.974_25.968_94.747_MANIPUR_14_1_1'>MANIPUR</option><option value='ML_25.032_89.822_26.119_92.804_MEGHALAYA_17_1_1'>MEGHALAYA</option><option value='MZ_21.948_92.259_24.521_93.438_MIZORAM_15_1_1'>MIZORAM</option><option value='NL_25.202_93.332_27.043_95.245_NAGALAND_13_1_1'>NAGALAND</option><option value='OR_17.794_81.34_22.568_87.486_ORISSA_21_1_1'>ORISSA</option><option value='PY_10.827_75.528_16.763_82.312_PUDUCHERRY_34_1_1'>PUDUCHERRY</option><option value='PB_29.544_73.881_32.511_76.943_PUNJAB_03_1_1'>PUNJAB</option><option value='RJ_23.062_69.482_30.198_78.272_RAJASTHAN_08_1_1'>RAJASTHAN</option><option value='SK_27.082_88.012_28.131_88.922_SIKKIM_11_1_1'>SIKKIM</option><option value='TN_8.075_76.234_13.565_80.349_TAMIL NADU_33_1_0'>TAMIL NADU</option><option value='TS_15.837_77.239_19.917_81.316_TELANGANA_36_1_1'>TELANGANA</option><option value='TP_22.944_91.154_24.528_92.337_TRIPURA_16_1_1'>TRIPURA</option><option value='UK_28.715_77.575_31.467_81.043_UTTARAKHAND_05_1_1'>UTTARAKHAND</option><option value='UP_23.87_77.084_30.408_84.634_UTTAR PRADESH_09_1_1'>UTTAR PRADESH</option><option value='WB_21.481_85.82_27.22_89.886_WEST BENGAL_19_1_1'>WEST BENGAL</option></select></font>					
+					<br></br>
+					
+					<div id="gwlyrs" style="display:none;">
+					
+						<div id='lgeom_cb_div' style="display:none;">
+							<input type="checkbox" id='lgeom_cb' value="lgeom_cb" onclick='if(this.checked){addGWLayer(this.value); document.getElementById("lgeom_info").style.display="inline";} else {removeGWLayer(this.value); document.getElementById("lgeom_info").style.display="none";}'>Ground Water Prospects&nbsp;
+							<img id="lgeom_info" width="18px" height="18px" onclick="identifyInfo('lgeom')" title="Information" style="cursor:pointer;vertical-align:text-bottom" src="img/info.png"> &nbsp; 
+						</div>
+						
+						<br>
+						<div id='stru1_cb_div' style="display:none;">
+							<input type="checkbox" id='stru1_cb' value="stru1_cb" onclick='if(this.checked){addGWLayer(this.value);} else {removeGWLayer(this.value);}'>Structures &nbsp;
+						</div>
+						<br><br>
+						
+						<div id="gwqlayersdiv" style="display:none;">	
+							<div id="gwqlayerscon"></div>
+						</div>
+						<br>
+						
+						<div id="gw10klayersdiv" style="display:none;">	
+							<div id="gw10klayerscon"></div>
+						</div>
+						<br>
+						
+						<div id='swipe' style='display:none'>
+							<input type="button" value="Activate Swipe" onclick="activate_swipe()"> &nbsp; 
+							<input type="button" value="Deactivate Swipe" onclick= "deactivate_swipe()">
+						</div>
+						<br><br>
+
+						<div id="searchdiv" style="vertical-align:middle; font-family:Arial, Helvetica, sans-serif; font-size:12px">	
+							<div id="districtdiv" style="display:none;"> </div> <br><br>
+							<div id="talukdiv" style="display:none;"> </div> 
+						</div>
+						<br>
+						
+						
+						
+					</div>
+					
+					<!--
+					<span id="depthinfo">
+						<b style="color:blue; font-size:12px">For PDF's toposheetwise 
+						<a href="gwis_pdf.php" target="_blank" style="font-family:Arial,Helvetica,sans-serif; margin:0; font-size:10pt; color:#0040FF;">Click Here</a>
+						</b>
+					</span>
+					-->
+				
+					
+				</div> 
+				
+				<p id="t6" class="heading" style='padding:0px 3px;'><b>User Added Layers</b></p>
+				<div id='usrdiv'class="content" style='height:125px; overflow:auto'>
+					<div id="poidiv"></div>
+					<br>
+					<span><b>Local GIS (Shp, KML, WMS) Overlays can be viewed.</b></span><br>
+					
+					<div id="mylayers"></div>
+				</div>
+			</div>
+	
+			<!--add layer dialogue div-->
+			<div title='ADD Layer' id='addlayers'>
+			<span id='clrpicker' style='display:none;'>
+			<b>Select Color</b> &nbsp 
+			<input id='clr' class='color' title='color picker' style='cursor: pointer; background-image: none; background-color: rgb(102, 255, 0); color: rgb(0, 0, 0);' value='00ff00' size='6'>
+			</span>
+			<span id='layers'></span>
+			</div>
+			<!--end-->		
+			<iframe id="startPageFrame"  width="300px" height="40%" ></iframe>  
+			
+			</td>			
+			
+			<td height="100%" width="100%">
+				<div id="nav" style='visibility:hidden'>
+				<div id="radio">
+					<table>
+						<tr>
+							<td>
+								<input type="radio"  id="radio1" name="radio1" value='m' checked="checked" onclick="map_hybrid(true, false,false,false)"/>
+								<label for="radio1">Map</label>
+							</td>
+							<td>
+							   <input type="radio" id="radio2" name="radio1" value='s' onclick="map_hybrid(false, true, false, false)" />
+								<label for="radio2">Satellite</label>
+							</td>
+							<td>
+								<input type="radio" id="radio3" name="radio1" value='h' onclick="map_hybrid(false, true, true, false)"/>
+								<label for="radio3">Hybrid</label>
+							</td>
+							<td>
+								<input type="radio" id="radio4" name="radio1" value='t' onclick="map_hybrid(false, false, false, true), setpanzoombar(8);"/>
+								<label for="radio4">Terrain</label>
+							</td>
+							<td>
+							   <input type="checkbox" id="chkbox1"  title="Click here to get more..."/>
+							   <label  for="chkbox1" onclick="showNav()"><span id='more'>More</span></label>
+							</td>
+						</tr>
+					</table>
+				</div>
+				
+				<div id="accordion"  style="width:332px;height:300px; visibility:hidden; position:absolute; top:2.5em; left:0.5em;">
+					<h3>LAYERS</h3>
+					<div>
+					<div style='margin:20px;'>
+					<input type='checkbox' id='chkbx1' onclick='rediff()' name='radmaps' style='float:left'/><label for='chkbx1' style='float:left'>Transport Network &nbsp; (Rediff Layer) </label><br><input type='checkbox' id='chktrans' onclick='if(this.checked) transport(true); else transport(false)' name='railandroad' style='float:left'/><label for='chktrans' style='float:left'>Transport Network</label><br><input type='checkbox'  checked=true onclick='if(this.checked) AddLayer("vector:city_hq","base_town","https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/"); else parent.removelayer("base_town",false);' style='float:left'/><label for='chkbx5' style='float:left'>Settlement Locations</label><br><input  id='8' type='checkbox' onclick='if(this.checked) watershed(1); else watershed(0)' style='float:left' ><label for='rad4'  style='float:left'>Watershed</label><br>  </div>
+					</div>
+				</div> <!--accordian-->	
+				</div> <!--nav-->	
+			
+				<div id='map' >
+					<img id="hideshowimg" src="img/maximize.png" style='z-index:3000;position:fixed;'onClick="hideshowmap()" />
+				</div>
+				
+			</td>
+			</tr>
+			</table>
+		
+		</div> <!--mapdiv-->	
+		
+		</div> <!--main-->	
+		<div id="footer" >
+		<table width="100%" style="margin:0px">
+			<tr width="250px" style="background-color:#D2DBEC">
+			<td><b><a href='https://bhuvan.nrsc.gov.in/forum' target='_blank'>Discussion Forum</a></b>
+			<b><a href='#' title='Click to view the Legend'  onclick='legend()'>Legend</a></b>
+			</td>
+			<td width="250px" height="10px" style="background-color:#D2DBEC; text-align:right;" valign="top">
+			<b><a href="#" style="text-decoration: underline; cursor:pointer" onclick="load_video('#contactus','contactus.php','Contact Us','350','430')">Contact us</a></b> |
+			<b><a href="#" style="text-decoration: underline; cursor:pointer" onclick="load_video('#terms','terms.php','Terms','450','550')">Terms</a></b>&nbsp;							
+			
+			</td>
+			</tr>
+		</table>
+		</div>	
+			
+		<div id="poidiv" style="display: none;"></div>	
+		<div id="wms1" title="WMS Manager" align="left" style="display: none;"> </div>
+		<div id="wmslayerframe" style="display: none;"></div>
+		<div id="citiesframe" style="display: none;"></div>
+		<div id="addcontent" style="display: none;" ></div>
+		
+		<div id="census" title="Village" align="left" style="display: none;"></div>
+		<div id="draw_help" title="How to use" align="left" style="display: none;">		
+			<p> Use the following options to select and right click to finish<br>
+			<IMG border=0  src="img/drawingNote.gif" style='vertical-align:middle'>  --  Draw a Point <br>
+			<IMG border=0  src="img/drawingPoly.gif" style='vertical-align:middle'>  --  Draw a Line<br>
+			<IMG border=0  src="img/Polygon.gif" style='vertical-align:middle'>      --  Draw a Polygon<br>
+			<IMG border=0  src="img/edit_final.gif" style='vertical-align:middle'>   --  Edit/Modify &nbsp Line,Polygon
+			</p>
+			<p>
+			Please select <IMG border=0  src="img/undo_new.gif" > for undo and  <IMG border=0  src="img/redo_new.gif"  > for redo the current drawing.
+			<br>
+			<p>
+			Click on Line/Polygon to know Length/Area.
+			</p>		
+		</div>	
+		<div id="shape" title="Create shape file" align="left" style="display: none;"></div>	
+		<div id="wea_video" title="Cloud Motion" align="left" style="display: none;"></div>	
+		<div id="ns" title="Near By Station" align="left" style="display: none;"></div>
+		<div id="search" title="Search Results" align="left"  style="display: none;">		
+			<span >
+			<h1 ><b>Select a location</b></h1>
+			<h2> We couldn't find exact match for your search. Did you mean <br></h2>  
+			</span>
+			<div id="livesearch"></div>
+		</div>
+		
+		<div id="link" title="Paste HTML to embed in website" align="left"  style="display: none;">
+			<span class="des"></span>
+		</div>	
+		
+		<div id="feedbackFrame" style="display: none;" ></div>
+		<div id="suggestFrame" style="display: none;" ></div>
+		<div id="loadingpanel" class='olControlLoadingPanel'></div>	
+		<div id="legend_wells" style="display:none" ></div>	
+		<div id="legenddiv" style="display: none;"><div id="legcontent"></div></div>
+		<div id="query_info" style="display: none;" ></div>
+		
+		<div id="LoginFrame" style="display: none;" ></div>
+		<div id="LogoutFrame" style="display: none;" ></div>
+		
+		<div title='Layer Info' id='addinfo'>
+			<div id="infocontent"></div>
+		</div>
+		
+		<div id="contactus" style="display:none"></div>
+	<div id="terms" style="display:none"></div>
+</body> 
+<script src="lib/jquery.js"></script>
+<script src="lib/jquery-ui.min.js"></script>
+<script type="text/javascript">
+
+	
+	jQuery(document).ready(function() {
+		jQuery(".content").hide();
+		 jQuery("#t2").next(".content").slideToggle(500); 		
+		
+				jQuery(".heading").click(function()
+				{
+		
+					jQuery(this).next(".content").slideToggle(500);
+				});
+				$( "#radio" ).buttonset();
+				showMore();
+	});
+			
+	
+	//function to load quick link which is a dialog box, containing accordion
+	
+	/*jQuery(document).ready(function() {
+		jQuery(".content").hide();			
+		jQuery(".heading").click(function()
+		{
+			$(".content").slideUp(1);				
+			jQuery(this).next(".content").slideToggle(500);
+		});
+		$( "#radio" ).buttonset();
+		showMore();
+	});
+	*/
+	
+	var mflag=0;
+	var cflag=0;
+	if(document.getElementById('hideshowimg'))
+		document.getElementById('hideshowimg').style.top=document.getElementById('map').clientHeight/2+60+'px';
+
+	$(function() {
+		var path1=location.href;
+		var path1=path1.split('?');	
+		if (path1.length == 1)
+		{
+			$( "#radio" ).buttonset();
+			var left=(screen.width-450)/2;
+			var top=(screen.height-500)/2-30;
+			$("#dialog").dialog({
+				height:'auto',
+				width:450,			
+				autoOpen:true,
+				resizable: false,
+				draggable: true, 
+				position:[left,top],
+				zIndex:5000,
+				bgiframe: true,
+				modal: true,
+				overlay: { 
+				opacity: 1.7, 
+				background: "black"
+				},
+				show: {
+					effect: "blind"
+				},
+				hide: {
+					effect: "fade"
+				},
+
+				open: function(){
+					$("#accordion1").accordion({heightStyle: "content" },{event: "click hoverintent"}); //,{collapsible: true}
+				},
+			
+				close:function(){
+					$('#nav').css('visibility','visible');	
+					$('#login').css('display','block');			
+					if(mflag)
+					{					
+						map.addControl( new OpenLayers.Control.PanZoomBar());
+						map.addControl(new OpenLayers.Control.Navigation({dragPanOptions:{enableKinetic:true}}));
+					}
+					else				
+						cflag=1;
+				}
+			});
+		}
+		else
+		{
+			$('#nav').css('visibility','visible');	
+			$('#login').css('display','block');	
+			cflag=1;
+		}
+		$( "#accordion" ).accordion({heightStyle: "content" },{event: "click hoverintent"});
+	});  
+
+	$.event.special.hoverintent = {
+		setup: function() {
+		$( this ).bind( "mouseover", jQuery.event.special.hoverintent.handler );
+		},
+		teardown: function() {
+		$( this ).unbind( "mouseover", jQuery.event.special.hoverintent.handler );
+		},
+		handler: function( event ) {
+			var currentX, currentY, timeout,
+			args = arguments,
+			target = $( event.target ),
+			previousX = event.pageX,
+			previousY = event.pageY;
+
+			function track( event )
+			{
+				currentX = event.pageX;
+				currentY = event.pageY;
+			};
+
+			function clear()
+			{
+				target
+				.unbind( "mousemove", track )
+				.unbind( "mouseout", clear );
+				clearTimeout( timeout );
+			}
+
+			function handler() {
+				var prop,
+				orig = event;
+
+				if ( ( Math.abs( previousX - currentX ) +
+					Math.abs( previousY - currentY ) ) < 7 ) {
+					clear();
+				
+					event = $.Event( "hoverintent" );
+					for ( prop in orig ) {
+						if ( !( prop in event ) ) {
+							event[ prop ] = orig[ prop ];
+						}
+					}          
+					delete event.originalEvent; 
+					target.trigger( event );
+				} else {
+					previousX = currentX;
+					previousY = currentY;
+					timeout = setTimeout( handler, 100 );
+				}
+			}
+
+			timeout = setTimeout( handler, 100 );
+			target.bind({
+				mousemove: track,
+				mouseout: clear
+			});
+		}
+	};
+  
+	//function to close dialog box when 2d option is selected
+	function closedialog()
+	{
+		$('#dialog' ).dialog("close");
+	}
+	
+	function showMore(){
+		$('#nav').css('visibility','visible');	
+		$('#login').css('display','block');			
+		if(mflag)
+		{					
+			map.addControl(new OpenLayers.Control.PanZoomBar());
+			map.addControl(new OpenLayers.Control.Navigation({dragPanOptions:{enableKinetic:true}}));
+		}
+		else				
+			cflag=1;
+	}
+
+	var id=""; // id for help file link
+	var id_3d=""; //id for 3d switch
+	var langid="en-us";
+	var MD="Measure Distance";
+	var TD="Total Distance";
+	var MA="Measure Area";
+	var TA="Total Area";	
+	//var cflag=1;
+	
+	$(".content").slideUp(1);	
+	$("#abtGW").slideDown();	
+
+	
+
+	
+	
+</script>
+<script src="OpenLayers.js"></script> 
+<script src="lib/added.js"></script>
+<script src="lib/gwis.js"></script>
+<script type="text/javascript" src="jscolor/jscolor.js"></script>
+</html>
+
