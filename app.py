@@ -1042,7 +1042,7 @@ def portal_qr_download_svg():
     return Response(svg_text, mimetype="image/svg+xml", headers=headers)
 
 if __name__ == "__main__":
-    print("Starting Bagalkot GIS Urban Suitability Portal on http://0.0.0.0:5000")
-    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+    print(f"Starting Bagalkot GIS Urban Suitability Portal on http://{config.HOST}:{config.PORT}")
+    app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG, threaded=True)
 
 
