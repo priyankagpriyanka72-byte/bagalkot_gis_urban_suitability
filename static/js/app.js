@@ -907,8 +907,10 @@ window.addEventListener("resize", () => {
 
 
 function initMap() {
-
-
+    if (map) {
+        map.invalidateSize();
+        return;
+    }
 
     const mapEl = document.getElementById("map");
 
@@ -1027,161 +1029,108 @@ function initMap() {
 
 
     // Basemaps with maxNativeZoom and maxZoom: 22 (Leaflet gracefully upscales raster tiles while keeping vector polygons perfectly sharp)
-
-
-
-    basemapLayers["osm"] = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-
-
-
+    basemapLayers["osm"] = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxNativeZoom: 19,
-
-
-
         maxZoom: 22,
-
-
-
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-
-
-
     });
 
+    basemapLayers["esri_street"] = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxNativeZoom: 19,
+        maxZoom: 22,
+        attribution: "Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012"
+    });
 
-
-
-
-
+    basemapLayers["carto_voyager"] = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxNativeZoom: 19,
+        maxZoom: 22,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    });
 
     basemapLayers["satellite"] = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-
-
-
         maxNativeZoom: 19,
-
-
-
         maxZoom: 22,
-
-
-
         attribution: "Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and GIS User Community"
-
-
-
     });
-
-
-
-
-
-
 
     // Satellite Hybrid (Esri World Imagery + Reference Overlay)
-
-
-
     const hybridBase = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-
-
-
         maxNativeZoom: 19,
-
-
-
         maxZoom: 22,
-
-
-
         attribution: "Imagery &copy; Esri"
-
-
-
     });
-
-
 
     const hybridLabels = L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
-
-
-
         maxNativeZoom: 19,
-
-
-
         maxZoom: 22
-
-
-
     });
-
-
 
     basemapLayers["hybrid"] = L.layerGroup([hybridBase, hybridLabels]);
 
-
-
-
-
-
-
     // OpenTopoMap (Topographic Terrain & Elevation)
-
-
-
     basemapLayers["terrain"] = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-
-
-
         maxNativeZoom: 17,
-
-
-
         maxZoom: 22,
-
-
-
         attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
-
-
-
     });
-
-
-
-
-
-
 
     basemapLayers["carto"] = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-
-
-
+        subdomains: "abcd",
         maxNativeZoom: 19,
-
-
-
         maxZoom: 22,
-
-
-
         attribution: '&copy; <a href="https://carto.com/">CARTO</a>'
-
-
-
     });
 
+    // Automatic tile failure detection & resilient failover so deployed maps never turn blank white
+    const basemapFallbackChains = {
+        osm: ["esri_street", "carto_voyager"],
+        esri_street: ["carto_voyager", "osm"],
+        carto_voyager: ["esri_street", "osm"],
+        satellite: ["esri_street", "carto_voyager"],
+        hybrid: ["esri_street", "carto_voyager"],
+        terrain: ["esri_street", "carto_voyager"],
+        carto: ["carto_voyager", "esri_street"]
+    };
+    const failedBasemaps = new Set();
 
+    function attachTileResilience(layerObj, key) {
+        const targetLayer = (layerObj && typeof layerObj.getLayers === "function")
+            ? layerObj.getLayers()[0]
+            : layerObj;
+        if (!targetLayer || typeof targetLayer.on !== "function") return;
 
+        let tileLoadCount = 0;
+        let tileErrorCount = 0;
 
+        targetLayer.on("tileload", () => {
+            tileLoadCount += 1;
+            tileErrorCount = 0;
+        });
 
+        targetLayer.on("tileerror", (err) => {
+            tileErrorCount += 1;
+            if (currentBasemap !== basemapLayers[key]) return;
+            if (tileErrorCount >= 4 && tileLoadCount === 0) {
+                failedBasemaps.add(key);
+                const chain = basemapFallbackChains[key] || ["esri_street", "carto_voyager"];
+                const nextKey = chain.find(k => basemapLayers[k] && !failedBasemaps.has(k));
+                if (nextKey) {
+                    console.warn(`Basemap '${key}' failed to load tiles; automatically switching to '${nextKey}'.`, err && err.tile ? err.tile.src : "");
+                    changeBasemap(nextKey);
+                    if (typeof showToast === "function") {
+                        showToast(`Primary basemap unavailable; switched to fallback street map (${nextKey}).`, "info");
+                    }
+                } else {
+                    console.error("All basemap tile providers failed to load. Verify internet connectivity.");
+                }
+            }
+        });
+    }
 
+    Object.keys(basemapLayers).forEach(k => attachTileResilience(basemapLayers[k], k));
 
     currentBasemap = basemapLayers["osm"];
-
-
-
     currentBasemap.addTo(map);
 
 
@@ -1357,21 +1306,17 @@ function initMap() {
 
 
 
-    // Trigger map size recalculation for full-screen layout
-
-
-
-    setTimeout(() => {
-
-
-
+    // Trigger map size recalculation for full-screen & deployed responsive containers
+    const safeInvalidateSize = () => {
         if (map) map.invalidateSize();
-
-
-
-    }, 200);
-
-
+    };
+    setTimeout(safeInvalidateSize, 200);
+    setTimeout(safeInvalidateSize, 800);
+    window.addEventListener("resize", safeInvalidateSize);
+    if (typeof ResizeObserver !== "undefined" && mapEl) {
+        const mapResizeObserver = new ResizeObserver(() => safeInvalidateSize());
+        mapResizeObserver.observe(mapEl);
+    }
 
 }
 
