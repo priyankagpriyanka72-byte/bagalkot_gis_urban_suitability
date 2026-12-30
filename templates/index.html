@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer-when-downgrade">
     <title>Bagalkot GIS Portal | Urban Suitability & Land Availability</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -11,7 +12,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/static/css/style.css?v=20261211_1340">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261230_0020">
 </head>
 <body>
     <!-- Top Header (Collapsible / Full-Screen Overlay) -->
@@ -1057,6 +1058,14 @@
                     <span>OpenStreetMap Standard</span>
                 </label>
                 <label class="basemap-option">
+                    <input type="radio" name="basemap" value="esri_street" onchange="changeBasemap('esri_street')">
+                    <span>Esri World Street Map</span>
+                </label>
+                <label class="basemap-option">
+                    <input type="radio" name="basemap" value="carto_voyager" onchange="changeBasemap('carto_voyager')">
+                    <span>CARTO Voyager (Street &amp; Roads)</span>
+                </label>
+                <label class="basemap-option">
                     <input type="radio" name="basemap" value="satellite" onchange="changeBasemap('satellite')">
                     <span>Esri World Imagery (Satellite)</span>
                 </label>
@@ -1984,6 +1993,6 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Custom JS -->
-    <script src="/static/js/app.js?v=20261211_1340"></script>
+    <script src="/static/js/app.js?v=20261230_0020"></script>
 </body>
 </html>
