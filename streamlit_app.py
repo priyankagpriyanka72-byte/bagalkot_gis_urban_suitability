@@ -118,28 +118,90 @@ def build_map(gis, basemap_mode, show_zones):
     fmap = folium.Map(
         location=st.session_state.map_center,
         zoom_start=st.session_state.map_zoom,
+        min_zoom=7,
         max_zoom=21,
         control_scale=True,
         tiles=None,
     )
 
-    if basemap_mode == "Satellite Imagery":
-        folium.TileLayer(
-            tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-            attr="Esri World Imagery",
-            name="Satellite Imagery",
-            overlay=False,
-            control=False,
-            max_zoom=21,
-        ).add_to(fmap)
-    else:
-        folium.TileLayer(
-            tiles="OpenStreetMap",
-            name="Street Map",
-            overlay=False,
-            control=False,
-            max_zoom=20,
-        ).add_to(fmap)
+    basemap_specs = {
+        "Street Map (OpenStreetMap)": {
+            "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            "attr": "&copy; OpenStreetMap contributors",
+            "name": "Street Map (OSM)",
+            "max_native_zoom": 19,
+        },
+        "Street Map (Esri World Street)": {
+            "tiles": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+            "attr": "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, USGS, TomTom",
+            "name": "Street Map (Esri)",
+            "max_native_zoom": 19,
+        },
+        "CARTO Voyager (Street)": {
+            "tiles": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+            "attr": "&copy; OpenStreetMap contributors &copy; CARTO",
+            "name": "CARTO Voyager",
+            "max_native_zoom": 19,
+        },
+        "Satellite Imagery": {
+            "tiles": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            "attr": "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
+            "name": "Satellite Imagery",
+            "max_native_zoom": 19,
+        },
+    }
+
+    selected_spec = basemap_specs.get(basemap_mode, basemap_specs["Street Map (OpenStreetMap)"])
+    folium.TileLayer(
+        tiles=selected_spec["tiles"],
+        attr=selected_spec["attr"],
+        name=selected_spec["name"],
+        overlay=False,
+        control=False,
+        max_zoom=21,
+        max_native_zoom=selected_spec["max_native_zoom"],
+    ).add_to(fmap)
+
+    # Automatic client-side tile failover in Streamlit Folium iframe if primary tiles fail
+    fallback_script = folium.Element(
+        """
+        <script>
+        (function() {
+            function attachStreamlitTileFailover() {
+                for (var key in window) {
+                    if (key.indexOf("map_") === 0 && window[key] && typeof window[key].eachLayer === "function") {
+                        var lmap = window[key];
+                        var switched = false;
+                        lmap.eachLayer(function(layer) {
+                            if (layer instanceof L.TileLayer && !layer._bgkFailoverAttached) {
+                                layer._bgkFailoverAttached = true;
+                                var errCount = 0;
+                                var loadCount = 0;
+                                layer.on("tileload", function() { loadCount += 1; errCount = 0; });
+                                layer.on("tileerror", function() {
+                                    errCount += 1;
+                                    if (!switched && errCount >= 4 && loadCount === 0) {
+                                        switched = true;
+                                        var fallback = L.tileLayer(
+                                            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                                            { maxNativeZoom: 19, maxZoom: 21, attribution: "Tiles &copy; Esri" }
+                                        );
+                                        fallback.addTo(lmap);
+                                        fallback.bringToBack();
+                                    }
+                                });
+                            }
+                        });
+                    }
+                }
+            }
+            setTimeout(attachStreamlitTileFailover, 400);
+            setTimeout(attachStreamlitTileFailover, 1500);
+        })();
+        </script>
+        """
+    )
+    fmap.get_root().html.add_child(fallback_script)
 
     village_name = st.session_state.selected_village
     plot_data = st.session_state.selected_plot
@@ -392,7 +454,16 @@ def main():
 
     with st.sidebar:
         st.header("GIS Controls")
-        basemap_mode = st.radio("Basemap", ["Satellite Imagery", "Street Map"], index=0)
+        basemap_mode = st.radio(
+            "Basemap",
+            [
+                "Street Map (OpenStreetMap)",
+                "Street Map (Esri World Street)",
+                "CARTO Voyager (Street)",
+                "Satellite Imagery",
+            ],
+            index=0,
+        )
 
         villages_raw = gis.list_villages()
         village_names = sorted({v["name"] for v in villages_raw if v.get("name")})
